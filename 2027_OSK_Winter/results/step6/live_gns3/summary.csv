@@ -1,0 +1,6 @@
+run,case,scenario,replicate_carrier,targets,fabric_links,access_links,reachable_pairs_during,reachable_pairs_after,requested_hold_s,observed_hold_s,peer_state_match_after_apply_s,carrier_state_match_after_apply_s,fault_ping_sweep_after_apply_s,recover_peer_after_restore_begin_s,successful_ping_sweep_after_restore_begin_s,restore_complete_s
+carrier/CABLE-T1,D,SRLG,True,CABLE-T1,S1L1|S1L2,,6,6,9.0,9.00015,2.004524,2.004524,2.140947,3.540793,3.70838,10.285605
+carrier/BACKBONE-0,D,SRLG,True,BACKBONE-0,S1L1|S1L2|S1L3|S1L4,,6,6,9.0,9.000127,2.097109,2.097109,2.234364,3.524976,4.978282,10.519939
+carrier/PANEL-0-0,D,SRLG,True,PANEL-0-0,S1L1|S1L2|S1L3|S1L4,,6,6,9.0,9.000239,2.609876,2.609876,2.740966,3.907531,5.441077,10.747705
+carrier/BACKBONE-1,D,SRLG,True,BACKBONE-1,S2L1|S2L2|S2L3|S2L4,,6,6,9.0,9.00257,2.403042,1.870313,2.550444,3.684821,5.301432,10.613555
+carrier/PANEL-0-1,D,SRLG,True,PANEL-0-1,S2L1|S2L2|S2L3|S2L4,,6,6,9.0,9.000193,2.124143,2.124143,2.261958,4.313189,5.821924,10.824729

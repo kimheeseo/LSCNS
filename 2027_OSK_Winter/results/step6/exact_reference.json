@@ -1,0 +1,9 @@
+{
+  "evaluated": 1680,
+  "feasible": 88,
+  "status": "OPTIMAL",
+  "objective": 0.09566706483006411,
+  "wall_s": 0.3699635960000478,
+  "scope": "S01 / four 24F DR4 trunks / two route corridors",
+  "integer_scale": 1000000000
+}

@@ -10,7 +10,7 @@
 <body>
 <main>
   <header>
-    <p class="version">STEP 5 · v0.5.0</p>
+    <p class="version">STEP 6 · v0.6.0</p>
     <h1>400GbE MPO 광케이블 배치</h1>
     <p>2 Spine × 4 Leaf · 8 × 400 Gb/s · 업링크 정격 합계 3.2 Tb/s</p>
   </header>
@@ -89,8 +89,19 @@
       <a href="results/step5/failure_resilience.csv">장애 비교 CSV</a> ·
       <a href="results/step5/cross_validation.csv">GNS3 교차 검증 CSV</a></p>
   </section>
+  <section class="panel">
+    <h2>STEP 6 공유위험을 고려한 배치</h2>
+    <p>Case D는 두 회랑에 업링크를 나눕니다. S01 GNS3 장애 5건에서 서버 6쌍의 연결을 확인했습니다.</p>
+    <p>S07의 독립 회랑 모델에서 단일 자원 장애 후 2,016쌍 연결과 정격 용량 최소 50%가 유지됐습니다.
+      공통 인입 구간을 추가하면 해당 구간의 단선으로 연결성이 0이 됩니다.</p>
+    <figure><img src="figures/step6/09-algorithms.png" loading="lazy" alt="S07에서 방법별 최악 단일 자원 장애 연결성"></figure>
+    <p><a href="results/step6/algorithm_comparison.csv">알고리즘 비교 CSV</a> ·
+      <a href="results/step6/case_d_s07_connections.csv">Case D 연결표</a> ·
+      <a href="results/step6/live_gns3/summary.csv">Case D GNS3 계측</a> ·
+      <a href="figures/step6/09-algorithms.pdf">비교 그래프 PDF</a></p>
+  </section>
   <footer>
-    <p>장애 미리보기는 연결 구조의 이론 계산입니다. Case D는 Step 6에서 추가합니다.</p>
+    <p>장애 미리보기는 연결 구조의 이론 계산입니다. Case D의 분석과 실구동 자료는 STEP 6 절에서 확인할 수 있습니다.</p>
     <p><a href="optical_cabling/port_mapping.csv">포트 CSV</a> ·
       <a href="optical_cabling/fiber_mapping.csv">심선 CSV</a> ·
       <a href="optical_cabling/srlg_mapping.csv">SRLG CSV</a> ·

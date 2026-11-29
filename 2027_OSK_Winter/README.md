@@ -1,6 +1,6 @@
 # 400GbE Leaf–Spine Optical Cable Resilience
 
-STEP 5 · v0.5.0 · 2026-11-29
+STEP 6 · v0.6.0 · 2026-11-29
 
 This lab models a two-spine, four-leaf fabric with four server endpoints and eight 400 Gb/s uplinks. Cases A and B use the same four 24-fiber OS2 trunks. Case C uses eight 12-fiber OS2 cables. The static visualizer displays cable, tray, and panel dependencies and surviving two-hop paths.
 
@@ -17,6 +17,8 @@ This lab models a two-spine, four-leaf fabric with four server endpoints and eig
 - [STEP 4 실행](gns3/step4/README.md) 및 [분석 방법](analysis/step4/README.md)
 - [STEP 5 규모 확장 검증 보고서](validation_report/STEP5.md)
 - [STEP 5 토폴로지 생성·재현](analysis/step5/README.md) 및 [BOM·장애 결과](results/step5/)
+- [STEP 6 배치 최적화 보고서](validation_report/STEP6.md) 및 [구현·재현](analysis/step6/README.md)
+- [STEP 6 논문 주제·선행연구](references/STEP6.md) · [비교 결과](results/step6/) · [그래프](figures/step6/)
 - [광케이블 설계 및 극성](optical_cabling/DESIGN_KO.md)
 - [선행연구 및 기술 근거](references/STEP1.md)
 - [GNS3 native project](gns3/MPO-400G-SRLG-Lab.gns3)
@@ -29,3 +31,5 @@ Step 3 includes live GNS3 fault injection and recovery, a shared-risk resource l
 Step 4 adds repeated fault telemetry, deterministic failure enumeration, weighted demand allocation, and reproducible paper figures.
 
 Step 5 cross-validates the live S01 lab against NetworkX and compares speed, optical interface, trunk density, and shared route failures up to S07 (eight spines and 64 leaves).
+
+Step 6 adds explicit dual-corridor SRLG assignments, feasibility checks, restricted S01 exact optimization, algorithm comparisons, and live Case D fault verification.

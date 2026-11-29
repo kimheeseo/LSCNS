@@ -1,0 +1,13 @@
+{
+  "python": "3.12.14",
+  "networkx": "3.7",
+  "ortools": "9.15.6755",
+  "matplotlib": "3.11.2",
+  "seed": 2027,
+  "ga_population": 12,
+  "ga_generations": 8,
+  "exact_scope": "S01 / four 24F DR4 trunks / two route corridors",
+  "exact_candidates": 1680,
+  "live_conditions": 5,
+  "regression_tests": 21
+}

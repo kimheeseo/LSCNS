@@ -25,8 +25,10 @@
   "physical_experiment": "NOT RUN",
   "large_gns3": "NOT RUN",
   "ns3": "NOT RUN",
-  "ui_browser": "Local Chromium install blocked by CDN HTTP 403; DOM tests passed",
+  "ui_browser": "13 published tabs and optimization checked in cloud Chrome",
   "recovered_errors": [
-    "test analyze/plots module names collided; isolated import restores sys.path, 24 tests passed"
-  ]
+    "test analyze/plots module names collided; isolated import restores sys.path, 24 tests passed",
+    "Browser/Python link ordering differed by 24m; aligned order and added before/after length regression"
+  ],
+  "ui_python_parity": "Spine/Leaf lexical ordering aligned; asymmetric S07 before/after lengths 16936/13096m verified in DOM test"
 }

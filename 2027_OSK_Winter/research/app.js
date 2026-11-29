@@ -29,7 +29,9 @@ function build(routeOverride) {
   if (!capacity) return {cables:[],links:[],error:"선택한 심수·종단 조합에는 해당 광인터페이스가 들어가지 않습니다."};
   const activeLinks = [];
   for (let s=1;s<=c.spines;s++) for (let l=1;l<=c.leaves;l++) activeLinks.push({id:`S${s}L${l}`,s,l});
-  if (c.layout === "A") activeLinks.sort((a,b)=>a.l-b.l || a.s-b.s);
+  activeLinks.sort((a,b)=>c.layout === "A" ?
+    ("L"+a.l).localeCompare("L"+b.l) || a.s-b.s :
+    ("S"+a.s).localeCompare("S"+b.s) || ("L"+a.l).localeCompare("L"+b.l));
   const grouped = new Map();
   for (const link of activeLinks) {
     const zone = Math.floor((link.l-1)/8);

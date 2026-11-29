@@ -1,0 +1,32 @@
+{
+  "python": "3.12.14",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.5.5",
+    "networkx": "3.7",
+    "ortools": "9.15.6755",
+    "matplotlib": "3.11.2",
+    "deap": "1.4.4",
+    "pymoo": "0.6.2"
+  },
+  "monte_carlo_samples_per_condition": 10000,
+  "monte_carlo_conditions": 72,
+  "total_snapshots": 720000,
+  "benchmark_runs": 80,
+  "benchmark_seeds": [
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ],
+  "regression_tests": 24,
+  "ui_jsdom": "13 tabs, fault/restore, optimization, input compatibility, JSON/CSV pass",
+  "physical_experiment": "NOT RUN",
+  "large_gns3": "NOT RUN",
+  "ns3": "NOT RUN",
+  "ui_browser": "Local Chromium install blocked by CDN HTTP 403; DOM tests passed",
+  "recovered_errors": [
+    "test analyze/plots module names collided; isolated import restores sys.path, 24 tests passed"
+  ]
+}

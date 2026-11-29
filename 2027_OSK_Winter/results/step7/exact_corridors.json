@@ -1,0 +1,66 @@
+[
+  {
+    "spines": 2,
+    "leaves": 4,
+    "asymmetric": false,
+    "evaluated": 4,
+    "feasible": 2,
+    "best_objective": 0.09566706483006411,
+    "best_routes": [
+      0,
+      1
+    ],
+    "scope": "global binary corridor per spine, fixed 24F and spine order"
+  },
+  {
+    "spines": 2,
+    "leaves": 4,
+    "asymmetric": true,
+    "evaluated": 4,
+    "feasible": 2,
+    "best_objective": 0.09566706483006411,
+    "best_routes": [
+      0,
+      1
+    ],
+    "scope": "global binary corridor per spine, fixed 24F and spine order"
+  },
+  {
+    "spines": 8,
+    "leaves": 64,
+    "asymmetric": false,
+    "evaluated": 256,
+    "feasible": 70,
+    "best_objective": 0.10969143457623944,
+    "best_routes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scope": "global binary corridor per spine, fixed 24F and spine order"
+  },
+  {
+    "spines": 8,
+    "leaves": 64,
+    "asymmetric": true,
+    "evaluated": 256,
+    "feasible": 70,
+    "best_objective": 0.10969143457623944,
+    "best_routes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scope": "global binary corridor per spine, fixed 24F and spine order"
+  }
+]

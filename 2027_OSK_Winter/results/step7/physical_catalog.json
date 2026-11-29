@@ -1,0 +1,74 @@
+[
+  {
+    "fibers": 12,
+    "diameter_mm": 3,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 60,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 16,
+    "diameter_mm": 4,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 80,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 24,
+    "diameter_mm": 5,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 100,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 32,
+    "diameter_mm": 6,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 120,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 48,
+    "diameter_mm": 7.5,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 150.0,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 72,
+    "diameter_mm": 9.5,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 190.0,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 96,
+    "diameter_mm": 11.5,
+    "mass_kg_per_km": null,
+    "min_bend_loaded_mm": 230.0,
+    "min_bend_unloaded_mm": null,
+    "basis": "assumed_RFQ",
+    "source_url": null
+  },
+  {
+    "fibers": 144,
+    "diameter_mm": 14.12,
+    "mass_kg_per_km": 163,
+    "min_bend_loaded_mm": 197,
+    "min_bend_unloaded_mm": 131,
+    "basis": "manufacturer_example",
+    "source_url": "https://www.commscope.com/product-type/cables/fiber-cables/indoor-cables/itemp-144-mp-8w-f12/"
+  }
+]

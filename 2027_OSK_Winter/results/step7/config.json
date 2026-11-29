@@ -1,0 +1,34 @@
+{
+  "samples": 10000,
+  "seed": 20271129,
+  "sizes": {
+    "S01": [
+      2,
+      4
+    ],
+    "S04": [
+      4,
+      16
+    ],
+    "S07": [
+      8,
+      64
+    ]
+  },
+  "prices": {
+    "fiber_per_fiber_m": 30,
+    "manufacture_per_m": 1000,
+    "optic_each": 500000,
+    "panel_each": 300000,
+    "tray_per_m": 30000,
+    "install_per_m": 5000,
+    "maintenance_fraction": 0.02,
+    "repair_each": 300000,
+    "outage_per_hour": 10000000,
+    "connector_per_base_unit": 15000
+  },
+  "probability_model": "q=(lambda*MTTR/8760)/(1+lambda*MTTR/8760)",
+  "shared_shock_probability": 0.005,
+  "cost_basis": "illustrative_KRW_RFQ",
+  "mass_24f_kg_per_km": 30
+}

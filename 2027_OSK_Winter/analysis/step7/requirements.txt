@@ -1,0 +1,6 @@
+numpy==2.5.5
+networkx==3.7
+ortools==9.15.6755
+matplotlib==3.11.2
+deap==1.4.4
+pymoo==0.6.2

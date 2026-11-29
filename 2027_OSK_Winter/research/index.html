@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPO 광케이블 복원력 연구</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a href="../">MPO 연구</a><span>STEP 7 · v0.7.0</span><a href="../../DCI/DataCenter/">LS Data Center BOM</a></header>
+<main>
+<h1>광케이블 집적과 네트워크 복원력</h1>
+<p>논리 링크부터 케이블·트레이·패널까지 공유 자원을 추적합니다.</p>
+<section class="inputs" aria-label="연구 조건">
+<label>Spine <select id="spines"><option>2</option><option>4</option><option selected>8</option></select></label>
+<label>Leaf <select id="leaves"><option>4</option><option>8</option><option>16</option><option>32</option><option selected>64</option></select></label>
+<label>링크 정격 <select id="rate"><option>100</option><option>200</option><option selected>400</option><option>800</option><option>1600</option></select> Gb/s</label>
+<label>광인터페이스 <select id="optic"><option>400-DR4</option><option>400-FR4</option><option>400-SR8</option><option>800-DR8</option><option>800-2FR4</option><option>1600-DR8</option></select></label>
+<label>트렁크 심수 <select id="fibers"><option>12</option><option>16</option><option selected>24</option><option>32</option><option>48</option><option>72</option><option>96</option><option>144</option></select></label>
+<label>배치 <select id="layout"><option value="A">A · Leaf 집적</option><option value="B">B · Spine 집적</option><option value="C">C · 개별 케이블</option><option value="D" selected>D · 두 회랑 분산</option></select></label>
+<label><input id="asymmetric" type="checkbox">Spine 위치 비대칭</label>
+<button id="optimize">경로 교환 최적화</button>
+<button id="json">JSON 다운로드</button><button id="csv">연결 CSV</button>
+</section>
+<p id="status" role="status"></p>
+<nav id="tabs" aria-label="분석 화면"></nav>
+<section id="panel" aria-live="polite"></section>
+<footer>400Gb/s 이상은 정격 모델 입력입니다. 실물 팬아웃 극성·광손실은 미검증입니다.
+<a href="../analysis/step7/README.md">재현 코드</a></footer>
+</main></body></html>

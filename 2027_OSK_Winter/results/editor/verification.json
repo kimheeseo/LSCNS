@@ -1,0 +1,15 @@
+{
+  "version": "0.8.0",
+  "python": "3.12.14",
+  "python_tests": 33,
+  "notebook_schema": "PASS",
+  "dedicated_default_cells_local": "PASS",
+  "comparison_default_cells_local": "PASS",
+  "javascript_dom": "PASS: add, drag, delete, undo, connect, duplicate-port rejection, cable fault, restore, JSON/CSV/SVG content and import",
+  "bridge_mock": "PASS",
+  "bridge_python_file": "PASS: validated atomic save and invalid model rejection",
+  "hosted_colab_output_and_callback": "NOT RUN",
+  "actual_router_os_in_editor": "NOT RUN",
+  "configured_s01_project_export": "PASS",
+  "configured_docker_vpcs_start": "NOT RUN"
+}

@@ -1,0 +1,28 @@
+<div class="editor-header"><strong>네트워크 구성</strong><span>포트를 눌러 연결하고 장비를 드래그하세요.</span></div>
+<div class="editor-toolbar">
+<button data-action="move" aria-pressed="true">이동·선택</button><button data-action="connect" aria-pressed="false">포트 연결</button>
+<button data-action="undo">되돌리기</button><button data-action="delete">선택 삭제</button>
+<button data-action="fault">선택 단선·중지</button><button data-action="restore">전체 복구</button>
+<label>확대 <input data-field="zoom" type="range" min="30" max="130" value="70"></label>
+<button data-action="fit">화면 맞춤</button>
+</div>
+<div class="editor-layout">
+<aside class="editor-palette"><h3>장비 추가</h3>
+<button data-role="router">라우터</button><button data-role="switch">스위치</button><button data-role="server">서버</button>
+<button data-role="spine">Spine</button><button data-role="leaf">Leaf</button><button data-role="nat">NAT</button>
+<h3>프리셋</h3><button data-preset="research">2 Spine × 4 Leaf</button><button data-preset="example">Switch + 3 Router</button>
+<label>경로 모델 <select data-field="routing"><option value="leaf_spine">공통 Spine</option><option value="graph">일반 그래프</option></select></label>
+</aside>
+<div class="editor-board" tabindex="0" aria-label="네트워크 캔버스">
+<svg data-field="canvas" viewBox="0 0 1200 760" role="img" aria-label="네트워크 장비와 연결"></svg>
+</div>
+<aside class="editor-properties"><h3>선택 속성</h3><div data-field="properties">장비나 링크를 선택하세요.</div>
+<h3>경로 확인</h3><label>출발 <select data-field="source"></select></label><label>도착 <select data-field="target"></select></label>
+<p data-field="path" class="editor-path"></p>
+<h3>내보내기</h3><button data-action="json">JSON 저장</button><button data-action="svg">SVG 도식 저장</button><button data-action="csv">연결 CSV 저장</button>
+<label class="editor-import">JSON 불러오기<input data-field="import" type="file" accept=".json,application/json"></label>
+<button data-action="python">Python 셀로 동기화</button>
+</aside>
+</div>
+<p data-field="status" class="editor-status" role="status"></p>
+<p data-field="bridge" class="editor-bridge">JSON 저장으로 편집 내용을 보관할 수 있습니다.</p>

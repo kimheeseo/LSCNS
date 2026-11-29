@@ -2,6 +2,8 @@
 
 [Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [노트북](MPO_GNS3_Algorithm_Comparison.ipynb) · [검증 보고서](../validation_report/COLAB.md)
 
+[네트워크 직접 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb)에서 장비 추가·이동·포트 연결과 도식 저장을 사용할 수 있습니다. [편집기 안내](editor/README.md)
+
 ## 실행 순서
 
 1. Colab에서 노트북을 열고 기본 셀을 실행합니다. S07 대칭/비대칭 예제의 기존 SRLG·SOCA-swap·DEAP GA·pymoo NSGA-II 표와 그림, 저장된 GNS3 장애 비교를 표시합니다.

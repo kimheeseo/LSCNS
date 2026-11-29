@@ -1,0 +1,407 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colab 네트워크 편집기</title><body style="margin:0;padding:16px"><div id="mpo-editor-ac35e803980c4db289ab04a329f3226a" class="mpo-editor"><style>.mpo-editor{font:14px system-ui,sans-serif;color:#15364b;background:#f4f7fa;border:1px solid #b9cbd7;border-radius:10px;overflow:hidden;text-align:left}
+.mpo-editor *{box-sizing:border-box}.mpo-editor button,.mpo-editor input,.mpo-editor select{font:inherit;color:#15364b}
+.mpo-editor button{border:1px solid #b9cbd7;background:#fff;border-radius:5px;padding:7px 9px;cursor:pointer}
+.mpo-editor button:hover{background:#e1eff5}.mpo-editor button[aria-pressed=true]{background:#155e7b;color:white}
+.mpo-editor button:focus-visible,.mpo-editor input:focus-visible,.mpo-editor select:focus-visible{outline:3px solid #e9b34e}
+.mpo-editor .editor-header{display:flex;gap:20px;align-items:center;padding:14px;background:#153c53;color:#fff}
+.mpo-editor .editor-header span{font-size:12px}.mpo-editor .editor-toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px}
+.mpo-editor .editor-toolbar label{display:flex;align-items:center;gap:5px}.mpo-editor .editor-toolbar input{width:80px}
+.mpo-editor .editor-layout{display:grid;grid-template-columns:145px minmax(300px,1fr) 220px;min-height:460px}
+.mpo-editor .editor-palette,.mpo-editor .editor-properties{padding:12px;background:#fff;max-height:560px;overflow:auto}
+.mpo-editor h3{font-size:13px;margin:8px 0 12px}.mpo-editor .editor-palette button,.mpo-editor .editor-properties>button{display:block;width:100%;margin:7px 0}
+.mpo-editor label{display:block;font-size:12px;margin-top:9px}.mpo-editor select,.mpo-editor .editor-properties input{width:100%;border:1px solid #b9cbd7;border-radius:4px;padding:6px}
+.mpo-editor .editor-properties input[type=checkbox]{width:auto}.mpo-editor .editor-board{overflow:auto;height:560px;background:radial-gradient(#d7e3ea 1px,transparent 1px);background-size:20px 20px;touch-action:none}
+.mpo-editor svg{display:block;touch-action:none;max-width:none}.mpo-editor .editor-status{margin:0;padding:10px 14px;background:#e7f1f5;font-size:13px}
+.mpo-editor .editor-bridge{font-size:12px;margin:0;padding:7px 14px}.mpo-editor .editor-path{line-height:1.5;font-size:12px}
+.mpo-editor .editor-import{padding:8px;border:1px dashed #9ab5c5}.mpo-editor .editor-import input{font-size:11px;padding:2px}
+@media(max-width:800px){.mpo-editor .editor-layout{grid-template-columns:115px minmax(250px,1fr)}.mpo-editor .editor-properties{grid-column:1/-1;max-height:none;display:block}.mpo-editor .editor-board{height:430px}.mpo-editor .editor-header span{display:none}}
+</style><div class="editor-header"><strong>네트워크 구성</strong><span>포트를 눌러 연결하고 장비를 드래그하세요.</span></div>
+<div class="editor-toolbar">
+<button data-action="move" aria-pressed="true">이동·선택</button><button data-action="connect" aria-pressed="false">포트 연결</button>
+<button data-action="undo">되돌리기</button><button data-action="delete">선택 삭제</button>
+<button data-action="fault">선택 단선·중지</button><button data-action="restore">전체 복구</button>
+<label>확대 <input data-field="zoom" type="range" min="30" max="130" value="70"></label>
+<button data-action="fit">화면 맞춤</button>
+</div>
+<div class="editor-layout">
+<aside class="editor-palette"><h3>장비 추가</h3>
+<button data-role="router">라우터</button><button data-role="switch">스위치</button><button data-role="server">서버</button>
+<button data-role="spine">Spine</button><button data-role="leaf">Leaf</button><button data-role="nat">NAT</button>
+<h3>프리셋</h3><button data-preset="research">2 Spine × 4 Leaf</button><button data-preset="example">Switch + 3 Router</button>
+<label>경로 모델 <select data-field="routing"><option value="leaf_spine">공통 Spine</option><option value="graph">일반 그래프</option></select></label>
+</aside>
+<div class="editor-board" tabindex="0" aria-label="네트워크 캔버스">
+<svg data-field="canvas" viewBox="0 0 1200 760" role="img" aria-label="네트워크 장비와 연결"></svg>
+</div>
+<aside class="editor-properties"><h3>선택 속성</h3><div data-field="properties">장비나 링크를 선택하세요.</div>
+<h3>경로 확인</h3><label>출발 <select data-field="source"></select></label><label>도착 <select data-field="target"></select></label>
+<p data-field="path" class="editor-path"></p>
+<h3>내보내기</h3><button data-action="json">JSON 저장</button><button data-action="svg">SVG 도식 저장</button><button data-action="csv">연결 CSV 저장</button>
+<label class="editor-import">JSON 불러오기<input data-field="import" type="file" accept=".json,application/json"></label>
+<button data-action="python">Python 셀로 동기화</button>
+</aside>
+</div>
+<p data-field="status" class="editor-status" role="status"></p>
+<p data-field="bridge" class="editor-bridge">JSON 저장으로 편집 내용을 보관할 수 있습니다.</p>
+</div><script>(function(root,initial){const $ = selector => root.querySelector(selector);
+const svg = $('[data-field="canvas"]');
+const roles = ["spine","leaf","router","switch","server","nat"];
+const roleNames = {spine:"Spine",leaf:"Leaf",router:"Router",switch:"Switch",server:"Host",nat:"NAT"};
+const clone = value => JSON.parse(JSON.stringify(value));
+const baseResearch = clone(initial.model);
+let model = clone(initial.model);
+let selected = null, pending = null, drag = null, mode = "move", sequence = 0, syncGeneration = 0;
+let history = [], futureSave = Promise.resolve(), zoom = .7, network = null, pairSummary = "";
+const snapshot = () => JSON.stringify(model);
+function remember() { history.push(snapshot()); if(history.length>50)history.shift(); }
+function say(message) { $('[data-field="status"]').textContent = message; }
+function nodeWidth(node) { return Math.max(150,node.ports*13+18); }
+function portPoint(node,port) {
+  return [node.x + (port+1)*nodeWidth(node)/(node.ports+1),node.y+78];
+}
+function element(tag,attributes={},text) {
+  const item=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,value] of Object.entries(attributes))item.setAttribute(key,String(value));
+  if(text!==undefined)item.textContent=text;
+  return item;
+}
+function occupied(id,port) {
+  return model.links.some(link=>(link.source===id&&link.source_port===port)||(link.target===id&&link.target_port===port));
+}
+function live(link) {
+  return link.enabled && model.nodes.find(n=>n.id===link.source)?.enabled &&
+    model.nodes.find(n=>n.id===link.target)?.enabled;
+}
+function rebuildNetwork() {
+  const nodes=new Map(model.nodes.map(node=>[node.id,node]));
+  const adjacency=new Map(model.nodes.map(node=>[node.id,[]]));
+  const neighbors=new Map(model.nodes.map(node=>[node.id,new Set()]));
+  for(const link of model.links) {
+    neighbors.get(link.source).add(link.target);
+    neighbors.get(link.target).add(link.source);
+    if(live(link)) {
+      adjacency.get(link.source).push({node:link.target,link:link.id});
+      adjacency.get(link.target).push({node:link.source,link:link.id});
+    }
+  }
+  network={nodes,adjacency,neighbors};
+}
+function route(source,target) {
+  const {nodes,adjacency,neighbors}=network;
+  if(!nodes.get(source)?.enabled || !nodes.get(target)?.enabled)return [];
+  const endpointLeaves=new Set([...neighbors.get(source),...neighbors.get(target)]);
+  function allowed(id) {
+    if(id===source||id===target)return true;
+    const role=nodes.get(id).role;
+    if(role==="server")return false;
+    return model.routing_mode==="graph" || role==="spine" || endpointLeaves.has(id);
+  }
+  const queue=[source], previous=new Map([[source,null]]);
+  for(let index=0;index<queue.length;index++) {
+    const current=queue[index];
+    if(current===target)break;
+    for(const edge of adjacency.get(current)) {
+      if(allowed(edge.node) && !previous.has(edge.node)) {
+        previous.set(edge.node,{node:current,link:edge.link});queue.push(edge.node);
+      }
+    }
+  }
+  if(!previous.has(target))return [];
+  const links=[];
+  for(let current=target;current!==source;) {
+    const step=previous.get(current);links.unshift(step.link);current=step.node;
+  }
+  return links;
+}
+function countPairs() {
+  const hosts=model.nodes.filter(node=>node.role==="server");
+  let pairs=0;
+  for(let a=0;a<hosts.length;a++)for(let b=a+1;b<hosts.length;b++)
+    if(route(hosts[a].id,hosts[b].id).length)pairs++;
+  pairSummary=hosts.length>=2?`서버 연결 ${pairs}/${hosts.length*(hosts.length-1)/2}쌍`:"서버 2대 이상에서 쌍 연결을 계산합니다.";
+}
+function renderCanvas() {
+  const source=$('[data-field="source"]').value,target=$('[data-field="target"]').value;
+  const highlighted=new Set(source!==target?route(source,target):[]);
+  const nodes=new Map(model.nodes.map(node=>[node.id,node]));
+  const colors=["#326ea8","#9862b5","#b27318","#338184","#a0527a","#5b7590"];
+  const cableColors=new Map([...new Set(model.links.map(link=>link.cable))].map((name,index)=>[name,colors[index%colors.length]]));
+  svg.replaceChildren(element("rect",{width:1200,height:760,fill:"#f8fbfd"}));
+  for(const link of model.links) {
+    const a=portPoint(nodes.get(link.source),link.source_port),b=portPoint(nodes.get(link.target),link.target_port);
+    const chosen=selected?.kind==="link"&&selected.id===link.id;
+    const stroke=!live(link)?"#ce443a":chosen?"#d08b12":highlighted.has(link.id)?"#00836a":cableColors.get(link.cable);
+    const line=element("g",{"data-link":link.id,role:"button",tabindex:0,"aria-label":"연결 "+link.id});
+    line.append(element("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke,
+      "stroke-width":chosen||highlighted.has(link.id)?5:3,"stroke-dasharray":live(link)?"none":"9 5"}));
+    if(!live(link))line.firstChild.setAttribute("stroke","#ce443a");
+    line.append(element("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"transparent","stroke-width":15}));
+    if(chosen)line.append(element("text",{x:(a[0]+b[0])/2+6,y:(a[1]+b[1])/2-7,"font-size":14,fill:"#71510d"},link.cable+" · "+link.rate_gbps+"G"));
+    svg.append(line);
+  }
+  for(const node of model.nodes) {
+    const width=nodeWidth(node),chosen=selected?.kind==="node"&&selected.id===node.id;
+    const group=element("g",{"data-node":node.id,role:"button",tabindex:0,"aria-label":"장비 "+node.label});
+    group.append(element("rect",{x:node.x,y:node.y,width,height:72,rx:node.role==="nat"?30:9,
+      fill:node.enabled?node.role==="server"?"#eef3e5":"#e5f0f6":"#f5d8d4",
+      stroke:chosen?"#d18a0a":node.enabled?"#397691":"#ce443a","stroke-width":chosen?4:2}));
+    group.append(element("text",{x:node.x+width/2,y:node.y+29,"text-anchor":"middle","font-size":18,
+      "font-family":"sans-serif",fill:"#123c52"},node.label));
+    group.append(element("text",{x:node.x+width/2,y:node.y+51,"text-anchor":"middle","font-size":12,
+      "font-family":"sans-serif",fill:"#466779"},roleNames[node.role]+" · "+(node.enabled?"up":"down")));
+    for(let port=0;port<node.ports;port++) {
+      const [x,y]=portPoint(node,port),isPending=pending?.id===node.id&&pending.port===port;
+      group.append(element("circle",{cx:x,cy:y,r:7,fill:isPending?"#efad2d":occupied(node.id,port)?"#246e88":"#fff",
+        stroke:"#246e88","stroke-width":2,"data-port":port,"data-owner":node.id,
+        role:"button",tabindex:0,"aria-label":node.label+" eth"+port}));
+      group.append(element("text",{x,y:y+23,"text-anchor":"middle","font-size":11,
+        "font-family":"sans-serif",fill:"#294f65","pointer-events":"none"},"e"+port));
+    }
+    svg.append(group);
+  }
+  svg.style.width=(1200*zoom)+"px";svg.style.height=(760*zoom)+"px";
+  const pathLinks=source!==target?route(source,target):[];
+  $('[data-field="path"]').textContent=source===target?"서로 다른 장비를 선택하세요.":
+    pathLinks.length?"계산 경로 · "+pathLinks.join(" → "):"현재 연결 경로가 없습니다.";
+  say(`${model.nodes.length}개 장비 · ${model.links.length}개 연결 · ${pairSummary} · ${model.routing_mode==="leaf_spine"?"공통 Spine":"일반 그래프"} 모델`);
+}
+function field(label,type,value,onchange) {
+  const wrapper=document.createElement("label");wrapper.textContent=label;
+  const input=document.createElement("input");input.type=type;
+  if(type==="checkbox")input.checked=value;else input.value=value;
+  input.addEventListener("change",()=>onchange(type==="checkbox"?input.checked:input.value,input));
+  wrapper.append(input);return wrapper;
+}
+function renderProperties() {
+  const panel=$('[data-field="properties"]');panel.replaceChildren();
+  if(!selected){panel.textContent="장비나 링크를 선택하세요.";return;}
+  const item=(selected.kind==="node"?model.nodes:model.links).find(item=>item.id===selected.id);
+  if(!item){selected=null;panel.textContent="선택한 항목이 없습니다.";return;}
+  const id=document.createElement("p");id.textContent=item.id;panel.append(id);
+  if(selected.kind==="node") {
+    panel.append(field("표시 이름","text",item.label,value=>{
+      if(!value.trim()||value.length>160)return say("이름은 1–160자로 입력하세요.");
+      remember();item.label=value;refresh();sync();
+    }));
+    const ports=field("포트 수 (1–16)","number",item.ports,(value,input)=>{
+      const count=Number(value);
+      if(!Number.isInteger(count)||count<1||count>16){input.value=item.ports;return say("포트 수는 1–16 정수입니다.");}
+      if(model.links.some(link=>(link.source===item.id&&link.source_port>=count)||(link.target===item.id&&link.target_port>=count))){
+        input.value=item.ports;return say("줄일 포트의 연결을 먼저 정리하세요.");
+      }
+      remember();item.ports=count;item.x=Math.min(item.x,1200-nodeWidth(item));refresh();sync();
+    });panel.append(ports);
+    panel.append(field("장비 사용","checkbox",item.enabled,value=>{remember();item.enabled=value;refresh();sync();}));
+  } else {
+    const ports=document.createElement("p");
+    ports.textContent=`${item.source}:eth${item.source_port} ↔ ${item.target}:eth${item.target_port}`;panel.append(ports);
+    panel.append(field("링크 정격 Gb/s","number",item.rate_gbps,value=>{
+      const rate=Number(value);
+      if(!Number.isFinite(rate)||rate<=0||rate>1600)return say("정격은 0 초과 1600 이하입니다.");
+      remember();item.rate_gbps=rate;refresh();sync();
+    }));
+    panel.append(field("케이블 ID","text",item.cable,value=>{
+      if(value.length>160)return;
+      remember();item.cable=value;refresh();sync();
+    }));
+    panel.append(field("SRLG (쉼표로 구분)","text",item.srlgs.join(", "),value=>{
+      const groups=[...new Set(value.split(",").map(v=>v.trim()).filter(Boolean))];
+      if(groups.length>32||groups.some(v=>v.length>80))return say("SRLG는 80자 이내, 최대 32개입니다.");
+      remember();item.srlgs=groups;refresh();sync();
+    }));
+    panel.append(field("링크 사용","checkbox",item.enabled,value=>{remember();item.enabled=value;refresh();sync();}));
+    const groupButton=document.createElement("button");groupButton.textContent="같은 케이블 전체 단선";
+    groupButton.addEventListener("click",()=>{remember();for(const link of model.links)if(link.cable===item.cable)link.enabled=false;refresh();sync();});
+    panel.append(groupButton);
+  }
+}
+function refresh() {
+  rebuildNetwork();
+  countPairs();
+  for(const fieldName of ["source","target"]) {
+    const control=$('[data-field="'+fieldName+'"]'),old=control.value;
+    control.replaceChildren(...model.nodes.map(node=>{const option=document.createElement("option");option.value=node.id;option.textContent=node.label;return option;}));
+    if(model.nodes.some(node=>node.id===old))control.value=old;
+    else {
+      const hosts=model.nodes.filter(node=>node.role==="server");
+      control.value=fieldName==="source" ? (hosts[0]?.id||model.nodes[0].id) :
+        (hosts.length>1?hosts.at(-1).id:model.nodes.at(-1).id);
+    }
+  }
+  if($('[data-field="source"]').value===$('[data-field="target"]').value && model.nodes.length>1)
+    $('[data-field="target"]').selectedIndex=1;
+  $('[data-field="routing"]').value=model.routing_mode;
+  renderCanvas();renderProperties();
+}
+function sync() {
+  if(!initial.callback)return;
+  const value=clone(model),version=++syncGeneration;
+  $('[data-field="bridge"]').textContent="Python 셀에 동기화 중입니다…";
+  futureSave=futureSave.catch(()=>{}).then(async()=>{
+    if(typeof google==="undefined" || !google.colab?.kernel?.invokeFunction)throw Error("Colab callback unavailable");
+    await google.colab.kernel.invokeFunction(initial.callback,[value],{});
+    if(version===syncGeneration)$('[data-field="bridge"]').textContent="Python 셀에 동기화됐습니다. 다음 셀에서 편집 모델을 사용할 수 있습니다.";
+  }).catch(()=>{if(version===syncGeneration)$('[data-field="bridge"]').textContent="Python 동기화를 확인하지 못했습니다. JSON 저장 파일을 다음 셀에서 불러올 수 있습니다.";});
+}
+function newLink(id,port) {
+  if(occupied(id,port))return say("이미 케이블이 연결된 포트입니다.");
+  if(!pending){pending={id,port};renderCanvas();return say("연결할 상대 장비의 빈 포트를 누르세요.");}
+  if(pending.id===id){pending=null;renderCanvas();return say("다른 장비의 포트를 선택하세요.");}
+  remember();
+  let key;do{key="LINK-"+(++sequence);}while(model.links.some(link=>link.id===key));
+  model.links.push({id:key,source:pending.id,source_port:pending.port,target:id,target_port:port,
+    rate_gbps:400,cable:"C-"+key,srlgs:[],enabled:true});
+  selected={kind:"link",id:key};pending=null;refresh();sync();
+}
+function point(event) {
+  const box=svg.getBoundingClientRect();
+  return [(event.clientX-box.left)*1200/(box.width||1200),(event.clientY-box.top)*760/(box.height||760)];
+}
+svg.addEventListener("pointerdown",event=>{
+  const port=event.target.closest("[data-port]");
+  if(port){event.stopPropagation();newLink(port.dataset.owner,Number(port.dataset.port));return;}
+  const group=event.target.closest("[data-node]");
+  if(group){
+    selected={kind:"node",id:group.dataset.node};
+    if(mode==="move"){
+      const node=model.nodes.find(n=>n.id===selected.id),[x,y]=point(event);
+      drag={id:node.id,offsetX:x-node.x,offsetY:y-node.y,prior:snapshot(),moved:false};
+      svg.setPointerCapture?.(event.pointerId);
+    }
+    refresh();return;
+  }
+  const link=event.target.closest("[data-link]");
+  selected=link?{kind:"link",id:link.dataset.link}:null;pending=null;refresh();
+});
+svg.addEventListener("pointermove",event=>{
+  if(!drag)return;
+  const node=model.nodes.find(node=>node.id===drag.id),[x,y]=point(event);
+  node.x=Math.max(0,Math.min(1200-nodeWidth(node)-10,1050,x-drag.offsetX));
+  node.y=Math.max(0,Math.min(650,y-drag.offsetY));drag.moved=true;renderCanvas();
+});
+function finishDrag(){if(drag?.moved){history.push(drag.prior);if(history.length>50)history.shift();sync();}drag=null;}
+svg.addEventListener("pointerup",finishDrag);svg.addEventListener("pointercancel",finishDrag);
+svg.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"&&event.key!==" ")return;
+  const port=event.target.closest("[data-port]"),node=event.target.closest("[data-node]"),link=event.target.closest("[data-link]");
+  event.preventDefault();
+  if(port)newLink(port.dataset.owner,Number(port.dataset.port));
+  else if(node){selected={kind:"node",id:node.dataset.node};refresh();}
+  else if(link){selected={kind:"link",id:link.dataset.link};refresh();}
+});
+function addNode(role) {
+  if(model.nodes.length>=100)return say("최대 100개 장비를 지원합니다.");
+  let index=1;while(model.nodes.some(node=>node.id===roleNames[role]+"-"+index))index++;
+  const id=roleNames[role]+"-"+index;remember();
+  model.nodes.push({id,label:id,role,ports:role==="server"||role==="nat"?1:4,
+    x:120+(model.nodes.length%5)*175,y:160+(Math.floor(model.nodes.length/5)%3)*150,enabled:true});
+  selected={kind:"node",id};refresh();sync();
+}
+for(const button of root.querySelectorAll("[data-role]"))button.addEventListener("click",()=>addNode(button.dataset.role));
+function loadPreset(name) {
+  remember();pending=null;selected=null;
+  if(name==="research")model=clone(baseResearch);
+  else {
+    model={schema_version:"network-editor-1",routing_mode:"graph",nodes:[
+      {id:"Host-1",label:"Ubuntu",role:"server",ports:1,x:80,y:220,enabled:true},
+      {id:"Switch-1",label:"SW1",role:"switch",ports:8,x:470,y:220,enabled:true},
+      {id:"NAT-1",label:"nat0",role:"nat",ports:1,x:470,y:540,enabled:true},
+      ...[1,2,3].map((n)=>({id:"Router-"+n,label:"Router-"+n,role:"router",ports:4,x:930,y:80+(n-1)*180,enabled:true}))],links:[]};
+    const wire=(id,a,ap,b,bp)=>({id,source:a,source_port:ap,target:b,target_port:bp,rate_gbps:1000,cable:id,srlgs:[],enabled:true});
+    model.links.push(wire("L1","Host-1",0,"Switch-1",0),wire("L2","Switch-1",1,"NAT-1",0));
+    for(let n=1;n<=3;n++)model.links.push(wire("R"+n,"Switch-1",n+1,"Router-"+n,0));
+  }
+  refresh();sync();
+}
+for(const button of root.querySelectorAll("[data-preset]"))button.addEventListener("click",()=>loadPreset(button.dataset.preset));
+function download(filename,text,type) {
+  const uri=URL.createObjectURL(new Blob([text],{type})),anchor=document.createElement("a");
+  anchor.href=uri;anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(uri),1000);
+}
+function csvExport() {
+  const headers=["link","source","source_port","target","target_port","rate_gbps","cable","srlgs","enabled"];
+  const quote=value=>'"'+String(value).replaceAll('"','""')+'"';
+  return [headers.join(","),...model.links.map(link=>headers.map(key=>quote(key==="link"?link.id:key==="srlgs"?link.srlgs.join("|"):link[key])).join(","))].join("\n");
+}
+function validate(value) {
+  if(!value||!Array.isArray(value.nodes)||!Array.isArray(value.links)||value.nodes.length<1||value.nodes.length>100||value.links.length>800)throw Error("장비 1–100개, 링크 최대 800개 JSON을 사용하세요.");
+  const ids=new Set(),ports=new Set(),linkIds=new Set();
+  for(const node of value.nodes){
+    if(typeof node.id!=="string"||!node.id||node.id.length>80||ids.has(node.id)||!roles.includes(node.role)||
+      !Number.isInteger(node.ports)||node.ports<1||node.ports>16||
+      !Number.isFinite(node.x)||node.x<0||node.x>1050||!Number.isFinite(node.y)||node.y<0||node.y>650||
+      node.x+nodeWidth(node)>1200||typeof node.label!=="string"||node.label.length>160||typeof node.enabled!=="boolean")throw Error("장비 ID·포트·좌표·상태를 확인하세요.");
+    ids.add(node.id);
+  }
+  for(const link of value.links){
+    if(typeof link.id!=="string"||!link.id||link.id.length>80||linkIds.has(link.id)||link.source===link.target||
+      !Number.isFinite(link.rate_gbps)||link.rate_gbps<=0||link.rate_gbps>1600||
+      typeof link.cable!=="string"||link.cable.length>160||!Array.isArray(link.srlgs)||link.srlgs.length>32||
+      link.srlgs.some(v=>typeof v!=="string"||!v||v.length>80)||typeof link.enabled!=="boolean")throw Error("링크 속성과 중복 ID를 확인하세요.");
+    for(const side of ["source","target"]){
+      const node=value.nodes.find(node=>node.id===link[side]),port=link[side+"_port"],key=JSON.stringify([link[side],port]);
+      if(!node||!Number.isInteger(port)||port<0||port>=node.ports||ports.has(key))throw Error("연결 포트가 없거나 중복 사용됐습니다.");
+      ports.add(key);
+    }
+    linkIds.add(link.id);
+  }
+  if(!["graph","leaf_spine"].includes(value.routing_mode))throw Error("경로 모델이 올바르지 않습니다.");
+  return clone(value);
+}
+for(const button of root.querySelectorAll("[data-action]"))button.addEventListener("click",()=>{
+  const action=button.dataset.action;
+  if(action==="move"||action==="connect"){
+    mode=action;pending=null;
+    for(const candidate of root.querySelectorAll('[data-action="move"],[data-action="connect"]'))candidate.setAttribute("aria-pressed",String(candidate.dataset.action===action));
+    renderCanvas();return;
+  }
+  if(action==="undo"){
+    if(history.length){model=JSON.parse(history.pop());selected=null;pending=null;refresh();sync();}
+    return;
+  }
+  if(action==="delete"&&selected){
+    if(selected.kind==="node"&&model.nodes.length===1)return say("최소 한 장비를 유지하세요.");
+    remember();
+    if(selected.kind==="node"){
+      model.nodes=model.nodes.filter(node=>node.id!==selected.id);
+      model.links=model.links.filter(link=>link.source!==selected.id&&link.target!==selected.id);
+    }else model.links=model.links.filter(link=>link.id!==selected.id);
+    selected=null;refresh();sync();return;
+  }
+  if(action==="fault"&&selected){
+    const item=(selected.kind==="node"?model.nodes:model.links).find(item=>item.id===selected.id);
+    remember();item.enabled=!item.enabled;refresh();sync();return;
+  }
+  if(action==="restore"){remember();for(const item of [...model.nodes,...model.links])item.enabled=true;refresh();sync();return;}
+  if(action==="fit"){
+    zoom=Math.max(.3,Math.min(1,$(".editor-board").clientWidth/1200));
+    $('[data-field="zoom"]').value=Math.round(zoom*100);renderCanvas();return;
+  }
+  if(action==="json")download("network-topology.json",JSON.stringify(model,null,2),"application/json");
+  if(action==="csv")download("network-connections.csv",csvExport(),"text/csv");
+  if(action==="svg"){
+    const drawing=svg.cloneNode(true);drawing.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    drawing.removeAttribute("style");drawing.setAttribute("width","1200");drawing.setAttribute("height","760");
+    download("network-diagram.svg",new XMLSerializer().serializeToString(drawing),"image/svg+xml");
+  }
+  if(action==="python"){
+    if(initial.callback)sync();
+    else $('[data-field="bridge"]').textContent="이 화면은 브라우저 모드입니다. JSON을 저장한 뒤 노트북의 파일 불러오기 셀을 사용하세요.";
+  }
+});
+$('[data-field="zoom"]').addEventListener("input",event=>{zoom=Number(event.target.value)/100;renderCanvas();});
+$('[data-field="routing"]').addEventListener("change",event=>{remember();model.routing_mode=event.target.value;refresh();sync();});
+for(const name of ["source","target"])$('[data-field="'+name+'"]').addEventListener("change",renderCanvas);
+$('[data-field="import"]').addEventListener("change",async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+    if(file.size>2000000)throw Error("2MB 이하 JSON을 사용하세요.");
+    const imported=validate(JSON.parse(await file.text()));
+    remember();model=imported;selected=null;pending=null;refresh();sync();
+  }catch(error){say(error.message);}
+  event.target.value="";
+});
+refresh();
+if(initial.callback)sync();
+
+})(document.getElementById("mpo-editor-ac35e803980c4db289ab04a329f3226a"),{"model": {"schema_version": "network-editor-1", "routing_mode": "leaf_spine", "nodes": [{"id": "Spine-1", "label": "Spine-1", "role": "spine", "ports": 4, "x": 300, "y": 90, "enabled": true}, {"id": "Spine-2", "label": "Spine-2", "role": "spine", "ports": 4, "x": 880, "y": 90, "enabled": true}, {"id": "Leaf-1", "label": "Leaf-1", "role": "leaf", "ports": 3, "x": 90, "y": 330, "enabled": true}, {"id": "Host-1", "label": "Host-1", "role": "server", "ports": 1, "x": 90, "y": 580, "enabled": true}, {"id": "Leaf-2", "label": "Leaf-2", "role": "leaf", "ports": 3, "x": 380, "y": 330, "enabled": true}, {"id": "Host-2", "label": "Host-2", "role": "server", "ports": 1, "x": 380, "y": 580, "enabled": true}, {"id": "Leaf-3", "label": "Leaf-3", "role": "leaf", "ports": 3, "x": 670, "y": 330, "enabled": true}, {"id": "Host-3", "label": "Host-3", "role": "server", "ports": 1, "x": 670, "y": 580, "enabled": true}, {"id": "Leaf-4", "label": "Leaf-4", "role": "leaf", "ports": 3, "x": 960, "y": 330, "enabled": true}, {"id": "Host-4", "label": "Host-4", "role": "server", "ports": 1, "x": 960, "y": 580, "enabled": true}], "links": [{"id": "S1L1", "source": "Spine-1", "source_port": 0, "target": "Leaf-1", "target_port": 0, "rate_gbps": 400, "cable": "T1", "srlgs": ["TRAY-W"], "enabled": true}, {"id": "S1L2", "source": "Spine-1", "source_port": 1, "target": "Leaf-2", "target_port": 0, "rate_gbps": 400, "cable": "T2", "srlgs": ["TRAY-W"], "enabled": true}, {"id": "S1L3", "source": "Spine-1", "source_port": 2, "target": "Leaf-3", "target_port": 0, "rate_gbps": 400, "cable": "T3", "srlgs": ["TRAY-E"], "enabled": true}, {"id": "S1L4", "source": "Spine-1", "source_port": 3, "target": "Leaf-4", "target_port": 0, "rate_gbps": 400, "cable": "T4", "srlgs": ["TRAY-E"], "enabled": true}, {"id": "S2L1", "source": "Spine-2", "source_port": 0, "target": "Leaf-1", "target_port": 1, "rate_gbps": 400, "cable": "T1", "srlgs": ["TRAY-W"], "enabled": true}, {"id": "S2L2", "source": "Spine-2", "source_port": 1, "target": "Leaf-2", "target_port": 1, "rate_gbps": 400, "cable": "T2", "srlgs": ["TRAY-W"], "enabled": true}, {"id": "S2L3", "source": "Spine-2", "source_port": 2, "target": "Leaf-3", "target_port": 1, "rate_gbps": 400, "cable": "T3", "srlgs": ["TRAY-E"], "enabled": true}, {"id": "S2L4", "source": "Spine-2", "source_port": 3, "target": "Leaf-4", "target_port": 1, "rate_gbps": 400, "cable": "T4", "srlgs": ["TRAY-E"], "enabled": true}, {"id": "ACCESS1", "source": "Leaf-1", "source_port": 2, "target": "Host-1", "target_port": 0, "rate_gbps": 100, "cable": "ACCESS1", "srlgs": [], "enabled": true}, {"id": "ACCESS2", "source": "Leaf-2", "source_port": 2, "target": "Host-2", "target_port": 0, "rate_gbps": 100, "cable": "ACCESS2", "srlgs": [], "enabled": true}, {"id": "ACCESS3", "source": "Leaf-3", "source_port": 2, "target": "Host-3", "target_port": 0, "rate_gbps": 100, "cable": "ACCESS3", "srlgs": [], "enabled": true}, {"id": "ACCESS4", "source": "Leaf-4", "source_port": 2, "target": "Host-4", "target_port": 0, "rate_gbps": 100, "cable": "ACCESS4", "srlgs": [], "enabled": true}]}, "callback": null});</script></body></html>

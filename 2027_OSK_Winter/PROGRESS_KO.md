@@ -21,3 +21,5 @@
 [STEP 7 검증](validation_report/STEP7.md) · [연구 앱](research/) · [논문 결과](research_report/RESULTS_KO.md)
 
 [Colab 비교 노트북](colab/README.md) · [Colab 검증 보고서](validation_report/COLAB.md)
+
+[Colab 네트워크 편집기](colab/editor/README.md) · [편집기 검증](validation_report/COLAB_EDITOR.md)

@@ -1,0 +1,17 @@
+.mpo-editor{font:14px system-ui,sans-serif;color:#15364b;background:#f4f7fa;border:1px solid #b9cbd7;border-radius:10px;overflow:hidden;text-align:left}
+.mpo-editor *{box-sizing:border-box}.mpo-editor button,.mpo-editor input,.mpo-editor select{font:inherit;color:#15364b}
+.mpo-editor button{border:1px solid #b9cbd7;background:#fff;border-radius:5px;padding:7px 9px;cursor:pointer}
+.mpo-editor button:hover{background:#e1eff5}.mpo-editor button[aria-pressed=true]{background:#155e7b;color:white}
+.mpo-editor button:focus-visible,.mpo-editor input:focus-visible,.mpo-editor select:focus-visible{outline:3px solid #e9b34e}
+.mpo-editor .editor-header{display:flex;gap:20px;align-items:center;padding:14px;background:#153c53;color:#fff}
+.mpo-editor .editor-header span{font-size:12px}.mpo-editor .editor-toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px}
+.mpo-editor .editor-toolbar label{display:flex;align-items:center;gap:5px}.mpo-editor .editor-toolbar input{width:80px}
+.mpo-editor .editor-layout{display:grid;grid-template-columns:145px minmax(300px,1fr) 220px;min-height:460px}
+.mpo-editor .editor-palette,.mpo-editor .editor-properties{padding:12px;background:#fff;max-height:560px;overflow:auto}
+.mpo-editor h3{font-size:13px;margin:8px 0 12px}.mpo-editor .editor-palette button,.mpo-editor .editor-properties>button{display:block;width:100%;margin:7px 0}
+.mpo-editor label{display:block;font-size:12px;margin-top:9px}.mpo-editor select,.mpo-editor .editor-properties input{width:100%;border:1px solid #b9cbd7;border-radius:4px;padding:6px}
+.mpo-editor .editor-properties input[type=checkbox]{width:auto}.mpo-editor .editor-board{overflow:auto;height:560px;background:radial-gradient(#d7e3ea 1px,transparent 1px);background-size:20px 20px;touch-action:none}
+.mpo-editor svg{display:block;touch-action:none;max-width:none}.mpo-editor .editor-status{margin:0;padding:10px 14px;background:#e7f1f5;font-size:13px}
+.mpo-editor .editor-bridge{font-size:12px;margin:0;padding:7px 14px}.mpo-editor .editor-path{line-height:1.5;font-size:12px}
+.mpo-editor .editor-import{padding:8px;border:1px dashed #9ab5c5}.mpo-editor .editor-import input{font-size:11px;padding:2px}
+@media(max-width:800px){.mpo-editor .editor-layout{grid-template-columns:115px minmax(250px,1fr)}.mpo-editor .editor-properties{grid-column:1/-1;max-height:none;display:block}.mpo-editor .editor-board{height:430px}.mpo-editor .editor-header span{display:none}}

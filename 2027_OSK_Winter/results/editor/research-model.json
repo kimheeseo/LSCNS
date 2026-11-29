@@ -1,0 +1,246 @@
+{
+  "schema_version": "network-editor-1",
+  "routing_mode": "leaf_spine",
+  "nodes": [
+    {
+      "id": "Spine-1",
+      "label": "Spine-1",
+      "role": "spine",
+      "ports": 4,
+      "x": 300,
+      "y": 90,
+      "enabled": true
+    },
+    {
+      "id": "Spine-2",
+      "label": "Spine-2",
+      "role": "spine",
+      "ports": 4,
+      "x": 880,
+      "y": 90,
+      "enabled": true
+    },
+    {
+      "id": "Leaf-1",
+      "label": "Leaf-1",
+      "role": "leaf",
+      "ports": 3,
+      "x": 90,
+      "y": 330,
+      "enabled": true
+    },
+    {
+      "id": "Host-1",
+      "label": "Host-1",
+      "role": "server",
+      "ports": 1,
+      "x": 90,
+      "y": 580,
+      "enabled": true
+    },
+    {
+      "id": "Leaf-2",
+      "label": "Leaf-2",
+      "role": "leaf",
+      "ports": 3,
+      "x": 380,
+      "y": 330,
+      "enabled": true
+    },
+    {
+      "id": "Host-2",
+      "label": "Host-2",
+      "role": "server",
+      "ports": 1,
+      "x": 380,
+      "y": 580,
+      "enabled": true
+    },
+    {
+      "id": "Leaf-3",
+      "label": "Leaf-3",
+      "role": "leaf",
+      "ports": 3,
+      "x": 670,
+      "y": 330,
+      "enabled": true
+    },
+    {
+      "id": "Host-3",
+      "label": "Host-3",
+      "role": "server",
+      "ports": 1,
+      "x": 670,
+      "y": 580,
+      "enabled": true
+    },
+    {
+      "id": "Leaf-4",
+      "label": "Leaf-4",
+      "role": "leaf",
+      "ports": 3,
+      "x": 960,
+      "y": 330,
+      "enabled": true
+    },
+    {
+      "id": "Host-4",
+      "label": "Host-4",
+      "role": "server",
+      "ports": 1,
+      "x": 960,
+      "y": 580,
+      "enabled": true
+    }
+  ],
+  "links": [
+    {
+      "id": "S1L1",
+      "source": "Spine-1",
+      "source_port": 0,
+      "target": "Leaf-1",
+      "target_port": 0,
+      "rate_gbps": 400,
+      "cable": "T1",
+      "srlgs": [
+        "TRAY-W"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S1L2",
+      "source": "Spine-1",
+      "source_port": 1,
+      "target": "Leaf-2",
+      "target_port": 0,
+      "rate_gbps": 400,
+      "cable": "T2",
+      "srlgs": [
+        "TRAY-W"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S1L3",
+      "source": "Spine-1",
+      "source_port": 2,
+      "target": "Leaf-3",
+      "target_port": 0,
+      "rate_gbps": 400,
+      "cable": "T3",
+      "srlgs": [
+        "TRAY-E"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S1L4",
+      "source": "Spine-1",
+      "source_port": 3,
+      "target": "Leaf-4",
+      "target_port": 0,
+      "rate_gbps": 400,
+      "cable": "T4",
+      "srlgs": [
+        "TRAY-E"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S2L1",
+      "source": "Spine-2",
+      "source_port": 0,
+      "target": "Leaf-1",
+      "target_port": 1,
+      "rate_gbps": 400,
+      "cable": "T1",
+      "srlgs": [
+        "TRAY-W"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S2L2",
+      "source": "Spine-2",
+      "source_port": 1,
+      "target": "Leaf-2",
+      "target_port": 1,
+      "rate_gbps": 400,
+      "cable": "T2",
+      "srlgs": [
+        "TRAY-W"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S2L3",
+      "source": "Spine-2",
+      "source_port": 2,
+      "target": "Leaf-3",
+      "target_port": 1,
+      "rate_gbps": 400,
+      "cable": "T3",
+      "srlgs": [
+        "TRAY-E"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "S2L4",
+      "source": "Spine-2",
+      "source_port": 3,
+      "target": "Leaf-4",
+      "target_port": 1,
+      "rate_gbps": 400,
+      "cable": "T4",
+      "srlgs": [
+        "TRAY-E"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "ACCESS1",
+      "source": "Leaf-1",
+      "source_port": 2,
+      "target": "Host-1",
+      "target_port": 0,
+      "rate_gbps": 100,
+      "cable": "ACCESS1",
+      "srlgs": [],
+      "enabled": true
+    },
+    {
+      "id": "ACCESS2",
+      "source": "Leaf-2",
+      "source_port": 2,
+      "target": "Host-2",
+      "target_port": 0,
+      "rate_gbps": 100,
+      "cable": "ACCESS2",
+      "srlgs": [],
+      "enabled": true
+    },
+    {
+      "id": "ACCESS3",
+      "source": "Leaf-3",
+      "source_port": 2,
+      "target": "Host-3",
+      "target_port": 0,
+      "rate_gbps": 100,
+      "cable": "ACCESS3",
+      "srlgs": [],
+      "enabled": true
+    },
+    {
+      "id": "ACCESS4",
+      "source": "Leaf-4",
+      "source_port": 2,
+      "target": "Host-4",
+      "target_port": 0,
+      "rate_gbps": 100,
+      "cable": "ACCESS4",
+      "srlgs": [],
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Server]
+host = 127.0.0.1
+port = 13080
+; Set projects_path and images_path to writable absolute directories.
+; ubridge_path = /usr/local/bin/ubridge
+report_errors = false
+
+[Qemu]
+enable_kvm = false

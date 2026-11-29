@@ -1,0 +1,934 @@
+{
+  "bgp_summary": {
+    "routerId": "10.255.0.2",
+    "as": 65000,
+    "vrfId": 0,
+    "vrfName": "default",
+    "tableVersion": 4,
+    "ribCount": 7,
+    "ribMemory": 896,
+    "peerCount": 4,
+    "peerMemory": 96224,
+    "peers": {
+      "10.2.1.2": {
+        "hostname": "Leaf-1",
+        "softwareVersion": "n/a",
+        "remoteAs": 65101,
+        "localAs": 65000,
+        "version": 4,
+        "msgRcvd": 9,
+        "msgSent": 9,
+        "tableVersion": 4,
+        "outq": 0,
+        "inq": 0,
+        "peerUptime": "00:00:03",
+        "peerUptimeMsec": 3000,
+        "peerUptimeEstablishedEpoch": 1795936216,
+        "pfxRcd": 1,
+        "pfxSnt": 4,
+        "state": "Established",
+        "peerState": "OK",
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "idType": "ipv4"
+      },
+      "10.2.2.2": {
+        "hostname": "Leaf-2",
+        "softwareVersion": "n/a",
+        "remoteAs": 65102,
+        "localAs": 65000,
+        "version": 4,
+        "msgRcvd": 9,
+        "msgSent": 9,
+        "tableVersion": 4,
+        "outq": 0,
+        "inq": 0,
+        "peerUptime": "00:00:03",
+        "peerUptimeMsec": 3000,
+        "peerUptimeEstablishedEpoch": 1795936216,
+        "pfxRcd": 1,
+        "pfxSnt": 4,
+        "state": "Established",
+        "peerState": "OK",
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "idType": "ipv4"
+      },
+      "10.2.3.2": {
+        "hostname": "Leaf-3",
+        "softwareVersion": "n/a",
+        "remoteAs": 65103,
+        "localAs": 65000,
+        "version": 4,
+        "msgRcvd": 11,
+        "msgSent": 11,
+        "tableVersion": 4,
+        "outq": 0,
+        "inq": 0,
+        "peerUptime": "00:00:05",
+        "peerUptimeMsec": 5000,
+        "peerUptimeEstablishedEpoch": 1795936214,
+        "pfxRcd": 1,
+        "pfxSnt": 4,
+        "state": "Established",
+        "peerState": "OK",
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "idType": "ipv4"
+      },
+      "10.2.4.2": {
+        "hostname": "Leaf-4",
+        "softwareVersion": "n/a",
+        "remoteAs": 65104,
+        "localAs": 65000,
+        "version": 4,
+        "msgRcvd": 9,
+        "msgSent": 9,
+        "tableVersion": 4,
+        "outq": 0,
+        "inq": 0,
+        "peerUptime": "00:00:03",
+        "peerUptimeMsec": 3000,
+        "peerUptimeEstablishedEpoch": 1795936216,
+        "pfxRcd": 1,
+        "pfxSnt": 4,
+        "state": "Established",
+        "peerState": "OK",
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "idType": "ipv4"
+      }
+    },
+    "failedPeers": 0,
+    "displayedPeers": 4,
+    "totalPeers": 4,
+    "dynamicPeers": 0,
+    "bestPath": {
+      "multiPathRelax": "false"
+    }
+  },
+  "bgp_rib": {
+    "vrfId": 0,
+    "vrfName": "default",
+    "tableVersion": 4,
+    "routerId": "10.255.0.2",
+    "defaultLocPrf": 100,
+    "localAS": 65000,
+    "routes": {
+      "192.168.1.0/24": [
+        {
+          "valid": true,
+          "bestpath": true,
+          "selectionReason": "First path received",
+          "pathFrom": "external",
+          "prefix": "192.168.1.0",
+          "prefixLen": 24,
+          "network": "192.168.1.0/24",
+          "version": 3,
+          "metric": 0,
+          "weight": 0,
+          "peerId": "10.2.1.2",
+          "path": "65101",
+          "origin": "IGP",
+          "nexthops": [
+            {
+              "ip": "10.2.1.2",
+              "hostname": "Leaf-1",
+              "afi": "ipv4",
+              "used": true
+            }
+          ]
+        }
+      ],
+      "192.168.2.0/24": [
+        {
+          "valid": true,
+          "bestpath": true,
+          "selectionReason": "First path received",
+          "pathFrom": "external",
+          "prefix": "192.168.2.0",
+          "prefixLen": 24,
+          "network": "192.168.2.0/24",
+          "version": 2,
+          "metric": 0,
+          "weight": 0,
+          "peerId": "10.2.2.2",
+          "path": "65102",
+          "origin": "IGP",
+          "nexthops": [
+            {
+              "ip": "10.2.2.2",
+              "hostname": "Leaf-2",
+              "afi": "ipv4",
+              "used": true
+            }
+          ]
+        }
+      ],
+      "192.168.3.0/24": [
+        {
+          "valid": true,
+          "bestpath": true,
+          "selectionReason": "First path received",
+          "pathFrom": "external",
+          "prefix": "192.168.3.0",
+          "prefixLen": 24,
+          "network": "192.168.3.0/24",
+          "version": 1,
+          "metric": 0,
+          "weight": 0,
+          "peerId": "10.2.3.2",
+          "path": "65103",
+          "origin": "IGP",
+          "nexthops": [
+            {
+              "ip": "10.2.3.2",
+              "hostname": "Leaf-3",
+              "afi": "ipv4",
+              "used": true
+            }
+          ]
+        }
+      ],
+      "192.168.4.0/24": [
+        {
+          "valid": true,
+          "bestpath": true,
+          "selectionReason": "First path received",
+          "pathFrom": "external",
+          "prefix": "192.168.4.0",
+          "prefixLen": 24,
+          "network": "192.168.4.0/24",
+          "version": 4,
+          "metric": 0,
+          "weight": 0,
+          "peerId": "10.2.4.2",
+          "path": "65104",
+          "origin": "IGP",
+          "nexthops": [
+            {
+              "ip": "10.2.4.2",
+              "hostname": "Leaf-4",
+              "afi": "ipv4",
+              "used": true
+            }
+          ]
+        }
+      ]
+    },
+    "totalRoutes": 4,
+    "totalPaths": 4
+  },
+  "frr_rib": {
+    "10.2.1.0/30": [
+      {
+        "prefix": "10.2.1.0/30",
+        "prefixLen": 30,
+        "protocol": "connected",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 12,
+        "installedNexthopGroupId": 12,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 2,
+            "interfaceName": "eth0",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.1.1/32": [
+      {
+        "prefix": "10.2.1.1/32",
+        "prefixLen": 32,
+        "protocol": "local",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 12,
+        "installedNexthopGroupId": 12,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 2,
+            "interfaceName": "eth0",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.2.0/30": [
+      {
+        "prefix": "10.2.2.0/30",
+        "prefixLen": 30,
+        "protocol": "connected",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 13,
+        "installedNexthopGroupId": 13,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 3,
+            "interfaceName": "eth1",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.2.1/32": [
+      {
+        "prefix": "10.2.2.1/32",
+        "prefixLen": 32,
+        "protocol": "local",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 13,
+        "installedNexthopGroupId": 13,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 3,
+            "interfaceName": "eth1",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.3.0/30": [
+      {
+        "prefix": "10.2.3.0/30",
+        "prefixLen": 30,
+        "protocol": "connected",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 14,
+        "installedNexthopGroupId": 14,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 4,
+            "interfaceName": "eth2",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.3.1/32": [
+      {
+        "prefix": "10.2.3.1/32",
+        "prefixLen": 32,
+        "protocol": "local",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 14,
+        "installedNexthopGroupId": 14,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 4,
+            "interfaceName": "eth2",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.4.0/30": [
+      {
+        "prefix": "10.2.4.0/30",
+        "prefixLen": 30,
+        "protocol": "connected",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 15,
+        "installedNexthopGroupId": 15,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 5,
+            "interfaceName": "eth3",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.2.4.1/32": [
+      {
+        "prefix": "10.2.4.1/32",
+        "prefixLen": 32,
+        "protocol": "local",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 15,
+        "installedNexthopGroupId": 15,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 5,
+            "interfaceName": "eth3",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "10.255.0.2/32": [
+      {
+        "prefix": "10.255.0.2/32",
+        "prefixLen": 32,
+        "protocol": "local",
+        "vrfId": 0,
+        "vrfName": "default",
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 0,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 16,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 1,
+            "interfaceName": "lo",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "prefix": "10.255.0.2/32",
+        "prefixLen": 32,
+        "protocol": "connected",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 0,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 16,
+        "installedNexthopGroupId": 16,
+        "uptime": "00:00:06",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "directlyConnected": true,
+            "interfaceIndex": 1,
+            "interfaceName": "lo",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "192.168.1.0/24": [
+      {
+        "prefix": "192.168.1.0/24",
+        "prefixLen": 24,
+        "protocol": "bgp",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 20,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 25,
+        "installedNexthopGroupId": 25,
+        "uptime": "00:00:01",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "ip": "10.2.1.2",
+            "afi": "ipv4",
+            "interfaceIndex": 2,
+            "interfaceName": "eth0",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "192.168.2.0/24": [
+      {
+        "prefix": "192.168.2.0/24",
+        "prefixLen": 24,
+        "protocol": "bgp",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 20,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 22,
+        "installedNexthopGroupId": 22,
+        "uptime": "00:00:01",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "ip": "10.2.2.2",
+            "afi": "ipv4",
+            "interfaceIndex": 3,
+            "interfaceName": "eth1",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "192.168.3.0/24": [
+      {
+        "prefix": "192.168.3.0/24",
+        "prefixLen": 24,
+        "protocol": "bgp",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 20,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 20,
+        "installedNexthopGroupId": 20,
+        "uptime": "00:00:03",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "ip": "10.2.3.2",
+            "afi": "ipv4",
+            "interfaceIndex": 4,
+            "interfaceName": "eth2",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ],
+    "192.168.4.0/24": [
+      {
+        "prefix": "192.168.4.0/24",
+        "prefixLen": 24,
+        "protocol": "bgp",
+        "vrfId": 0,
+        "vrfName": "default",
+        "selected": true,
+        "destSelected": true,
+        "distance": 20,
+        "metric": 0,
+        "installed": true,
+        "table": 254,
+        "internalStatus": 16,
+        "internalFlags": 8,
+        "internalNextHopNum": 1,
+        "internalNextHopActiveNum": 1,
+        "nexthopGroupId": 26,
+        "installedNexthopGroupId": 26,
+        "uptime": "00:00:01",
+        "nexthops": [
+          {
+            "flags": 3,
+            "fib": true,
+            "ip": "10.2.4.2",
+            "afi": "ipv4",
+            "interfaceIndex": 5,
+            "interfaceName": "eth3",
+            "active": true,
+            "weight": 1
+          }
+        ]
+      }
+    ]
+  },
+  "linux_fib": [
+    {
+      "dst": "10.2.1.0/30",
+      "dev": "eth0",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.2.1.1",
+      "flags": []
+    },
+    {
+      "dst": "10.2.2.0/30",
+      "dev": "eth1",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.2.2.1",
+      "flags": []
+    },
+    {
+      "dst": "10.2.3.0/30",
+      "dev": "eth2",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.2.3.1",
+      "flags": []
+    },
+    {
+      "dst": "10.2.4.0/30",
+      "dev": "eth3",
+      "protocol": "kernel",
+      "scope": "link",
+      "prefsrc": "10.2.4.1",
+      "flags": []
+    },
+    {
+      "dst": "192.168.1.0/24",
+      "nhid": 25,
+      "gateway": "10.2.1.2",
+      "dev": "eth0",
+      "protocol": "bgp",
+      "metric": 20,
+      "flags": []
+    },
+    {
+      "dst": "192.168.2.0/24",
+      "nhid": 22,
+      "gateway": "10.2.2.2",
+      "dev": "eth1",
+      "protocol": "bgp",
+      "metric": 20,
+      "flags": []
+    },
+    {
+      "dst": "192.168.3.0/24",
+      "nhid": 20,
+      "gateway": "10.2.3.2",
+      "dev": "eth2",
+      "protocol": "bgp",
+      "metric": 20,
+      "flags": []
+    },
+    {
+      "dst": "192.168.4.0/24",
+      "nhid": 26,
+      "gateway": "10.2.4.2",
+      "dev": "eth3",
+      "protocol": "bgp",
+      "metric": 20,
+      "flags": []
+    }
+  ],
+  "linux_nexthops": [
+    {
+      "id": 20,
+      "gateway": "10.2.3.2",
+      "dev": "eth2",
+      "scope": "link",
+      "protocol": "zebra",
+      "flags": []
+    },
+    {
+      "id": 22,
+      "gateway": "10.2.2.2",
+      "dev": "eth1",
+      "scope": "link",
+      "protocol": "zebra",
+      "flags": []
+    },
+    {
+      "id": 25,
+      "gateway": "10.2.1.2",
+      "dev": "eth0",
+      "scope": "link",
+      "protocol": "zebra",
+      "flags": []
+    },
+    {
+      "id": 26,
+      "gateway": "10.2.4.2",
+      "dev": "eth3",
+      "scope": "link",
+      "protocol": "zebra",
+      "flags": []
+    }
+  ],
+  "addresses": [
+    {
+      "ifindex": 1,
+      "ifname": "lo",
+      "flags": [
+        "LOOPBACK",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 65536,
+      "qdisc": "noqueue",
+      "operstate": "UNKNOWN",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "127.0.0.1",
+          "prefixlen": 8,
+          "scope": "host",
+          "label": "lo",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        },
+        {
+          "family": "inet",
+          "local": "10.255.0.2",
+          "prefixlen": 32,
+          "broadcast": "10.255.0.2",
+          "scope": "global",
+          "label": "lo",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 2,
+      "ifname": "eth0",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "fq_codel",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "10.2.1.1",
+          "prefixlen": 30,
+          "broadcast": "10.2.1.3",
+          "scope": "global",
+          "label": "eth0",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 3,
+      "ifname": "eth1",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "fq_codel",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "10.2.2.1",
+          "prefixlen": 30,
+          "broadcast": "10.2.2.3",
+          "scope": "global",
+          "label": "eth1",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 4,
+      "ifname": "eth2",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "fq_codel",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "10.2.3.1",
+          "prefixlen": 30,
+          "broadcast": "10.2.3.3",
+          "scope": "global",
+          "label": "eth2",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 5,
+      "ifname": "eth3",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "fq_codel",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "10.2.4.1",
+          "prefixlen": 30,
+          "broadcast": "10.2.4.3",
+          "scope": "global",
+          "label": "eth3",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+=== host-1-to-2 ===
+$ ping -c 3 -W 2 192.168.2.10
+PING 192.168.2.10 (192.168.2.10): 56 data bytes
+64 bytes from 192.168.2.10: seq=0 ttl=61 time=34.892 ms
+64 bytes from 192.168.2.10: seq=1 ttl=61 time=5.379 ms
+64 bytes from 192.168.2.10: seq=2 ttl=61 time=6.197 ms
+
+--- 192.168.2.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 5.379/15.489/34.892 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.2.10
+traceroute to 192.168.2.10 (192.168.2.10), 5 hops max, 46 byte packets
+ 1  192.168.1.1  11.196 ms
+ 2  10.2.1.1  6.783 ms
+ 3  10.2.2.2  7.324 ms
+ 4  192.168.2.10  7.789 ms
+
+=== host-1-to-3 ===
+$ ping -c 3 -W 2 192.168.3.10
+PING 192.168.3.10 (192.168.3.10): 56 data bytes
+64 bytes from 192.168.3.10: seq=0 ttl=61 time=4.319 ms
+64 bytes from 192.168.3.10: seq=1 ttl=61 time=4.619 ms
+64 bytes from 192.168.3.10: seq=2 ttl=61 time=4.112 ms
+
+--- 192.168.3.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 4.112/4.350/4.619 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.3.10
+traceroute to 192.168.3.10 (192.168.3.10), 5 hops max, 46 byte packets
+ 1  192.168.1.1  1.449 ms
+ 2  10.2.1.1  2.645 ms
+ 3  10.2.3.2  2.465 ms
+ 4  192.168.3.10  8.727 ms
+
+=== host-1-to-4 ===
+$ ping -c 3 -W 2 192.168.4.10
+PING 192.168.4.10 (192.168.4.10): 56 data bytes
+64 bytes from 192.168.4.10: seq=0 ttl=61 time=2.443 ms
+64 bytes from 192.168.4.10: seq=1 ttl=61 time=2.931 ms
+64 bytes from 192.168.4.10: seq=2 ttl=61 time=7.383 ms
+
+--- 192.168.4.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 2.443/4.252/7.383 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.4.10
+traceroute to 192.168.4.10 (192.168.4.10), 5 hops max, 46 byte packets
+ 1  192.168.1.1  0.813 ms
+ 2  10.2.1.1  1.884 ms
+ 3  10.2.4.2  3.027 ms
+ 4  192.168.4.10  8.255 ms
+
+=== host-2-to-1 ===
+$ ping -c 3 -W 2 192.168.1.10
+PING 192.168.1.10 (192.168.1.10): 56 data bytes
+64 bytes from 192.168.1.10: seq=0 ttl=61 time=28.688 ms
+64 bytes from 192.168.1.10: seq=1 ttl=61 time=2.953 ms
+64 bytes from 192.168.1.10: seq=2 ttl=61 time=7.881 ms
+
+--- 192.168.1.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 2.953/13.174/28.688 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.1.10
+traceroute to 192.168.1.10 (192.168.1.10), 5 hops max, 46 byte packets
+ 1  192.168.2.1  9.416 ms
+ 2  10.2.2.1  6.388 ms
+ 3  10.1.1.2  4.073 ms
+ 4  192.168.1.10  11.766 ms
+
+=== host-2-to-3 ===
+$ ping -c 3 -W 2 192.168.3.10
+PING 192.168.3.10 (192.168.3.10): 56 data bytes
+64 bytes from 192.168.3.10: seq=0 ttl=61 time=4.326 ms
+64 bytes from 192.168.3.10: seq=1 ttl=61 time=3.470 ms
+64 bytes from 192.168.3.10: seq=2 ttl=61 time=3.913 ms
+
+--- 192.168.3.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.470/3.903/4.326 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.3.10
+traceroute to 192.168.3.10 (192.168.3.10), 5 hops max, 46 byte packets
+ 1  192.168.2.1  2.319 ms
+ 2  10.1.2.1  3.872 ms
+ 3  10.2.3.2  2.804 ms
+ 4  192.168.3.10  5.267 ms
+
+=== host-2-to-4 ===
+$ ping -c 3 -W 2 192.168.4.10
+PING 192.168.4.10 (192.168.4.10): 56 data bytes
+64 bytes from 192.168.4.10: seq=0 ttl=61 time=2.773 ms
+64 bytes from 192.168.4.10: seq=1 ttl=61 time=2.908 ms
+64 bytes from 192.168.4.10: seq=2 ttl=61 time=3.567 ms
+
+--- 192.168.4.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 2.773/3.082/3.567 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.4.10
+traceroute to 192.168.4.10 (192.168.4.10), 5 hops max, 46 byte packets
+ 1  192.168.2.1  1.277 ms
+ 2  10.2.2.1  1.368 ms
+ 3  10.1.4.2  2.932 ms
+ 4  192.168.4.10  2.565 ms
+
+=== host-3-to-1 ===
+$ ping -c 3 -W 2 192.168.1.10
+PING 192.168.1.10 (192.168.1.10): 56 data bytes
+64 bytes from 192.168.1.10: seq=0 ttl=61 time=35.912 ms
+64 bytes from 192.168.1.10: seq=1 ttl=61 time=4.333 ms
+64 bytes from 192.168.1.10: seq=2 ttl=61 time=5.391 ms
+
+--- 192.168.1.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 4.333/15.212/35.912 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.1.10
+traceroute to 192.168.1.10 (192.168.1.10), 5 hops max, 46 byte packets
+ 1  192.168.3.1  9.632 ms
+ 2  10.1.3.1  10.755 ms
+ 3  10.2.1.2  9.586 ms
+ 4  192.168.1.10  8.063 ms
+
+=== host-3-to-2 ===
+$ ping -c 3 -W 2 192.168.2.10
+PING 192.168.2.10 (192.168.2.10): 56 data bytes
+64 bytes from 192.168.2.10: seq=0 ttl=61 time=3.385 ms
+64 bytes from 192.168.2.10: seq=1 ttl=61 time=5.356 ms
+64 bytes from 192.168.2.10: seq=2 ttl=61 time=4.323 ms
+
+--- 192.168.2.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.385/4.354/5.356 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.2.10
+traceroute to 192.168.2.10 (192.168.2.10), 5 hops max, 46 byte packets
+ 1  192.168.3.1  1.741 ms
+ 2  10.1.3.1  3.829 ms
+ 3  10.1.2.2  2.361 ms
+ 4  192.168.2.10  2.862 ms
+
+=== host-3-to-4 ===
+$ ping -c 3 -W 2 192.168.4.10
+PING 192.168.4.10 (192.168.4.10): 56 data bytes
+64 bytes from 192.168.4.10: seq=0 ttl=61 time=4.632 ms
+64 bytes from 192.168.4.10: seq=1 ttl=61 time=4.670 ms
+64 bytes from 192.168.4.10: seq=2 ttl=61 time=4.639 ms
+
+--- 192.168.4.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 4.632/4.647/4.670 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.4.10
+traceroute to 192.168.4.10 (192.168.4.10), 5 hops max, 46 byte packets
+ 1  192.168.3.1  1.007 ms
+ 2  10.1.3.1  3.293 ms
+ 3  10.2.4.2  4.422 ms
+ 4  192.168.4.10  8.575 ms
+
+=== host-4-to-1 ===
+$ ping -c 3 -W 2 192.168.1.10
+PING 192.168.1.10 (192.168.1.10): 56 data bytes
+64 bytes from 192.168.1.10: seq=0 ttl=61 time=34.802 ms
+64 bytes from 192.168.1.10: seq=1 ttl=61 time=5.102 ms
+64 bytes from 192.168.1.10: seq=2 ttl=61 time=7.219 ms
+
+--- 192.168.1.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 5.102/15.707/34.802 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.1.10
+traceroute to 192.168.1.10 (192.168.1.10), 5 hops max, 46 byte packets
+ 1  192.168.4.1  12.226 ms
+ 2  10.2.4.1  3.704 ms
+ 3  10.2.1.2  2.667 ms
+ 4  192.168.1.10  8.201 ms
+
+=== host-4-to-2 ===
+$ ping -c 3 -W 2 192.168.2.10
+PING 192.168.2.10 (192.168.2.10): 56 data bytes
+64 bytes from 192.168.2.10: seq=0 ttl=61 time=3.396 ms
+64 bytes from 192.168.2.10: seq=1 ttl=61 time=3.295 ms
+64 bytes from 192.168.2.10: seq=2 ttl=61 time=7.038 ms
+
+--- 192.168.2.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.295/4.576/7.038 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.2.10
+traceroute to 192.168.2.10 (192.168.2.10), 5 hops max, 46 byte packets
+ 1  192.168.4.1  1.463 ms
+ 2  10.2.4.1  1.381 ms
+ 3  10.1.2.2  1.890 ms
+ 4  192.168.2.10  2.981 ms
+
+=== host-4-to-3 ===
+$ ping -c 3 -W 2 192.168.3.10
+PING 192.168.3.10 (192.168.3.10): 56 data bytes
+64 bytes from 192.168.3.10: seq=0 ttl=61 time=2.790 ms
+64 bytes from 192.168.3.10: seq=1 ttl=61 time=2.875 ms
+64 bytes from 192.168.3.10: seq=2 ttl=61 time=5.914 ms
+
+--- 192.168.3.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 2.790/3.859/5.914 ms
+
+$ traceroute -n -q 1 -w 2 -m 5 192.168.3.10
+traceroute to 192.168.3.10 (192.168.3.10), 5 hops max, 46 byte packets
+ 1  192.168.4.1  1.187 ms
+ 2  10.1.4.1  1.223 ms
+ 3  10.1.3.2  2.467 ms
+ 4  192.168.3.10  2.383 ms

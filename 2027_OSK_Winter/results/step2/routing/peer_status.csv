@@ -1,0 +1,17 @@
+router,peer,remote_as,state,received_prefixes
+Spine-1,10.1.1.2,65101,Established,1
+Spine-1,10.1.2.2,65102,Established,1
+Spine-1,10.1.3.2,65103,Established,1
+Spine-1,10.1.4.2,65104,Established,1
+Spine-2,10.2.1.2,65101,Established,1
+Spine-2,10.2.2.2,65102,Established,1
+Spine-2,10.2.3.2,65103,Established,1
+Spine-2,10.2.4.2,65104,Established,1
+Leaf-1,10.1.1.1,65000,Established,3
+Leaf-1,10.2.1.1,65000,Established,3
+Leaf-2,10.1.2.1,65000,Established,3
+Leaf-2,10.2.2.1,65000,Established,3
+Leaf-3,10.1.3.1,65000,Established,3
+Leaf-3,10.2.3.1,65000,Established,3
+Leaf-4,10.1.4.1,65000,Established,3
+Leaf-4,10.2.4.1,65000,Established,3

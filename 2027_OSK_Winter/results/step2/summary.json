@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-11-29T07:09:59.318240+00:00",
+  "finished_at_utc": "2026-11-29T07:10:54.404512+00:00",
+  "gns3_version": "2.2.55",
+  "project_id": "aa5c74b1-f772-4666-883e-d6cd46abe1a6",
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "guest_kernel": "6.12.117+deb13-amd64",
+  "frr_version": "FRRouting 10.3 (Leaf-1) on Linux(6.12.117+deb13-amd64).",
+  "iperf3_version": "iperf 3.18 (cJSON 1.7.15)",
+  "project_nodes": 10,
+  "project_links": 12,
+  "established_neighbor_views": 16,
+  "linux_fib_dual_next_hop_prefixes": 12,
+  "ping_traceroute_directed_pairs": 12,
+  "ecmp_capture_flows_by_link": {
+    "S1L1": 6,
+    "S2L1": 6
+  },
+  "workload_flow_count": 34,
+  "total_workload_udp_packets": 7417,
+  "total_workload_udp_lost": 0
+}

@@ -1,0 +1,564 @@
+{
+  "A": {
+    "CABLE:T1": [
+      "S1L1",
+      "S2L1"
+    ],
+    "CABLE:T2": [
+      "S1L2",
+      "S2L2"
+    ],
+    "CABLE:T3": [
+      "S1L3",
+      "S2L3"
+    ],
+    "CABLE:T4": [
+      "S1L4",
+      "S2L4"
+    ],
+    "LINK:S1L1": [
+      "S1L1"
+    ],
+    "LINK:S1L2": [
+      "S1L2"
+    ],
+    "LINK:S1L3": [
+      "S1L3"
+    ],
+    "LINK:S1L4": [
+      "S1L4"
+    ],
+    "LINK:S2L1": [
+      "S2L1"
+    ],
+    "LINK:S2L2": [
+      "S2L2"
+    ],
+    "LINK:S2L3": [
+      "S2L3"
+    ],
+    "LINK:S2L4": [
+      "S2L4"
+    ],
+    "PANEL:PP-LE1": [
+      "S1L3",
+      "S2L3"
+    ],
+    "PANEL:PP-LE2": [
+      "S1L4",
+      "S2L4"
+    ],
+    "PANEL:PP-LW": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "PANEL:PP-SE1": [
+      "S1L3",
+      "S2L3"
+    ],
+    "PANEL:PP-SE2": [
+      "S1L4",
+      "S2L4"
+    ],
+    "PANEL:PP-SW": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "SEGMENT:E1": [
+      "S1L3",
+      "S2L3"
+    ],
+    "SEGMENT:E2": [
+      "S1L4",
+      "S2L4"
+    ],
+    "SEGMENT:W1": [
+      "S1L1",
+      "S2L1"
+    ],
+    "SEGMENT:W2": [
+      "S1L2",
+      "S2L2"
+    ],
+    "SEGMENT:WEST": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-1": [
+      "ACCESS1",
+      "S1L1",
+      "S2L1"
+    ],
+    "SWITCH:Leaf-2": [
+      "ACCESS2",
+      "S1L2",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-3": [
+      "ACCESS3",
+      "S1L3",
+      "S2L3"
+    ],
+    "SWITCH:Leaf-4": [
+      "ACCESS4",
+      "S1L4",
+      "S2L4"
+    ],
+    "SWITCH:Spine-1": [
+      "S1L1",
+      "S1L2",
+      "S1L3",
+      "S1L4"
+    ],
+    "SWITCH:Spine-2": [
+      "S2L1",
+      "S2L2",
+      "S2L3",
+      "S2L4"
+    ],
+    "TRANSCEIVER:Leaf-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Leaf-1:eth1": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Leaf-2:eth0": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Leaf-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Leaf-3:eth0": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Leaf-3:eth1": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Leaf-4:eth0": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Leaf-4:eth1": [
+      "S2L4"
+    ],
+    "TRANSCEIVER:Spine-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Spine-1:eth1": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Spine-1:eth2": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Spine-1:eth3": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Spine-2:eth0": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Spine-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Spine-2:eth2": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Spine-2:eth3": [
+      "S2L4"
+    ],
+    "TRAY:TRAY-E1": [
+      "S1L3",
+      "S2L3"
+    ],
+    "TRAY:TRAY-E2": [
+      "S1L4",
+      "S2L4"
+    ],
+    "TRAY:TRAY-W": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "TRAY:TRAY-W1": [
+      "S1L1",
+      "S2L1"
+    ],
+    "TRAY:TRAY-W2": [
+      "S1L2",
+      "S2L2"
+    ]
+  },
+  "B": {
+    "CABLE:T1": [
+      "S1L1",
+      "S1L2"
+    ],
+    "CABLE:T2": [
+      "S2L1",
+      "S2L2"
+    ],
+    "CABLE:T3": [
+      "S1L3",
+      "S1L4"
+    ],
+    "CABLE:T4": [
+      "S2L3",
+      "S2L4"
+    ],
+    "LINK:S1L1": [
+      "S1L1"
+    ],
+    "LINK:S1L2": [
+      "S1L2"
+    ],
+    "LINK:S1L3": [
+      "S1L3"
+    ],
+    "LINK:S1L4": [
+      "S1L4"
+    ],
+    "LINK:S2L1": [
+      "S2L1"
+    ],
+    "LINK:S2L2": [
+      "S2L2"
+    ],
+    "LINK:S2L3": [
+      "S2L3"
+    ],
+    "LINK:S2L4": [
+      "S2L4"
+    ],
+    "PANEL:PP-LE1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "PANEL:PP-LE2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "PANEL:PP-LW": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "PANEL:PP-SE1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "PANEL:PP-SE2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "PANEL:PP-SW": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "SEGMENT:E1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "SEGMENT:E2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "SEGMENT:W1": [
+      "S1L1",
+      "S1L2"
+    ],
+    "SEGMENT:W2": [
+      "S2L1",
+      "S2L2"
+    ],
+    "SEGMENT:WEST": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-1": [
+      "ACCESS1",
+      "S1L1",
+      "S2L1"
+    ],
+    "SWITCH:Leaf-2": [
+      "ACCESS2",
+      "S1L2",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-3": [
+      "ACCESS3",
+      "S1L3",
+      "S2L3"
+    ],
+    "SWITCH:Leaf-4": [
+      "ACCESS4",
+      "S1L4",
+      "S2L4"
+    ],
+    "SWITCH:Spine-1": [
+      "S1L1",
+      "S1L2",
+      "S1L3",
+      "S1L4"
+    ],
+    "SWITCH:Spine-2": [
+      "S2L1",
+      "S2L2",
+      "S2L3",
+      "S2L4"
+    ],
+    "TRANSCEIVER:Leaf-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Leaf-1:eth1": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Leaf-2:eth0": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Leaf-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Leaf-3:eth0": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Leaf-3:eth1": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Leaf-4:eth0": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Leaf-4:eth1": [
+      "S2L4"
+    ],
+    "TRANSCEIVER:Spine-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Spine-1:eth1": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Spine-1:eth2": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Spine-1:eth3": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Spine-2:eth0": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Spine-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Spine-2:eth2": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Spine-2:eth3": [
+      "S2L4"
+    ],
+    "TRAY:TRAY-E1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "TRAY:TRAY-E2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "TRAY:TRAY-W": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "TRAY:TRAY-W1": [
+      "S1L1",
+      "S1L2"
+    ],
+    "TRAY:TRAY-W2": [
+      "S2L1",
+      "S2L2"
+    ]
+  },
+  "C": {
+    "CABLE:C-S1L1": [
+      "S1L1"
+    ],
+    "CABLE:C-S1L2": [
+      "S1L2"
+    ],
+    "CABLE:C-S1L3": [
+      "S1L3"
+    ],
+    "CABLE:C-S1L4": [
+      "S1L4"
+    ],
+    "CABLE:C-S2L1": [
+      "S2L1"
+    ],
+    "CABLE:C-S2L2": [
+      "S2L2"
+    ],
+    "CABLE:C-S2L3": [
+      "S2L3"
+    ],
+    "CABLE:C-S2L4": [
+      "S2L4"
+    ],
+    "LINK:S1L1": [
+      "S1L1"
+    ],
+    "LINK:S1L2": [
+      "S1L2"
+    ],
+    "LINK:S1L3": [
+      "S1L3"
+    ],
+    "LINK:S1L4": [
+      "S1L4"
+    ],
+    "LINK:S2L1": [
+      "S2L1"
+    ],
+    "LINK:S2L2": [
+      "S2L2"
+    ],
+    "LINK:S2L3": [
+      "S2L3"
+    ],
+    "LINK:S2L4": [
+      "S2L4"
+    ],
+    "SEGMENT:E1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "SEGMENT:E2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "SEGMENT:W1": [
+      "S1L1",
+      "S1L2"
+    ],
+    "SEGMENT:W2": [
+      "S2L1",
+      "S2L2"
+    ],
+    "SEGMENT:WEST": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-1": [
+      "ACCESS1",
+      "S1L1",
+      "S2L1"
+    ],
+    "SWITCH:Leaf-2": [
+      "ACCESS2",
+      "S1L2",
+      "S2L2"
+    ],
+    "SWITCH:Leaf-3": [
+      "ACCESS3",
+      "S1L3",
+      "S2L3"
+    ],
+    "SWITCH:Leaf-4": [
+      "ACCESS4",
+      "S1L4",
+      "S2L4"
+    ],
+    "SWITCH:Spine-1": [
+      "S1L1",
+      "S1L2",
+      "S1L3",
+      "S1L4"
+    ],
+    "SWITCH:Spine-2": [
+      "S2L1",
+      "S2L2",
+      "S2L3",
+      "S2L4"
+    ],
+    "TRANSCEIVER:Leaf-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Leaf-1:eth1": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Leaf-2:eth0": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Leaf-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Leaf-3:eth0": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Leaf-3:eth1": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Leaf-4:eth0": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Leaf-4:eth1": [
+      "S2L4"
+    ],
+    "TRANSCEIVER:Spine-1:eth0": [
+      "S1L1"
+    ],
+    "TRANSCEIVER:Spine-1:eth1": [
+      "S1L2"
+    ],
+    "TRANSCEIVER:Spine-1:eth2": [
+      "S1L3"
+    ],
+    "TRANSCEIVER:Spine-1:eth3": [
+      "S1L4"
+    ],
+    "TRANSCEIVER:Spine-2:eth0": [
+      "S2L1"
+    ],
+    "TRANSCEIVER:Spine-2:eth1": [
+      "S2L2"
+    ],
+    "TRANSCEIVER:Spine-2:eth2": [
+      "S2L3"
+    ],
+    "TRANSCEIVER:Spine-2:eth3": [
+      "S2L4"
+    ],
+    "TRAY:TRAY-E1": [
+      "S1L3",
+      "S1L4"
+    ],
+    "TRAY:TRAY-E2": [
+      "S2L3",
+      "S2L4"
+    ],
+    "TRAY:TRAY-W": [
+      "S1L1",
+      "S1L2",
+      "S2L1",
+      "S2L2"
+    ],
+    "TRAY:TRAY-W1": [
+      "S1L1",
+      "S1L2"
+    ],
+    "TRAY:TRAY-W2": [
+      "S2L1",
+      "S2L2"
+    ]
+  }
+}

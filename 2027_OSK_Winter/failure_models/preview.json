@@ -1,0 +1,727 @@
+{
+  "A": {
+    "F01": {
+      "case": "A",
+      "scenario": "F01",
+      "label": "단일 링크 단선",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F02": {
+      "case": "A",
+      "scenario": "F02",
+      "label": "단일 MPO 트렁크 단선",
+      "targets": [
+        "T1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S2L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F03": {
+      "case": "A",
+      "scenario": "F03",
+      "label": "두 MPO 트렁크 동시 단선",
+      "targets": [
+        "T1",
+        "T4"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L4",
+        "S2L1",
+        "S2L4"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F04": {
+      "case": "A",
+      "scenario": "F04",
+      "label": "케이블 트레이 장애",
+      "targets": [
+        "TRAY-W"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L1",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F05": {
+      "case": "A",
+      "scenario": "F05",
+      "label": "패치 패널 장애",
+      "targets": [
+        "PP-SW"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L1",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F06": {
+      "case": "A",
+      "scenario": "F06",
+      "label": "Spine 스위치 중단",
+      "targets": [
+        "Spine-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S1L3",
+        "S1L4"
+      ],
+      "access_links": [],
+      "nodes": [
+        "Spine-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F07": {
+      "case": "A",
+      "scenario": "F07",
+      "label": "Leaf 스위치 중단",
+      "targets": [
+        "Leaf-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S2L1"
+      ],
+      "access_links": [
+        "ACCESS1"
+      ],
+      "nodes": [
+        "Leaf-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F08": {
+      "case": "A",
+      "scenario": "F08",
+      "label": "광트랜시버 장애",
+      "targets": [
+        "Leaf-1:eth0"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F09": {
+      "case": "A",
+      "scenario": "F09",
+      "label": "무작위 복수 링크 장애",
+      "targets": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": 20261129,
+      "optics": {}
+    },
+    "F10": {
+      "case": "A",
+      "scenario": "F10",
+      "label": "광손실 증가",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 56,
+            "mated_pairs": 4,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 1.1,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 3.1224000000000003,
+          "rx_avg_min_dbm": -6.0224,
+          "rx_avg_max_dbm": 0.8775999999999997,
+          "rx_oma_dbm": -2.6224000000000003,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": -0.12240000000000029,
+            "average_rx_floor": -0.12239999999999984,
+            "average_rx_overload": 3.1224000000000003,
+            "oma_sensitivity": 1.2775999999999996
+          },
+          "passing": false,
+          "failed_checks": [
+            "channel",
+            "average_rx_floor"
+          ]
+        }
+      }
+    },
+    "F10-control": {
+      "case": "A",
+      "scenario": "F10",
+      "label": "광손실 한도 이내",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 56,
+            "mated_pairs": 4,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 0.9,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 2.9224,
+          "rx_avg_min_dbm": -5.8224,
+          "rx_avg_max_dbm": 1.0776,
+          "rx_oma_dbm": -2.4224,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": 0.07759999999999989,
+            "average_rx_floor": 0.07760000000000034,
+            "average_rx_overload": 2.9224,
+            "oma_sensitivity": 1.4775999999999998
+          },
+          "passing": true,
+          "failed_checks": []
+        }
+      }
+    }
+  },
+  "B": {
+    "F01": {
+      "case": "B",
+      "scenario": "F01",
+      "label": "단일 링크 단선",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F02": {
+      "case": "B",
+      "scenario": "F02",
+      "label": "단일 MPO 트렁크 단선",
+      "targets": [
+        "T1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F03": {
+      "case": "B",
+      "scenario": "F03",
+      "label": "두 MPO 트렁크 동시 단선",
+      "targets": [
+        "T1",
+        "T4"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L3",
+        "S2L4"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F04": {
+      "case": "B",
+      "scenario": "F04",
+      "label": "케이블 트레이 장애",
+      "targets": [
+        "TRAY-W"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L1",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F05": {
+      "case": "B",
+      "scenario": "F05",
+      "label": "패치 패널 장애",
+      "targets": [
+        "PP-SW"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L1",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F06": {
+      "case": "B",
+      "scenario": "F06",
+      "label": "Spine 스위치 중단",
+      "targets": [
+        "Spine-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S1L3",
+        "S1L4"
+      ],
+      "access_links": [],
+      "nodes": [
+        "Spine-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F07": {
+      "case": "B",
+      "scenario": "F07",
+      "label": "Leaf 스위치 중단",
+      "targets": [
+        "Leaf-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S2L1"
+      ],
+      "access_links": [
+        "ACCESS1"
+      ],
+      "nodes": [
+        "Leaf-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F08": {
+      "case": "B",
+      "scenario": "F08",
+      "label": "광트랜시버 장애",
+      "targets": [
+        "Leaf-1:eth0"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F09": {
+      "case": "B",
+      "scenario": "F09",
+      "label": "무작위 복수 링크 장애",
+      "targets": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": 20261129,
+      "optics": {}
+    },
+    "F10": {
+      "case": "B",
+      "scenario": "F10",
+      "label": "광손실 증가",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 56,
+            "mated_pairs": 4,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 1.1,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 3.1224000000000003,
+          "rx_avg_min_dbm": -6.0224,
+          "rx_avg_max_dbm": 0.8775999999999997,
+          "rx_oma_dbm": -2.6224000000000003,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": -0.12240000000000029,
+            "average_rx_floor": -0.12239999999999984,
+            "average_rx_overload": 3.1224000000000003,
+            "oma_sensitivity": 1.2775999999999996
+          },
+          "passing": false,
+          "failed_checks": [
+            "channel",
+            "average_rx_floor"
+          ]
+        }
+      }
+    },
+    "F10-control": {
+      "case": "B",
+      "scenario": "F10",
+      "label": "광손실 한도 이내",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 56,
+            "mated_pairs": 4,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 0.9,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 2.9224,
+          "rx_avg_min_dbm": -5.8224,
+          "rx_avg_max_dbm": 1.0776,
+          "rx_oma_dbm": -2.4224,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": 0.07759999999999989,
+            "average_rx_floor": 0.07760000000000034,
+            "average_rx_overload": 2.9224,
+            "oma_sensitivity": 1.4775999999999998
+          },
+          "passing": true,
+          "failed_checks": []
+        }
+      }
+    }
+  },
+  "C": {
+    "F01": {
+      "case": "C",
+      "scenario": "F01",
+      "label": "단일 링크 단선",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F04": {
+      "case": "C",
+      "scenario": "F04",
+      "label": "케이블 트레이 장애",
+      "targets": [
+        "TRAY-W"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S2L1",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F06": {
+      "case": "C",
+      "scenario": "F06",
+      "label": "Spine 스위치 중단",
+      "targets": [
+        "Spine-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L2",
+        "S1L3",
+        "S1L4"
+      ],
+      "access_links": [],
+      "nodes": [
+        "Spine-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F07": {
+      "case": "C",
+      "scenario": "F07",
+      "label": "Leaf 스위치 중단",
+      "targets": [
+        "Leaf-1"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S2L1"
+      ],
+      "access_links": [
+        "ACCESS1"
+      ],
+      "nodes": [
+        "Leaf-1"
+      ],
+      "seed": null,
+      "optics": {}
+    },
+    "F08": {
+      "case": "C",
+      "scenario": "F08",
+      "label": "광트랜시버 장애",
+      "targets": [
+        "Leaf-1:eth0"
+      ],
+      "fabric_links": [
+        "S1L1"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {}
+    },
+    "F09": {
+      "case": "C",
+      "scenario": "F09",
+      "label": "무작위 복수 링크 장애",
+      "targets": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "fabric_links": [
+        "S1L1",
+        "S1L4",
+        "S2L2"
+      ],
+      "access_links": [],
+      "nodes": [],
+      "seed": 20261129,
+      "optics": {}
+    },
+    "F10": {
+      "case": "C",
+      "scenario": "F10",
+      "label": "광손실 증가",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 50,
+            "mated_pairs": 2,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 1.1,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 2.12,
+          "rx_avg_min_dbm": -5.02,
+          "rx_avg_max_dbm": 1.88,
+          "rx_oma_dbm": -1.62,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": 0.8799999999999999,
+            "average_rx_floor": 0.8800000000000008,
+            "average_rx_overload": 2.12,
+            "oma_sensitivity": 2.28
+          },
+          "passing": true,
+          "failed_checks": []
+        }
+      }
+    },
+    "F10-control": {
+      "case": "C",
+      "scenario": "F10",
+      "label": "광손실 한도 이내",
+      "targets": [
+        "S1L1"
+      ],
+      "fabric_links": [],
+      "access_links": [],
+      "nodes": [],
+      "seed": null,
+      "optics": {
+        "S1L1": {
+          "inputs": {
+            "length_m": 50,
+            "mated_pairs": 2,
+            "attenuation_db_km": 0.4,
+            "connector_db": 0.5,
+            "splice_count": 0,
+            "splice_db": 0.1,
+            "bend_db": 0.0,
+            "extra_db": 0.9,
+            "tx_avg_min_dbm": -2.9,
+            "tx_avg_max_dbm": 4.0,
+            "rx_avg_floor_dbm": -5.9,
+            "rx_overload_dbm": 4.0,
+            "tx_oma_dbm": 0.5,
+            "secq_db": 1.4,
+            "channel_limit_db": 3.0,
+            "max_reach_m": 500.0
+          },
+          "loss_db": 1.92,
+          "rx_avg_min_dbm": -4.82,
+          "rx_avg_max_dbm": 2.08,
+          "rx_oma_dbm": -1.42,
+          "rx_sensitivity_oma_dbm": -3.9,
+          "margins_db": {
+            "channel": 1.08,
+            "average_rx_floor": 1.08,
+            "average_rx_overload": 1.92,
+            "oma_sensitivity": 2.48
+          },
+          "passing": true,
+          "failed_checks": []
+        }
+      }
+    }
+  }
+}

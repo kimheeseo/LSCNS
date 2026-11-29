@@ -1,0 +1,12 @@
+{
+  "F01": {"label": "단일 링크 단선", "kind": "link", "targets": ["S1L1"]},
+  "F02": {"label": "단일 MPO 트렁크 단선", "kind": "trunk", "targets": ["T1"]},
+  "F03": {"label": "두 MPO 트렁크 동시 단선", "kind": "trunk", "targets": ["T1", "T4"]},
+  "F04": {"label": "케이블 트레이 장애", "kind": "tray", "targets": ["TRAY-W"]},
+  "F05": {"label": "패치 패널 장애", "kind": "panel", "targets": ["PP-SW"]},
+  "F06": {"label": "Spine 스위치 중단", "kind": "switch", "targets": ["Spine-1"]},
+  "F07": {"label": "Leaf 스위치 중단", "kind": "switch", "targets": ["Leaf-1"]},
+  "F08": {"label": "광트랜시버 장애", "kind": "transceiver", "targets": ["Leaf-1:eth0"]},
+  "F09": {"label": "무작위 복수 링크 장애", "kind": "random", "targets": [], "count": 3, "seed": 20261129},
+  "F10": {"label": "광손실 증가", "kind": "optical", "targets": ["S1L1"], "extra_db": 1.1}
+}

@@ -16,11 +16,13 @@ from topology import HOSTS
 
 def parallel(keys, action):
     keys = list(keys)
+    if not keys:
+        return {}
     with ThreadPoolExecutor(max_workers=len(keys)) as executor:
         return dict(zip(keys, executor.map(action, keys)))
 
 
-def create_project(api, name, images, qemu, output):
+def create_project(api, name, images, qemu, output, replicate_carrier=True):
     version = api.call("GET", "/v2/version")["version"]
     if not version.startswith("2.2."):
         raise RuntimeError(f"GNS3 2.2 required, found {version}")
@@ -41,6 +43,7 @@ def create_project(api, name, images, qemu, output):
                 "options": "-no-reboot -global e1000.romfile=",
                 "adapters": 1 if name in HOSTS else spec["properties"]["adapters"],
                 "adapter_type": "e1000",
+                "replicate_network_connection_state": replicate_carrier,
             }
             nodes[name] = api.call("POST", f"{prefix}/nodes", spec)
         ids = {name: node["node_id"] for name, node in nodes.items()}

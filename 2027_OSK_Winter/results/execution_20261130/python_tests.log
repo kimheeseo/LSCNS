@@ -1,0 +1,38 @@
+test_cable_assignment_preserves_expected_failure_difference (test_colab.ColabTests.test_cable_assignment_preserves_expected_failure_difference) ... ok
+test_notebook_code_cells_compile (test_colab.ColabTests.test_notebook_code_cells_compile) ... ok
+test_soca_and_srlg_are_equal_for_s01 (test_colab.ColabTests.test_soca_and_srlg_are_equal_for_s01) ... ok
+test_cable_cut_and_alternate_spine (test_network_editor.NetworkEditorTests.test_cable_cut_and_alternate_spine) ... ok
+test_callback_validates_before_replacing_saved_model (test_network_editor.NetworkEditorTests.test_callback_validates_before_replacing_saved_model) ... ok
+test_configured_gns3_preserves_positions_and_rejects_rewiring (test_network_editor.NetworkEditorTests.test_configured_gns3_preserves_positions_and_rejects_rewiring) ... ok
+test_duplicate_physical_port_is_rejected (test_network_editor.NetworkEditorTests.test_duplicate_physical_port_is_rejected) ... ok
+test_html_labels_cannot_close_the_script (test_network_editor.NetworkEditorTests.test_html_labels_cannot_close_the_script) ... ok
+test_leaf_transit_requires_generic_graph_mode (test_network_editor.NetworkEditorTests.test_leaf_transit_requires_generic_graph_mode) ... ok
+test_equal_inventory_and_known_single_trunk_values (test_step1.CablingTests.test_equal_inventory_and_known_single_trunk_values) ... ok
+test_graph_path_can_require_transit_leaf (test_step1.CablingTests.test_graph_path_can_require_transit_leaf) ... ok
+test_mapping_and_polarity_for_all_cases (test_step1.CablingTests.test_mapping_and_polarity_for_all_cases) ... ok
+test_shared_tray_panel_and_direct_cable (test_step1.CablingTests.test_shared_tray_panel_and_direct_cable) ... ok
+test_build_over_http_and_state_reuse (test_step1.ProjectTests.test_build_over_http_and_state_reuse) ... ok
+test_incomplete_state_keeps_remote_project_id (test_step1.ProjectTests.test_incomplete_state_keeps_remote_project_id) ... ok
+test_native_topology_matches_builder (test_step1.ProjectTests.test_native_topology_matches_builder) ... ok
+test_polarity_and_loss_boundary (test_step2.OpticalFollowupTests.test_polarity_and_loss_boundary) ... ok
+test_wrong_fanout_pin_is_detected (test_step2.OpticalFollowupTests.test_wrong_fanout_pin_is_detected) ... ok
+test_ethernet_capture_filters_packets_by_tuple (test_step2.Step2EvidenceTests.test_ethernet_capture_filters_packets_by_tuple) ... ok
+test_workloads_cover_all_directed_pairs_and_barrier_rounds (test_step2.Step2EvidenceTests.test_workloads_cover_all_directed_pairs_and_barrier_rounds) ... ok
+test_optical_crossover_and_receiver_overload (test_step3.FaultPlanTests.test_optical_crossover_and_receiver_overload) ... ok
+test_random_seed_and_invalid_targets (test_step3.FaultPlanTests.test_random_seed_and_invalid_targets) ... ok
+test_restores_both_acknowledged_and_uncertain_mutations (test_step3.FaultPlanTests.test_restores_both_acknowledged_and_uncertain_mutations) ... ok
+test_same_trunk_has_different_effects_by_layout (test_step3.FaultPlanTests.test_same_trunk_has_different_effects_by_layout) ... ok
+test_shared_resources_are_unioned_and_switch_covers_access (test_step3.FaultPlanTests.test_shared_resources_are_unioned_and_switch_covers_access) ... ok
+test_switch_lifecycle_waits_for_controller_status (test_step3.FaultPlanTests.test_switch_lifecycle_waits_for_controller_status) ... ok
+test_all_subsets_and_disconnected_probability_bounds (test_step4.Step4Tests.test_all_subsets_and_disconnected_probability_bounds) ... ok
+test_exact_leaf_connectivity_and_nominal_capacity (test_step4.Step4Tests.test_exact_leaf_connectivity_and_nominal_capacity) ... ok
+test_recovery_requires_three_consecutive_timely_echoes (test_step4.Step4Tests.test_recovery_requires_three_consecutive_timely_echoes) ... ok
+test_statistical_missingness_and_censoring (test_step4.Step4Tests.test_statistical_missingness_and_censoring) ... ok
+test_graph_and_vectorized_results_agree (test_step7.Step7Tests.test_graph_and_vectorized_results_agree) ... ok
+test_shared_hazard_removes_every_member_once (test_step7.Step7Tests.test_shared_hazard_removes_every_member_once) ... ok
+test_zero_observed_loss_has_nonzero_uncertainty (test_step7.Step7Tests.test_zero_observed_loss_has_nonzero_uncertainty) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 2.852s
+
+OK

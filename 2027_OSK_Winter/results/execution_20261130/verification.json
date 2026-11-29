@@ -1,0 +1,21 @@
+{
+  "date_kst": "2026-11-30",
+  "source_commit": "e94bcf19e178cb41f5db01afab425b4813828212",
+  "python": "3.12.14",
+  "python_tests_passed": 33,
+  "benchmark_runs": 80,
+  "benchmark_feasible": 80,
+  "gns3_conditions": 18,
+  "gns3_graph_matches": 18,
+  "gns3_restore_all_pairs": 18,
+  "repetitions_per_gns3_condition": 1,
+  "hold_s": 9,
+  "hosted_colab_editor": "Observed actual Google CPU runtime: initial 6/6, cable fault UI and Python both 3/6, enabled_links 10",
+  "hosted_evidence": "UI observation recorded in report; remote executed notebook download not completed; hosted restore not rechecked",
+  "local_notebook_execution": "in-process IPython; defaults only; output notebooks are not Google-hosted execution archives",
+  "benchmark_and_gns3": "fresh CLI runs, stored separately from default notebook outputs",
+  "monte_carlo_full_rerun": false,
+  "wall_time_caveat": "Benchmark and GNS3 runs overlapped; timings are uncontrolled observations",
+  "optical_hardware_measurement": "NOT RUN",
+  "hosted_colab_gns3_install": "NOT RUN"
+}

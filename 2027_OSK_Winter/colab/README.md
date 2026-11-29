@@ -47,3 +47,5 @@ python colab/compare.py live --server http://127.0.0.1:13080 \
 ```
 
 매 실행마다 새 출력 경로를 사용합니다. 노트북은 자동으로 시각을 포함한 경로를 생성합니다. 제한된 실험만 실행하려면 --algorithms leaf srlg soca-swap 또는 --faults cable backbone을 사용합니다.
+
+2026-11-30 추가 검증: 독립 편집 노트북의 Google 호스팅 출력·단선 상태 Python 콜백을 확인했습니다. 비교 노트북 전체의 Google 호스팅 실행과 호스팅 GNS3 설치는 별도 미검증입니다. Linux에서 새 알고리즘 80실행·GNS3 18조건을 완료했습니다. [새 실행 기록](../validation_report/EXECUTION_20261130.md).

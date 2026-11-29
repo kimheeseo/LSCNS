@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.8.1",
   "python": "3.12.14",
   "python_tests": 33,
   "notebook_schema": "PASS",
@@ -8,8 +8,10 @@
   "javascript_dom": "PASS: add, drag, delete, undo, connect, duplicate-port rejection, cable fault, restore, JSON/CSV/SVG content and import",
   "bridge_mock": "PASS",
   "bridge_python_file": "PASS: validated atomic save and invalid model rejection",
-  "hosted_colab_output_and_callback": "NOT RUN",
+  "hosted_colab_output_and_callback": "PASS: observed default 6/6 and cable fault 3/6 in actual Google hosted Colab; Python summary enabled_links=10",
   "actual_router_os_in_editor": "NOT RUN",
   "configured_s01_project_export": "PASS",
-  "configured_docker_vpcs_start": "NOT RUN"
+  "configured_docker_vpcs_start": "NOT RUN",
+  "hosted_colab_evidence_scope": "Observed UI and Python cell output; Google executed notebook download and hosted restore recheck not completed after session ended",
+  "latest_execution_report": "validation_report/EXECUTION_20261130.md"
 }

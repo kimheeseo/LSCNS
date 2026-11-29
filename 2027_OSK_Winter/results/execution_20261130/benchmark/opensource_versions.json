@@ -1,0 +1,14 @@
+{
+  "deap": "1.4",
+  "pymoo": "0.6.2",
+  "seed_range": [
+    2027,
+    2031
+  ],
+  "population": 20,
+  "generations": 10,
+  "space": "one global binary corridor per spine; fixed 24F, fixed spine order",
+  "warm_start": "same parity layout in every method",
+  "deap_source": "https://github.com/DEAP/deap",
+  "pymoo_source": "https://github.com/anyoptimization/pymoo"
+}

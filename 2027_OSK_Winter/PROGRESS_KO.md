@@ -23,3 +23,11 @@
 [Colab 비교 노트북](colab/README.md) · [Colab 검증 보고서](validation_report/COLAB.md)
 
 [Colab 네트워크 편집기](colab/editor/README.md) · [편집기 검증](validation_report/COLAB_EDITOR.md)
+
+## 2026-11-30 실행 후 확인
+
+Google 호스팅 Colab 편집기 출력과 단선 상태의 Python 동기화를 확인했습니다. 별도 Linux 실행에서 80회 오픈소스 비교, GNS3/FRR 18장애 조건의 예측 일치·복구, Python 33개 테스트를 확인했습니다. Google 실행 노트북 다운로드는 세션 종료로 완료하지 못했고, 출력 포함 파일은 로컬 IPython 실행본입니다.
+
+[2026-11-30 실행 검증](validation_report/EXECUTION_20261130.md) · [논문 검토 코멘트](research_report/PAPER_REVIEW_COMMENTS_20261130.md)
+
+현재 논문 방향은 MPO 집적도·공유위험·물리 경로의 절충을 평가하는 응용 연구가 타당합니다. 알고리즘의 일반적 우위와 실물 극성·손실 측정은 남아 있습니다. 기존 Monte Carlo 72행은 동일 구성·시드가 중복되는 8행을 포함하므로 고유 매개변수 구성은 64개입니다.

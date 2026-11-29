@@ -49,4 +49,4 @@ print(network_editor.connectivity(model))
 network_editor.export_research_gns3(model, "/tmp/MPO-Colab-Editor.gns3")
 ```
 
-일반 Jupyter에서도 HTML 출력은 표시할 수 있습니다. Colab Python 콜백 통합의 실제 호스팅 서비스 실행은 미검증이며, JSON 저장·불러오기를 제공합니다.
+일반 Jupyter에서도 HTML 출력은 표시할 수 있습니다. 2026-11-30 Google 호스팅 Colab에서 편집기 출력과 단선 상태의 Python 콜백 동기화(6/6→3/6쌍)를 확인했습니다. 서비스 실행 파일 다운로드와 호스팅 화면의 복구 재확인은 완료하지 못했습니다. [실행 범위·증거](../../validation_report/EXECUTION_20261130.md)를 참고하십시오. JSON 저장·불러오기도 제공합니다.

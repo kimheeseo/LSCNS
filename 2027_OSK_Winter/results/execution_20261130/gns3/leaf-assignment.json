@@ -1,0 +1,161 @@
+{
+  "cables": [
+    {
+      "id": "T1",
+      "links": [
+        "S1L1",
+        "S2L1"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 31,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 24,
+      "connector_per_end": "1 \u00d7 MPO-24 (2 \u00d7 12 rows)",
+      "optic": "400-DR4"
+    },
+    {
+      "id": "T2",
+      "links": [
+        "S1L2",
+        "S2L2"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 32,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 24,
+      "connector_per_end": "1 \u00d7 MPO-24 (2 \u00d7 12 rows)",
+      "optic": "400-DR4"
+    },
+    {
+      "id": "T3",
+      "links": [
+        "S1L3",
+        "S2L3"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 33,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 24,
+      "connector_per_end": "1 \u00d7 MPO-24 (2 \u00d7 12 rows)",
+      "optic": "400-DR4"
+    },
+    {
+      "id": "T4",
+      "links": [
+        "S1L4",
+        "S2L4"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 34,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 24,
+      "connector_per_end": "1 \u00d7 MPO-24 (2 \u00d7 12 rows)",
+      "optic": "400-DR4"
+    }
+  ],
+  "failures": [
+    {
+      "resource": "CABLE-T1",
+      "failed_links": 2,
+      "pairs": 3,
+      "connectivity": 0.5,
+      "residual_gbps": 2400,
+      "critical_probe_service": 0.0
+    },
+    {
+      "resource": "CABLE-T2",
+      "failed_links": 2,
+      "pairs": 3,
+      "connectivity": 0.5,
+      "residual_gbps": 2400,
+      "critical_probe_service": 0.0
+    },
+    {
+      "resource": "CABLE-T3",
+      "failed_links": 2,
+      "pairs": 3,
+      "connectivity": 0.5,
+      "residual_gbps": 2400,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T4",
+      "failed_links": 2,
+      "pairs": 3,
+      "connectivity": 0.5,
+      "residual_gbps": 2400,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "BACKBONE-0",
+      "failed_links": 8,
+      "pairs": 0,
+      "connectivity": 0.0,
+      "residual_gbps": 0,
+      "critical_probe_service": 0.0
+    },
+    {
+      "resource": "TRAY-0-0",
+      "failed_links": 8,
+      "pairs": 0,
+      "connectivity": 0.0,
+      "residual_gbps": 0,
+      "critical_probe_service": 0.0
+    },
+    {
+      "resource": "PANEL-0-0",
+      "failed_links": 8,
+      "pairs": 0,
+      "connectivity": 0.0,
+      "residual_gbps": 0,
+      "critical_probe_service": 0.0
+    }
+  ],
+  "feasible": false,
+  "violations": "single_cable_isolation|srlg_capacity|critical_service",
+  "objective": 0.6044981772791759,
+  "rank": 30.604498177279176,
+  "cost": 297.2,
+  "length_m": 130,
+  "tray_fill": 0.015707963267948967,
+  "unused_ratio": 0.33333333333333337,
+  "spare_ratio": 0.0,
+  "risk": 0.7142857142857143,
+  "worst_connectivity": 0.0,
+  "min_residual_ratio": 0.0,
+  "min_residual_gbps": 0.0,
+  "critical_service": 0.0,
+  "trunks": 4,
+  "srlgs": 7,
+  "mean_failed_links": 4.571428571428571,
+  "max_failed_links": 8,
+  "max_loss_db": 1.4136,
+  "loss_budget_db": 3.0,
+  "components": [
+    0.3715,
+    0.1625,
+    0.015707963267948967,
+    0.33333333333333337,
+    0.8571428571428572
+  ]
+}

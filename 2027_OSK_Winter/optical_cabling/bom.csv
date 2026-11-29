@@ -1,0 +1,28 @@
+case,item,quantity,unit,basis
+A,Spine switches,2,switches,FRRouting Docker / proposed physical switches
+A,Leaf switches,4,switches,FRRouting Docker / proposed physical switches
+A,Server endpoints,4,hosts,VPCS for lab; access cabling excluded from optical BOM
+A,400GBASE-DR4 optics,16,modules,MPO-12 APC / OS2 SMF
+A,24-fiber MPO-24 trunks,4,assemblies,230 m total cable-jacket length (assumed)
+A,MPO-24 to 2x MPO-12 fan-out,8,assemblies,Each assembly has two 3 m legs; 16 legs / 48 branch-m in A/B
+A,MPO-24 panel adapters,8,adapters,One per trunk end; panel layout held constant in A/B
+A,Patch panels,6,panels,Shared and dedicated positions from routing assumption
+A,Cable tray sections,5,sections,"Existing assumed infrastructure, shared between cables"
+B,Spine switches,2,switches,FRRouting Docker / proposed physical switches
+B,Leaf switches,4,switches,FRRouting Docker / proposed physical switches
+B,Server endpoints,4,hosts,VPCS for lab; access cabling excluded from optical BOM
+B,400GBASE-DR4 optics,16,modules,MPO-12 APC / OS2 SMF
+B,24-fiber MPO-24 trunks,4,assemblies,230 m total cable-jacket length (assumed)
+B,MPO-24 to 2x MPO-12 fan-out,8,assemblies,Each assembly has two 3 m legs; 16 legs / 48 branch-m in A/B
+B,MPO-24 panel adapters,8,adapters,One per trunk end; panel layout held constant in A/B
+B,Patch panels,6,panels,Shared and dedicated positions from routing assumption
+B,Cable tray sections,5,sections,"Existing assumed infrastructure, shared between cables"
+C,Spine switches,2,switches,FRRouting Docker / proposed physical switches
+C,Leaf switches,4,switches,FRRouting Docker / proposed physical switches
+C,Server endpoints,4,hosts,VPCS for lab; access cabling excluded from optical BOM
+C,400GBASE-DR4 optics,16,modules,MPO-12 APC / OS2 SMF
+C,12-fiber direct MPO-12 cables,8,assemblies,460 m total cable-jacket length (assumed)
+C,MPO-24 to 2x MPO-12 fan-out,0,assemblies,Each assembly has two 3 m legs; 16 legs / 48 branch-m in A/B
+C,MPO-24 panel adapters,0,adapters,One per trunk end; panel layout held constant in A/B
+C,Patch panels,0,panels,Shared and dedicated positions from routing assumption
+C,Cable tray sections,5,sections,"Existing assumed infrastructure, shared between cables"

@@ -1,0 +1,324 @@
+{
+  "project_id": "4e75afe4-2011-5ac5-9b37-88c307e54153",
+  "name": "MPO-400G-SRLG-Lab",
+  "type": "topology",
+  "revision": 9,
+  "version": "2.2.55",
+  "auto_close": true,
+  "auto_start": false,
+  "show_interface_labels": true,
+  "topology": {
+    "nodes": [
+      {
+        "node_id": "4e127132-85ed-5046-9d76-742df3375e25",
+        "compute_id": "local",
+        "name": "Spine-1",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 4
+        },
+        "x": -180,
+        "y": -220
+      },
+      {
+        "node_id": "fafc28dc-0ece-5f78-b135-65377340b91a",
+        "compute_id": "local",
+        "name": "Spine-2",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 4
+        },
+        "x": 180,
+        "y": -220
+      },
+      {
+        "node_id": "e2320a46-9f1a-520c-9b48-c253bad90d60",
+        "compute_id": "local",
+        "name": "Leaf-1",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 3
+        },
+        "x": -330,
+        "y": 0
+      },
+      {
+        "node_id": "94874329-c7e7-5298-be66-2a7de9e25831",
+        "compute_id": "local",
+        "name": "Leaf-2",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 3
+        },
+        "x": -110,
+        "y": 0
+      },
+      {
+        "node_id": "d969ceca-8747-597b-a06a-c9a3e28c3a67",
+        "compute_id": "local",
+        "name": "Leaf-3",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 3
+        },
+        "x": 110,
+        "y": 0
+      },
+      {
+        "node_id": "20a87229-261c-5ff4-96f0-dc7311db029b",
+        "compute_id": "local",
+        "name": "Leaf-4",
+        "node_type": "docker",
+        "console_type": "telnet",
+        "properties": {
+          "image": "gns3/frr:latest",
+          "adapters": 3
+        },
+        "x": 330,
+        "y": 0
+      },
+      {
+        "node_id": "59594c3f-3ef9-5327-8de0-690ea73a43d6",
+        "compute_id": "local",
+        "name": "Host-1",
+        "node_type": "vpcs",
+        "console_type": "telnet",
+        "properties": {
+          "startup_script": "ip 192.168.1.10/24 192.168.1.1\nsave\n"
+        },
+        "x": -330,
+        "y": 220
+      },
+      {
+        "node_id": "1ef50921-17e2-5cf7-923e-3493fb925071",
+        "compute_id": "local",
+        "name": "Host-2",
+        "node_type": "vpcs",
+        "console_type": "telnet",
+        "properties": {
+          "startup_script": "ip 192.168.2.10/24 192.168.2.1\nsave\n"
+        },
+        "x": -110,
+        "y": 220
+      },
+      {
+        "node_id": "00c2ce2e-6333-5ca0-b0b1-0020fdc248ff",
+        "compute_id": "local",
+        "name": "Host-3",
+        "node_type": "vpcs",
+        "console_type": "telnet",
+        "properties": {
+          "startup_script": "ip 192.168.3.10/24 192.168.3.1\nsave\n"
+        },
+        "x": 110,
+        "y": 220
+      },
+      {
+        "node_id": "0e23c0eb-e5ef-5ed1-9c6a-e0bc17ad8c88",
+        "compute_id": "local",
+        "name": "Host-4",
+        "node_type": "vpcs",
+        "console_type": "telnet",
+        "properties": {
+          "startup_script": "ip 192.168.4.10/24 192.168.4.1\nsave\n"
+        },
+        "x": 330,
+        "y": 220
+      }
+    ],
+    "links": [
+      {
+        "link_id": "f234c714-8626-5d46-a932-01319fbb9fb4",
+        "nodes": [
+          {
+            "node_id": "4e127132-85ed-5046-9d76-742df3375e25",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "e2320a46-9f1a-520c-9b48-c253bad90d60",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ead30611-6b9b-5bd5-a6ee-3fcc980fa407",
+        "nodes": [
+          {
+            "node_id": "4e127132-85ed-5046-9d76-742df3375e25",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "94874329-c7e7-5298-be66-2a7de9e25831",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "82cb1bc6-b25b-5994-a3ec-c6f30dff52bc",
+        "nodes": [
+          {
+            "node_id": "4e127132-85ed-5046-9d76-742df3375e25",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "d969ceca-8747-597b-a06a-c9a3e28c3a67",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "9521e18c-0cc1-5a39-9a50-d9fe41ceef48",
+        "nodes": [
+          {
+            "node_id": "4e127132-85ed-5046-9d76-742df3375e25",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "20a87229-261c-5ff4-96f0-dc7311db029b",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "fdb3f827-86b1-5abb-9bf5-e5618a52395d",
+        "nodes": [
+          {
+            "node_id": "fafc28dc-0ece-5f78-b135-65377340b91a",
+            "adapter_number": 0,
+            "port_number": 0
+          },
+          {
+            "node_id": "e2320a46-9f1a-520c-9b48-c253bad90d60",
+            "adapter_number": 1,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "5b14fd04-b368-5b5d-ba1e-7f608dbb8489",
+        "nodes": [
+          {
+            "node_id": "fafc28dc-0ece-5f78-b135-65377340b91a",
+            "adapter_number": 1,
+            "port_number": 0
+          },
+          {
+            "node_id": "94874329-c7e7-5298-be66-2a7de9e25831",
+            "adapter_number": 1,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "6ee48faa-6300-50ee-8770-9353b8adee9d",
+        "nodes": [
+          {
+            "node_id": "fafc28dc-0ece-5f78-b135-65377340b91a",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "d969ceca-8747-597b-a06a-c9a3e28c3a67",
+            "adapter_number": 1,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "ef50154a-fdfe-590f-a652-8dd74990ea9a",
+        "nodes": [
+          {
+            "node_id": "fafc28dc-0ece-5f78-b135-65377340b91a",
+            "adapter_number": 3,
+            "port_number": 0
+          },
+          {
+            "node_id": "20a87229-261c-5ff4-96f0-dc7311db029b",
+            "adapter_number": 1,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "2c770c82-886b-5b5f-b5b5-fa96a91c8d6d",
+        "nodes": [
+          {
+            "node_id": "e2320a46-9f1a-520c-9b48-c253bad90d60",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "59594c3f-3ef9-5327-8de0-690ea73a43d6",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "417a2395-ca8d-5679-acbb-f88272830e39",
+        "nodes": [
+          {
+            "node_id": "94874329-c7e7-5298-be66-2a7de9e25831",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "1ef50921-17e2-5cf7-923e-3493fb925071",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "2b27827b-1285-5a84-ba3b-44f1a1b41887",
+        "nodes": [
+          {
+            "node_id": "d969ceca-8747-597b-a06a-c9a3e28c3a67",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "00c2ce2e-6333-5ca0-b0b1-0020fdc248ff",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      },
+      {
+        "link_id": "8b2693b3-33af-5042-a9fc-b5fbe8fd6a90",
+        "nodes": [
+          {
+            "node_id": "20a87229-261c-5ff4-96f0-dc7311db029b",
+            "adapter_number": 2,
+            "port_number": 0
+          },
+          {
+            "node_id": "0e23c0eb-e5ef-5ed1-9c6a-e0bc17ad8c88",
+            "adapter_number": 0,
+            "port_number": 0
+          }
+        ]
+      }
+    ],
+    "computes": [],
+    "drawings": []
+  }
+}

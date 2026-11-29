@@ -1,0 +1,5 @@
+__pycache__/
+lab_state*.json
+gns3-work/
+*.gns3.backup
+project-files/

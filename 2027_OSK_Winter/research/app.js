@@ -89,6 +89,7 @@ function regenerate() {
   const result=build();
   cables=result.cables; links=result.links; routes=Array.from({length:settings().spines},(_,i)=>i%2);
   lastOptimization=null; selectedCable=cables[0]?.id||""; disabledResource="";
+  for(const id of ["json","csv","optimize"]) byId(id).disabled=!cables.length;
   const c=settings(), optic=optics[c.optic];
   byId("status").textContent=result.error || (c.rate!==optic.rate ?
     "링크 정격과 광모듈 속도가 다릅니다. 인터페이스 또는 링크 속도를 맞춰 주세요." :

@@ -1,10 +1,11 @@
 # 400GbE Leaf–Spine Optical Cable Resilience
 
-STEP 7 · v0.8.1 · 2026-11-30
+STEP 8 analytical extension · v0.8.2 · 2026-11-30
 
 This lab models a two-spine, four-leaf fabric with four server endpoints and eight 400 Gb/s uplinks. Cases A and B use the same four 24-fiber OS2 trunks. Case C uses eight 12-fiber OS2 cables. The static visualizer displays cable, tray, and panel dependencies and surviving two-hop paths.
 
 - [2026-11-30 실행 검증](validation_report/EXECUTION_20261130.md) · [논문 검토 코멘트](research_report/PAPER_REVIEW_COMMENTS_20261130.md)
+- [STEP 8 MPO 물리 제약 공동 비교 (신규 실행 미검증)](analysis/step8/README.md)
 - [연구 진행 현황과 남은 과제](PROGRESS_KO.md)
 - [한국어 설치·실행 매뉴얼](README_KO.md)
 - [STEP 1 검증 보고서](validation_report/STEP1.md)

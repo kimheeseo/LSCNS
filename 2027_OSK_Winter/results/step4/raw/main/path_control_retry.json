@@ -1,0 +1,6 @@
+{
+  "first_result": "timeout",
+  "cause": "Shell wait also waited for the persistent UDP/TCP probe listener",
+  "action": "Wait only for launched iperf3 PIDs and repeat the one-path capture in the replacement cohort",
+  "main_packet_trials_recovered_from": "completed raw gzip records"
+}

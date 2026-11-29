@@ -53,10 +53,10 @@ def iperf_flow(consoles, plan, output, duration, pace, streams=1, packet_size=12
             launches.append(
                 f"iperf3 -c {host_ip(target)} -p {port} -u -b {pace} -l {packet_size} "
                 f"-t {duration} -P {streams} --connect-timeout 6000 -J "
-                f"> /tmp/client-{port}.json 2> /tmp/client-{port}.err &"
+                f'> /tmp/client-{port}.json 2> /tmp/client-{port}.err & pids="$pids $!";'
             )
         release.wait()
-        command(index, " ".join(launches) + " wait", timeout=duration + 28)
+        command(index, "pids=''; " + " ".join(launches) + " wait $pids || true", timeout=duration + 28)
         return {port: command(index, f"cat /tmp/client-{port}.json") for _, port in clients[index]}
 
     documents = parallel(clients, run_clients)

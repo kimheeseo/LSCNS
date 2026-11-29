@@ -1,0 +1,32 @@
+{
+  "repeats": 30,
+  "seed": 20261129,
+  "hold_s": 3.75,
+  "workers": 2,
+  "conditions": {
+    "A_F02": [
+      "A",
+      "F02",
+      null
+    ],
+    "B_F02": [
+      "B",
+      "F02",
+      null
+    ],
+    "B_F04": [
+      "B",
+      "F04",
+      null
+    ],
+    "C_DIRECT": [
+      "C",
+      "F01",
+      [
+        "S1L1"
+      ]
+    ]
+  },
+  "probe_duration_s": 9.25,
+  "before_fault_s": 1.1
+}

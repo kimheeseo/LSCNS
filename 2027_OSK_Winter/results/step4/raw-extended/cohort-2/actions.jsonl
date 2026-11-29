@@ -1,0 +1,136 @@
+{"event": "trial", "elapsed_s": 4.8e-05, "utc": "2026-11-29T08:08:52.960868+00:00", "token": "mpo4_B_F04_101_bef6af", "condition": "B_F04", "repetition": 101, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.213761, "utc": "2026-11-29T08:08:54.174543+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.344692, "utc": "2026-11-29T08:08:54.305459+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.344917, "utc": "2026-11-29T08:08:54.305675+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.492357, "utc": "2026-11-29T08:08:54.453124+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.492527, "utc": "2026-11-29T08:08:54.453286+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.635907, "utc": "2026-11-29T08:08:54.596674+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.636075, "utc": "2026-11-29T08:08:54.596834+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.779627, "utc": "2026-11-29T08:08:54.740394+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.704105, "utc": "2026-11-29T08:08:58.664865+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.871048, "utc": "2026-11-29T08:08:58.831816+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.87116, "utc": "2026-11-29T08:08:58.831918+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.97888, "utc": "2026-11-29T08:08:58.939645+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.978984, "utc": "2026-11-29T08:08:58.939742+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.141283, "utc": "2026-11-29T08:08:59.102051+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.141447, "utc": "2026-11-29T08:08:59.102207+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.317942, "utc": "2026-11-29T08:08:59.278708+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:09:09.211545+00:00", "token": "mpo4_B_F04_102_af43b2", "condition": "B_F04", "repetition": 102, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.170396, "utc": "2026-11-29T08:09:10.381920+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.333284, "utc": "2026-11-29T08:09:10.544801+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.333389, "utc": "2026-11-29T08:09:10.544898+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.487897, "utc": "2026-11-29T08:09:10.699415+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.488024, "utc": "2026-11-29T08:09:10.699534+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.638054, "utc": "2026-11-29T08:09:10.849571+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.638154, "utc": "2026-11-29T08:09:10.849663+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.779432, "utc": "2026-11-29T08:09:10.990950+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.653098, "utc": "2026-11-29T08:09:14.864611+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.810025, "utc": "2026-11-29T08:09:15.021542+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.810126, "utc": "2026-11-29T08:09:15.021636+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.918209, "utc": "2026-11-29T08:09:15.129725+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.918306, "utc": "2026-11-29T08:09:15.129816+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.095685, "utc": "2026-11-29T08:09:15.307203+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.099199, "utc": "2026-11-29T08:09:15.310714+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.212063, "utc": "2026-11-29T08:09:15.423579+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.4e-05, "utc": "2026-11-29T08:09:25.432941+00:00", "token": "mpo4_B_F04_103_cd15ce", "condition": "B_F04", "repetition": 103, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.176314, "utc": "2026-11-29T08:09:26.609238+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.324974, "utc": "2026-11-29T08:09:26.757890+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.32508, "utc": "2026-11-29T08:09:26.757989+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.473541, "utc": "2026-11-29T08:09:26.906458+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.473745, "utc": "2026-11-29T08:09:26.906655+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.617335, "utc": "2026-11-29T08:09:27.050252+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.617441, "utc": "2026-11-29T08:09:27.050350+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.721441, "utc": "2026-11-29T08:09:27.154358+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.668175, "utc": "2026-11-29T08:09:31.101095+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.789771, "utc": "2026-11-29T08:09:31.222687+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.790211, "utc": "2026-11-29T08:09:31.223122+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 6.07244, "utc": "2026-11-29T08:09:31.505357+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.072549, "utc": "2026-11-29T08:09:31.505457+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.218454, "utc": "2026-11-29T08:09:31.651370+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.21856, "utc": "2026-11-29T08:09:31.651469+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.389732, "utc": "2026-11-29T08:09:31.822650+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 5.1e-05, "utc": "2026-11-29T08:09:41.664055+00:00", "token": "mpo4_B_F04_104_b46ccf", "condition": "B_F04", "repetition": 104, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.17752, "utc": "2026-11-29T08:09:42.841516+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.305275, "utc": "2026-11-29T08:09:42.969266+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.305415, "utc": "2026-11-29T08:09:42.969397+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.451426, "utc": "2026-11-29T08:09:43.115417+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.45155, "utc": "2026-11-29T08:09:43.115532+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.553896, "utc": "2026-11-29T08:09:43.217886+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.554018, "utc": "2026-11-29T08:09:43.218000+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.66717, "utc": "2026-11-29T08:09:43.331224+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.622627, "utc": "2026-11-29T08:09:47.286638+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.784036, "utc": "2026-11-29T08:09:47.448024+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.784149, "utc": "2026-11-29T08:09:47.448131+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.898539, "utc": "2026-11-29T08:09:47.562528+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.898662, "utc": "2026-11-29T08:09:47.562645+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.004121, "utc": "2026-11-29T08:09:47.668109+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.004267, "utc": "2026-11-29T08:09:47.668295+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.147298, "utc": "2026-11-29T08:09:47.811286+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 4.4e-05, "utc": "2026-11-29T08:09:58.233779+00:00", "token": "mpo4_B_F04_105_d76eae", "condition": "B_F04", "repetition": 105, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.201373, "utc": "2026-11-29T08:09:59.435113+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.456171, "utc": "2026-11-29T08:09:59.689908+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.456284, "utc": "2026-11-29T08:09:59.690012+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.575339, "utc": "2026-11-29T08:09:59.809075+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.575545, "utc": "2026-11-29T08:09:59.809273+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.728924, "utc": "2026-11-29T08:09:59.962659+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.729232, "utc": "2026-11-29T08:09:59.962961+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.87572, "utc": "2026-11-29T08:10:00.109454+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.749129, "utc": "2026-11-29T08:10:03.982864+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.92069, "utc": "2026-11-29T08:10:04.154424+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.920839, "utc": "2026-11-29T08:10:04.154567+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 6.081489, "utc": "2026-11-29T08:10:04.315224+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.081605, "utc": "2026-11-29T08:10:04.315332+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.230589, "utc": "2026-11-29T08:10:04.464326+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.23074, "utc": "2026-11-29T08:10:04.464468+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.417479, "utc": "2026-11-29T08:10:04.651214+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.5e-05, "utc": "2026-11-29T08:10:14.449048+00:00", "token": "mpo4_B_F04_106_09305c", "condition": "B_F04", "repetition": 106, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.168833, "utc": "2026-11-29T08:10:15.617860+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.320944, "utc": "2026-11-29T08:10:15.769967+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.321051, "utc": "2026-11-29T08:10:15.770066+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.477257, "utc": "2026-11-29T08:10:15.926280+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.477362, "utc": "2026-11-29T08:10:15.926376+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.626132, "utc": "2026-11-29T08:10:16.075154+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.626285, "utc": "2026-11-29T08:10:16.075300+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.77677, "utc": "2026-11-29T08:10:16.225793+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.685208, "utc": "2026-11-29T08:10:20.134224+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.793894, "utc": "2026-11-29T08:10:20.242928+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.794028, "utc": "2026-11-29T08:10:20.243043+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.894055, "utc": "2026-11-29T08:10:20.343077+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.894149, "utc": "2026-11-29T08:10:20.343164+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.038955, "utc": "2026-11-29T08:10:20.487976+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.039053, "utc": "2026-11-29T08:10:20.488068+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.189434, "utc": "2026-11-29T08:10:20.638456+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.4e-05, "utc": "2026-11-29T08:10:30.762133+00:00", "token": "mpo4_B_F04_107_448171", "condition": "B_F04", "repetition": 107, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.175067, "utc": "2026-11-29T08:10:31.937206+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.332217, "utc": "2026-11-29T08:10:32.094327+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.332346, "utc": "2026-11-29T08:10:32.094445+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.474494, "utc": "2026-11-29T08:10:32.236602+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.474597, "utc": "2026-11-29T08:10:32.236696+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.631629, "utc": "2026-11-29T08:10:32.393738+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.631774, "utc": "2026-11-29T08:10:32.393874+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.783856, "utc": "2026-11-29T08:10:32.545964+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.800947, "utc": "2026-11-29T08:10:36.563048+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.975982, "utc": "2026-11-29T08:10:36.738091+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.977607, "utc": "2026-11-29T08:10:36.739709+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 6.084342, "utc": "2026-11-29T08:10:36.846448+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.084459, "utc": "2026-11-29T08:10:36.846560+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 6.245817, "utc": "2026-11-29T08:10:37.007923+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 6.245925, "utc": "2026-11-29T08:10:37.008113+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.40763, "utc": "2026-11-29T08:10:37.169736+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:10:46.994680+00:00", "token": "mpo4_B_F04_108_0431e0", "condition": "B_F04", "repetition": 108, "plan": {"case": "B", "scenario": "F04", "label": "케이블 트레이 장애", "targets": ["TRAY-W"], "fabric_links": ["S1L1", "S1L2", "S2L1", "S2L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.172058, "utc": "2026-11-29T08:10:48.166706+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.285374, "utc": "2026-11-29T08:10:48.279984+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.285475, "utc": "2026-11-29T08:10:48.280078+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.427482, "utc": "2026-11-29T08:10:48.422092+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.427619, "utc": "2026-11-29T08:10:48.422223+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.57635, "utc": "2026-11-29T08:10:48.570960+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.57645, "utc": "2026-11-29T08:10:48.571053+00:00", "kind": "link", "target": "S2L2"}
+{"event": "inject_ack", "elapsed_s": 1.72171, "utc": "2026-11-29T08:10:48.716322+00:00", "kind": "link", "target": "S2L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.516704, "utc": "2026-11-29T08:10:52.511314+00:00", "kind": "link", "target": "S2L2"}
+{"event": "restore_ack", "elapsed_s": 5.682848, "utc": "2026-11-29T08:10:52.677459+00:00", "kind": "link", "target": "S2L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.682954, "utc": "2026-11-29T08:10:52.677557+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.804245, "utc": "2026-11-29T08:10:52.798856+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.804346, "utc": "2026-11-29T08:10:52.798949+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 5.966463, "utc": "2026-11-29T08:10:52.961074+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.966631, "utc": "2026-11-29T08:10:52.961234+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.114664, "utc": "2026-11-29T08:10:53.109272+00:00", "kind": "link", "target": "S1L1", "suspend": false}

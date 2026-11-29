@@ -1,0 +1,72 @@
+{"event": "trial", "elapsed_s": 2.4e-05, "utc": "2026-11-29T08:08:53.725719+00:00", "token": "mpo4_A_F02_101_4dc0a1", "condition": "A_F02", "repetition": 101, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.195902, "utc": "2026-11-29T08:08:54.921602+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.365546, "utc": "2026-11-29T08:08:55.091241+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.365662, "utc": "2026-11-29T08:08:55.091351+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.569649, "utc": "2026-11-29T08:08:55.295344+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.629879, "utc": "2026-11-29T08:08:59.355580+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.787947, "utc": "2026-11-29T08:08:59.513642+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.788081, "utc": "2026-11-29T08:08:59.513769+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.935258, "utc": "2026-11-29T08:08:59.660954+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 3.7e-05, "utc": "2026-11-29T08:09:09.967761+00:00", "token": "mpo4_A_F02_102_513808", "condition": "A_F02", "repetition": 102, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.17431, "utc": "2026-11-29T08:09:11.142098+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.335981, "utc": "2026-11-29T08:09:11.303703+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.336083, "utc": "2026-11-29T08:09:11.303800+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.504361, "utc": "2026-11-29T08:09:11.472086+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.50146, "utc": "2026-11-29T08:09:15.469184+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.674226, "utc": "2026-11-29T08:09:15.641952+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.674353, "utc": "2026-11-29T08:09:15.642070+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.823015, "utc": "2026-11-29T08:09:15.790737+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.9e-05, "utc": "2026-11-29T08:09:26.206634+00:00", "token": "mpo4_A_F02_103_681c5b", "condition": "A_F02", "repetition": 103, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.186816, "utc": "2026-11-29T08:09:27.393423+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.357123, "utc": "2026-11-29T08:09:27.563727+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.357248, "utc": "2026-11-29T08:09:27.563844+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.512791, "utc": "2026-11-29T08:09:27.719395+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.382249, "utc": "2026-11-29T08:09:31.588851+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.540767, "utc": "2026-11-29T08:09:31.747370+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.54091, "utc": "2026-11-29T08:09:31.747505+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.718116, "utc": "2026-11-29T08:09:31.924721+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.3e-05, "utc": "2026-11-29T08:09:42.460981+00:00", "token": "mpo4_A_F02_104_c6b336", "condition": "A_F02", "repetition": 104, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.168253, "utc": "2026-11-29T08:09:43.629212+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.288461, "utc": "2026-11-29T08:09:43.749418+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.288615, "utc": "2026-11-29T08:09:43.749566+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.408818, "utc": "2026-11-29T08:09:43.869778+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.274049, "utc": "2026-11-29T08:09:47.735007+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.451018, "utc": "2026-11-29T08:09:47.911975+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.451131, "utc": "2026-11-29T08:09:47.912081+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.605307, "utc": "2026-11-29T08:09:48.066265+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.4e-05, "utc": "2026-11-29T08:09:58.897640+00:00", "token": "mpo4_A_F02_105_7d7215", "condition": "A_F02", "repetition": 105, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.195806, "utc": "2026-11-29T08:10:00.093425+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.320523, "utc": "2026-11-29T08:10:00.218165+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.320693, "utc": "2026-11-29T08:10:00.218301+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.459994, "utc": "2026-11-29T08:10:00.357611+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.44062, "utc": "2026-11-29T08:10:04.338235+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.590198, "utc": "2026-11-29T08:10:04.487813+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.590296, "utc": "2026-11-29T08:10:04.487904+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.774173, "utc": "2026-11-29T08:10:04.671787+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 6.7e-05, "utc": "2026-11-29T08:10:15.164003+00:00", "token": "mpo4_A_F02_106_18c96d", "condition": "A_F02", "repetition": 106, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.181705, "utc": "2026-11-29T08:10:16.345648+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.35788, "utc": "2026-11-29T08:10:16.521815+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.357983, "utc": "2026-11-29T08:10:16.521910+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.531233, "utc": "2026-11-29T08:10:16.695205+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.380279, "utc": "2026-11-29T08:10:20.544214+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.554053, "utc": "2026-11-29T08:10:20.717989+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.554174, "utc": "2026-11-29T08:10:20.718103+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.717526, "utc": "2026-11-29T08:10:20.881461+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 4.5e-05, "utc": "2026-11-29T08:10:31.447295+00:00", "token": "mpo4_A_F02_107_31a919", "condition": "A_F02", "repetition": 107, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.193964, "utc": "2026-11-29T08:10:32.641219+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.3679, "utc": "2026-11-29T08:10:32.815151+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.368039, "utc": "2026-11-29T08:10:32.815280+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.525633, "utc": "2026-11-29T08:10:32.972885+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.449127, "utc": "2026-11-29T08:10:36.896377+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.635224, "utc": "2026-11-29T08:10:37.082472+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.635318, "utc": "2026-11-29T08:10:37.082560+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.744919, "utc": "2026-11-29T08:10:37.192167+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.4e-05, "utc": "2026-11-29T08:10:47.713162+00:00", "token": "mpo4_A_F02_108_7375c6", "condition": "A_F02", "repetition": 108, "plan": {"case": "A", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S2L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.197559, "utc": "2026-11-29T08:10:48.910699+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.308029, "utc": "2026-11-29T08:10:49.021164+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.308159, "utc": "2026-11-29T08:10:49.021288+00:00", "kind": "link", "target": "S2L1"}
+{"event": "inject_ack", "elapsed_s": 1.472577, "utc": "2026-11-29T08:10:49.185716+00:00", "kind": "link", "target": "S2L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.375292, "utc": "2026-11-29T08:10:53.088429+00:00", "kind": "link", "target": "S2L1"}
+{"event": "restore_ack", "elapsed_s": 5.543684, "utc": "2026-11-29T08:10:53.256823+00:00", "kind": "link", "target": "S2L1", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.543816, "utc": "2026-11-29T08:10:53.256946+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.656878, "utc": "2026-11-29T08:10:53.370014+00:00", "kind": "link", "target": "S1L1", "suspend": false}

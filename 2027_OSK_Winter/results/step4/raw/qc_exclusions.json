@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "A_F02": 30,
+    "B_F02": 30,
+    "B_F04": 30,
+    "C_DIRECT": 30
+  },
+  "exclusions": {
+    "mpo4_A_F02_6_131fd6": {
+      "condition": "A_F02",
+      "repetition": 6,
+      "reason": "capture_failed",
+      "detail": "Extra data: line 1 column 16 (char 15)"
+    },
+    "mpo4_B_F02_7_5e6dce": {
+      "condition": "B_F02",
+      "repetition": 7,
+      "reason": "preceding_failed_probe_overlap",
+      "detail": "Started before clearance at 2026-11-29T07:57:02.968276+00:00"
+    },
+    "mpo4_B_F04_7_7d69be": {
+      "condition": "B_F04",
+      "repetition": 7,
+      "reason": "capture_failed",
+      "detail": "Extra data: line 1 column 16 (char 15)"
+    },
+    "mpo4_C_DIRECT_7_06475b": {
+      "condition": "C_DIRECT",
+      "repetition": 7,
+      "reason": "preceding_failed_probe_overlap",
+      "detail": "Started before clearance at 2026-11-29T07:57:14.026624+00:00"
+    },
+    "mpo4_C_DIRECT_19_b24255": {
+      "condition": "C_DIRECT",
+      "repetition": 19,
+      "reason": "capture_failed",
+      "detail": "Extra data: line 1 column 16 (char 15)"
+    },
+    "mpo4_B_F04_19_98761e": {
+      "condition": "B_F04",
+      "repetition": 19,
+      "reason": "preceding_failed_probe_overlap",
+      "detail": "Started before clearance at 2026-11-29T08:01:22.537491+00:00"
+    },
+    "mpo4_C_DIRECT_28_e5f684": {
+      "condition": "C_DIRECT",
+      "repetition": 28,
+      "reason": "capture_failed",
+      "detail": "Extra data: line 1 column 16 (char 15)"
+    },
+    "mpo4_B_F04_28_848371": {
+      "condition": "B_F04",
+      "repetition": 28,
+      "reason": "preceding_failed_probe_overlap",
+      "detail": "Started before clearance at 2026-11-29T08:04:30.089927+00:00"
+    },
+    "mpo4_C_DIRECT_30_6cef25": {
+      "condition": "C_DIRECT",
+      "repetition": 30,
+      "reason": "capture_failed",
+      "detail": "Extra data: line 1 column 16 (char 15)"
+    },
+    "mpo4_B_F04_30_70ca43": {
+      "condition": "B_F04",
+      "repetition": 30,
+      "reason": "preceding_failed_probe_overlap",
+      "detail": "Started before clearance at 2026-11-29T08:05:08.474579+00:00"
+    }
+  }
+}

@@ -70,7 +70,7 @@ def write_archive(root, target):
         write_entry(stream, 0, "TRAILER!!!", 0, b"")
 
 
-def prepare(staging, kernel, output):
+def prepare(staging, kernel, output, probe=None):
     module = (staging / "usr/lib/modules" / kernel.name.removeprefix("vmlinuz-") /
               "kernel/drivers/net/ethernet/intel/e1000/e1000.ko.xz")
     if not module.exists():
@@ -98,6 +98,8 @@ def prepare(staging, kernel, output):
         (root / "init").chmod(0o755)
         for conf in (ROOT / "configs/step2").glob("*.conf"):
             shutil.copy2(conf, root / "lab" / conf.name)
+        if probe is not None:
+            shutil.copy2(probe, root / "usr/bin/mpo-probe")
         write_archive(root, output / "guest.cpio")
 
 
@@ -106,8 +108,9 @@ def main():
     parser.add_argument("--staging", type=Path, default=Path("/"))
     parser.add_argument("--kernel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--probe", type=Path, help="Optional statically linked Step 4 probe")
     args = parser.parse_args()
-    prepare(args.staging.resolve(), args.kernel.resolve(), args.output.resolve())
+    prepare(args.staging.resolve(), args.kernel.resolve(), args.output.resolve(), args.probe)
 
 
 if __name__ == "__main__":

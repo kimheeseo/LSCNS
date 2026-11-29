@@ -1,0 +1,8 @@
+{"event": "inject_request", "elapsed_s": 0.319308, "utc": "2026-11-29T08:08:08.325095+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 0.488259, "utc": "2026-11-29T08:08:08.494050+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 0.48851, "utc": "2026-11-29T08:08:08.494292+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 0.596822, "utc": "2026-11-29T08:08:08.602611+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.729786, "utc": "2026-11-29T08:08:13.735572+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 5.875716, "utc": "2026-11-29T08:08:13.881504+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.875814, "utc": "2026-11-29T08:08:13.881594+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 6.024651, "utc": "2026-11-29T08:08:14.030440+00:00", "kind": "link", "target": "S1L1", "suspend": false}

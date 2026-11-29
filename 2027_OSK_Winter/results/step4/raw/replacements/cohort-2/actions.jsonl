@@ -1,0 +1,29 @@
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:07:15.777829+00:00", "token": "mpo4_B_F02_31_fd97f5", "condition": "B_F02", "repetition": 31, "plan": {"case": "B", "scenario": "F02", "label": "단일 MPO 트렁크 단선", "targets": ["T1"], "fabric_links": ["S1L1", "S1L2"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.205198, "utc": "2026-11-29T08:07:16.983004+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.333737, "utc": "2026-11-29T08:07:17.111536+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "inject_request", "elapsed_s": 1.333849, "utc": "2026-11-29T08:07:17.111639+00:00", "kind": "link", "target": "S1L2"}
+{"event": "inject_ack", "elapsed_s": 1.457335, "utc": "2026-11-29T08:07:17.235133+00:00", "kind": "link", "target": "S1L2", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.289113, "utc": "2026-11-29T08:07:21.066916+00:00", "kind": "link", "target": "S1L2"}
+{"event": "restore_ack", "elapsed_s": 5.462938, "utc": "2026-11-29T08:07:21.240737+00:00", "kind": "link", "target": "S1L2", "suspend": false}
+{"event": "restore_request", "elapsed_s": 5.463059, "utc": "2026-11-29T08:07:21.240850+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.573477, "utc": "2026-11-29T08:07:21.351273+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:07:26.243517+00:00", "token": "mpo4_C_DIRECT_31_379db3", "condition": "C_DIRECT", "repetition": 31, "plan": {"case": "C", "scenario": "F01", "label": "단일 링크 단선", "targets": ["S1L1"], "fabric_links": ["S1L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.177716, "utc": "2026-11-29T08:07:27.421238+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.343996, "utc": "2026-11-29T08:07:27.587486+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.190972, "utc": "2026-11-29T08:07:31.434465+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.288343, "utc": "2026-11-29T08:07:31.531833+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:07:36.793634+00:00", "token": "mpo4_C_DIRECT_32_f15ae1", "condition": "C_DIRECT", "repetition": 32, "plan": {"case": "C", "scenario": "F01", "label": "단일 링크 단선", "targets": ["S1L1"], "fabric_links": ["S1L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.184776, "utc": "2026-11-29T08:07:37.978253+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.368596, "utc": "2026-11-29T08:07:38.162071+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.419801, "utc": "2026-11-29T08:07:42.213381+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.602246, "utc": "2026-11-29T08:07:42.395720+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.6e-05, "utc": "2026-11-29T08:07:47.296133+00:00", "token": "mpo4_C_DIRECT_33_5122d4", "condition": "C_DIRECT", "repetition": 33, "plan": {"case": "C", "scenario": "F01", "label": "단일 링크 단선", "targets": ["S1L1"], "fabric_links": ["S1L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.173005, "utc": "2026-11-29T08:07:48.469113+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.331813, "utc": "2026-11-29T08:07:48.627924+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.104954, "utc": "2026-11-29T08:07:52.401062+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.229592, "utc": "2026-11-29T08:07:52.525700+00:00", "kind": "link", "target": "S1L1", "suspend": false}
+{"event": "trial", "elapsed_s": 2.3e-05, "utc": "2026-11-29T08:07:57.782952+00:00", "token": "mpo4_C_DIRECT_34_e8d186", "condition": "C_DIRECT", "repetition": 34, "plan": {"case": "C", "scenario": "F01", "label": "단일 링크 단선", "targets": ["S1L1"], "fabric_links": ["S1L1"], "access_links": [], "nodes": [], "seed": null, "optics": {}}}
+{"event": "inject_request", "elapsed_s": 1.178232, "utc": "2026-11-29T08:07:58.961167+00:00", "kind": "link", "target": "S1L1"}
+{"event": "inject_ack", "elapsed_s": 1.371935, "utc": "2026-11-29T08:07:59.154865+00:00", "kind": "link", "target": "S1L1", "suspend": true}
+{"event": "restore_request", "elapsed_s": 5.208146, "utc": "2026-11-29T08:08:02.991075+00:00", "kind": "link", "target": "S1L1"}
+{"event": "restore_ack", "elapsed_s": 5.291658, "utc": "2026-11-29T08:08:03.074585+00:00", "kind": "link", "target": "S1L1", "suspend": false}

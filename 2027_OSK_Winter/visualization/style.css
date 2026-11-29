@@ -29,3 +29,6 @@ tr.inactive { color: #596878; }
 footer { padding-top: 14px; }
 a { color: #065b91; }
 @media (max-width: 900px) { .diagrams { grid-template-columns: 1fr; } }
+
+.analysis-results figure { margin: 0 0 1rem; }
+.analysis-results img { display: block; width: min(100%, 860px); height: auto; }

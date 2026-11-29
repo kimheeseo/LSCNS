@@ -1,0 +1,80 @@
+{
+  "gns3_version": "2.2.55",
+  "project_id": "637576e6-0a72-46db-ada1-ecea1f08a550",
+  "nodes": {
+    "Spine-1": {
+      "name": "Spine-1",
+      "node_id": "90cfd655-071f-4cb5-88b2-098aba246c5b",
+      "console": 15000,
+      "console_host": "127.0.0.1"
+    },
+    "Spine-2": {
+      "name": "Spine-2",
+      "node_id": "5b77d219-4216-4f24-8a47-820e3d711e71",
+      "console": 15002,
+      "console_host": "127.0.0.1"
+    },
+    "Leaf-1": {
+      "name": "Leaf-1",
+      "node_id": "868c1fb0-1ae3-423d-bfe3-2a84a73e3131",
+      "console": 15004,
+      "console_host": "127.0.0.1"
+    },
+    "Leaf-2": {
+      "name": "Leaf-2",
+      "node_id": "8dd50281-ebc0-422a-8c4a-09e5e03b4a70",
+      "console": 15006,
+      "console_host": "127.0.0.1"
+    },
+    "Leaf-3": {
+      "name": "Leaf-3",
+      "node_id": "d171ec05-6cea-4456-8674-9bbb87b82f9c",
+      "console": 15008,
+      "console_host": "127.0.0.1"
+    },
+    "Leaf-4": {
+      "name": "Leaf-4",
+      "node_id": "b94abf05-fd8a-4361-a7d3-e0549f40fa30",
+      "console": 15010,
+      "console_host": "127.0.0.1"
+    },
+    "Host-1": {
+      "name": "Host-1",
+      "node_id": "d766d84e-6d90-4463-a9df-a06fbeae570b",
+      "console": 15012,
+      "console_host": "127.0.0.1"
+    },
+    "Host-2": {
+      "name": "Host-2",
+      "node_id": "cf7e1ef3-a639-4b8e-8618-673e628981f3",
+      "console": 15014,
+      "console_host": "127.0.0.1"
+    },
+    "Host-3": {
+      "name": "Host-3",
+      "node_id": "f62528df-64e2-4227-8827-496014033699",
+      "console": 15016,
+      "console_host": "127.0.0.1"
+    },
+    "Host-4": {
+      "name": "Host-4",
+      "node_id": "49d7517a-40dc-40e6-908f-7bae93c1d123",
+      "console": 15018,
+      "console_host": "127.0.0.1"
+    }
+  },
+  "links": {
+    "S1L1": "65beec0c-6c2b-4be5-acae-daf0bba5e7a6",
+    "S1L2": "fc16ae3a-5178-4b41-b0c8-e1ba2dd403ad",
+    "S1L3": "db376aa4-541c-43ef-aaa4-5634ad155892",
+    "S1L4": "98fecd0b-bf7d-4cbc-b4e3-673094dffd56",
+    "S2L1": "3407cbf6-16a1-4571-b020-761e2f58a4bd",
+    "S2L2": "a2dab339-3094-4376-a617-06076189fe22",
+    "S2L3": "9a87b1f6-03ca-4ed6-918e-7f140dbfb987",
+    "S2L4": "2162b9d8-58c0-430b-852d-f62baad703c1",
+    "ACCESS1": "136f2d8a-2b79-4a96-950d-77b588825289",
+    "ACCESS2": "51fa07fe-fcb2-4bdc-bdca-a8d9827a3f36",
+    "ACCESS3": "4ffdbd8e-41e6-4d71-9529-2161e3c343d0",
+    "ACCESS4": "3ce39919-e08e-4558-8ee9-2c647798dea9"
+  }
+}

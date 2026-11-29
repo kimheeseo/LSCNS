@@ -19,3 +19,5 @@
 [STEP 6 보고서](validation_report/STEP6.md) · [논문 주제](references/STEP6.md) · [Case D 연결표](results/step6/case_d_s07_connections.csv)
 
 [STEP 7 검증](validation_report/STEP7.md) · [연구 앱](research/) · [논문 결과](research_report/RESULTS_KO.md)
+
+[Colab 비교 노트북](colab/README.md) · [Colab 검증 보고서](validation_report/COLAB.md)

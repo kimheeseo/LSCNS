@@ -1,0 +1,16 @@
+{
+  "notebook_schema": "VALID",
+  "notebook_default_local_cells": "PASS",
+  "local_cells_project_override": true,
+  "hosted_colab_execution": "NOT RUN",
+  "hosted_colab_gns3_install": "NOT RUN",
+  "gns3_same_runner_live_conditions": 18,
+  "matched": 18,
+  "python": "3.12.14",
+  "python_tests": 27,
+  "repeat_per_condition": 1,
+  "source": "same colab/compare.py live entry point on Linux",
+  "seed": 2027,
+  "hold_s": 9,
+  "isolated_engine": "PASS: PYTHONPATH/PYTHONHOME removed, dependencies installed in fresh venv, DEAP import location and S01 six-method export verified"
+}

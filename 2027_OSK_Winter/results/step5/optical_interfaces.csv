@@ -1,0 +1,8 @@
+name,rate,fiber,active,slots,base,port,reach_m,evidence,source
+400-DR4,400,OS2,8,12,12,MPO-12 APC,500,vendor datasheet,https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/400g-qsfp-transceiver-modules-ds.html
+400-FR4,400,OS2,2,2,12,LC UPC duplex,2000,vendor datasheet,https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/400g-qsfp-transceiver-modules-ds.html
+400-SR8,400,OM4,16,16,16,MPO-16 APC,100,vendor datasheet,https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-743172.html
+800-DR8,800,OS2,16,24,12,2 × MPO-12 APC,500,vendor datasheet,https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.html
+800-2FR4,800,OS2,4,4,12,2 × LC UPC duplex,2000,vendor 2 × 400G FR4 implementation,https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.html
+800-DR4-200,800,OS2,8,12,12,MPO-12 APC,500,vendor catalog,https://tlightoptics.com/productinfo/1408607.html
+1600-DR8,1600,OS2,16,24,12,2 × MPO-12 APC,500,"vendor catalog, inquiry",https://www.coherent.com/ftcf2519e1pcm.html

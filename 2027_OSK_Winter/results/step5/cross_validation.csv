@@ -1,0 +1,5 @@
+run,disabled_links,graph_pairs,networkx_reference_pairs,live_gns3_pairs,live_after_restore_pairs,step4_trials,step4_matched,nominal_residual_gbps
+carrier/A-T1,S1L1|S2L1,3,3,3,6,30,30,2400
+carrier/B-T1,S1L1|S1L2,6,6,6,6,30,30,2400
+carrier/B-WEST,S1L1|S1L2|S2L1|S2L2,1,1,1,6,30,30,1600
+carrier/C-C-S1L1,S1L1,6,6,6,6,30,30,2800

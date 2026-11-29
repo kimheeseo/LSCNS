@@ -1,0 +1,5935 @@
+{
+  "size": "S07",
+  "optic": "400-DR4",
+  "rate_gbps": 400,
+  "mode": "fixed_links",
+  "nodes": [
+    {
+      "id": "S1",
+      "tier": "spine"
+    },
+    {
+      "id": "S2",
+      "tier": "spine"
+    },
+    {
+      "id": "S3",
+      "tier": "spine"
+    },
+    {
+      "id": "S4",
+      "tier": "spine"
+    },
+    {
+      "id": "S5",
+      "tier": "spine"
+    },
+    {
+      "id": "S6",
+      "tier": "spine"
+    },
+    {
+      "id": "S7",
+      "tier": "spine"
+    },
+    {
+      "id": "S8",
+      "tier": "spine"
+    },
+    {
+      "id": "L1",
+      "tier": "leaf"
+    },
+    {
+      "id": "L2",
+      "tier": "leaf"
+    },
+    {
+      "id": "L3",
+      "tier": "leaf"
+    },
+    {
+      "id": "L4",
+      "tier": "leaf"
+    },
+    {
+      "id": "L5",
+      "tier": "leaf"
+    },
+    {
+      "id": "L6",
+      "tier": "leaf"
+    },
+    {
+      "id": "L7",
+      "tier": "leaf"
+    },
+    {
+      "id": "L8",
+      "tier": "leaf"
+    },
+    {
+      "id": "L9",
+      "tier": "leaf"
+    },
+    {
+      "id": "L10",
+      "tier": "leaf"
+    },
+    {
+      "id": "L11",
+      "tier": "leaf"
+    },
+    {
+      "id": "L12",
+      "tier": "leaf"
+    },
+    {
+      "id": "L13",
+      "tier": "leaf"
+    },
+    {
+      "id": "L14",
+      "tier": "leaf"
+    },
+    {
+      "id": "L15",
+      "tier": "leaf"
+    },
+    {
+      "id": "L16",
+      "tier": "leaf"
+    },
+    {
+      "id": "L17",
+      "tier": "leaf"
+    },
+    {
+      "id": "L18",
+      "tier": "leaf"
+    },
+    {
+      "id": "L19",
+      "tier": "leaf"
+    },
+    {
+      "id": "L20",
+      "tier": "leaf"
+    },
+    {
+      "id": "L21",
+      "tier": "leaf"
+    },
+    {
+      "id": "L22",
+      "tier": "leaf"
+    },
+    {
+      "id": "L23",
+      "tier": "leaf"
+    },
+    {
+      "id": "L24",
+      "tier": "leaf"
+    },
+    {
+      "id": "L25",
+      "tier": "leaf"
+    },
+    {
+      "id": "L26",
+      "tier": "leaf"
+    },
+    {
+      "id": "L27",
+      "tier": "leaf"
+    },
+    {
+      "id": "L28",
+      "tier": "leaf"
+    },
+    {
+      "id": "L29",
+      "tier": "leaf"
+    },
+    {
+      "id": "L30",
+      "tier": "leaf"
+    },
+    {
+      "id": "L31",
+      "tier": "leaf"
+    },
+    {
+      "id": "L32",
+      "tier": "leaf"
+    },
+    {
+      "id": "L33",
+      "tier": "leaf"
+    },
+    {
+      "id": "L34",
+      "tier": "leaf"
+    },
+    {
+      "id": "L35",
+      "tier": "leaf"
+    },
+    {
+      "id": "L36",
+      "tier": "leaf"
+    },
+    {
+      "id": "L37",
+      "tier": "leaf"
+    },
+    {
+      "id": "L38",
+      "tier": "leaf"
+    },
+    {
+      "id": "L39",
+      "tier": "leaf"
+    },
+    {
+      "id": "L40",
+      "tier": "leaf"
+    },
+    {
+      "id": "L41",
+      "tier": "leaf"
+    },
+    {
+      "id": "L42",
+      "tier": "leaf"
+    },
+    {
+      "id": "L43",
+      "tier": "leaf"
+    },
+    {
+      "id": "L44",
+      "tier": "leaf"
+    },
+    {
+      "id": "L45",
+      "tier": "leaf"
+    },
+    {
+      "id": "L46",
+      "tier": "leaf"
+    },
+    {
+      "id": "L47",
+      "tier": "leaf"
+    },
+    {
+      "id": "L48",
+      "tier": "leaf"
+    },
+    {
+      "id": "L49",
+      "tier": "leaf"
+    },
+    {
+      "id": "L50",
+      "tier": "leaf"
+    },
+    {
+      "id": "L51",
+      "tier": "leaf"
+    },
+    {
+      "id": "L52",
+      "tier": "leaf"
+    },
+    {
+      "id": "L53",
+      "tier": "leaf"
+    },
+    {
+      "id": "L54",
+      "tier": "leaf"
+    },
+    {
+      "id": "L55",
+      "tier": "leaf"
+    },
+    {
+      "id": "L56",
+      "tier": "leaf"
+    },
+    {
+      "id": "L57",
+      "tier": "leaf"
+    },
+    {
+      "id": "L58",
+      "tier": "leaf"
+    },
+    {
+      "id": "L59",
+      "tier": "leaf"
+    },
+    {
+      "id": "L60",
+      "tier": "leaf"
+    },
+    {
+      "id": "L61",
+      "tier": "leaf"
+    },
+    {
+      "id": "L62",
+      "tier": "leaf"
+    },
+    {
+      "id": "L63",
+      "tier": "leaf"
+    },
+    {
+      "id": "L64",
+      "tier": "leaf"
+    }
+  ],
+  "links": [
+    {
+      "id": "S1L1",
+      "from": "S1",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L2",
+      "from": "S1",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L3",
+      "from": "S1",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L4",
+      "from": "S1",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L5",
+      "from": "S1",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L6",
+      "from": "S1",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L7",
+      "from": "S1",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L8",
+      "from": "S1",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L9",
+      "from": "S1",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L10",
+      "from": "S1",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L11",
+      "from": "S1",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L12",
+      "from": "S1",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L13",
+      "from": "S1",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L14",
+      "from": "S1",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L15",
+      "from": "S1",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L16",
+      "from": "S1",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L17",
+      "from": "S1",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L18",
+      "from": "S1",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L19",
+      "from": "S1",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L20",
+      "from": "S1",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L21",
+      "from": "S1",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L22",
+      "from": "S1",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L23",
+      "from": "S1",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L24",
+      "from": "S1",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L25",
+      "from": "S1",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L26",
+      "from": "S1",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L27",
+      "from": "S1",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L28",
+      "from": "S1",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L29",
+      "from": "S1",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L30",
+      "from": "S1",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L31",
+      "from": "S1",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L32",
+      "from": "S1",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L33",
+      "from": "S1",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L34",
+      "from": "S1",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L35",
+      "from": "S1",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L36",
+      "from": "S1",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L37",
+      "from": "S1",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L38",
+      "from": "S1",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L39",
+      "from": "S1",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L40",
+      "from": "S1",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L41",
+      "from": "S1",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L42",
+      "from": "S1",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L43",
+      "from": "S1",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L44",
+      "from": "S1",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L45",
+      "from": "S1",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L46",
+      "from": "S1",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L47",
+      "from": "S1",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L48",
+      "from": "S1",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L49",
+      "from": "S1",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L50",
+      "from": "S1",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L51",
+      "from": "S1",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L52",
+      "from": "S1",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L53",
+      "from": "S1",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L54",
+      "from": "S1",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L55",
+      "from": "S1",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L56",
+      "from": "S1",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L57",
+      "from": "S1",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L58",
+      "from": "S1",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L59",
+      "from": "S1",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L60",
+      "from": "S1",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L61",
+      "from": "S1",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L62",
+      "from": "S1",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L63",
+      "from": "S1",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S1L64",
+      "from": "S1",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L1",
+      "from": "S2",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L2",
+      "from": "S2",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L3",
+      "from": "S2",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L4",
+      "from": "S2",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L5",
+      "from": "S2",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L6",
+      "from": "S2",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L7",
+      "from": "S2",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L8",
+      "from": "S2",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L9",
+      "from": "S2",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L10",
+      "from": "S2",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L11",
+      "from": "S2",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L12",
+      "from": "S2",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L13",
+      "from": "S2",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L14",
+      "from": "S2",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L15",
+      "from": "S2",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L16",
+      "from": "S2",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L17",
+      "from": "S2",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L18",
+      "from": "S2",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L19",
+      "from": "S2",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L20",
+      "from": "S2",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L21",
+      "from": "S2",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L22",
+      "from": "S2",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L23",
+      "from": "S2",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L24",
+      "from": "S2",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L25",
+      "from": "S2",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L26",
+      "from": "S2",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L27",
+      "from": "S2",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L28",
+      "from": "S2",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L29",
+      "from": "S2",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L30",
+      "from": "S2",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L31",
+      "from": "S2",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L32",
+      "from": "S2",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L33",
+      "from": "S2",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L34",
+      "from": "S2",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L35",
+      "from": "S2",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L36",
+      "from": "S2",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L37",
+      "from": "S2",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L38",
+      "from": "S2",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L39",
+      "from": "S2",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L40",
+      "from": "S2",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L41",
+      "from": "S2",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L42",
+      "from": "S2",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L43",
+      "from": "S2",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L44",
+      "from": "S2",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L45",
+      "from": "S2",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L46",
+      "from": "S2",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L47",
+      "from": "S2",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L48",
+      "from": "S2",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L49",
+      "from": "S2",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L50",
+      "from": "S2",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L51",
+      "from": "S2",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L52",
+      "from": "S2",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L53",
+      "from": "S2",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L54",
+      "from": "S2",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L55",
+      "from": "S2",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L56",
+      "from": "S2",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L57",
+      "from": "S2",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L58",
+      "from": "S2",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L59",
+      "from": "S2",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L60",
+      "from": "S2",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L61",
+      "from": "S2",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L62",
+      "from": "S2",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L63",
+      "from": "S2",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S2L64",
+      "from": "S2",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L1",
+      "from": "S3",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L2",
+      "from": "S3",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L3",
+      "from": "S3",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L4",
+      "from": "S3",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L5",
+      "from": "S3",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L6",
+      "from": "S3",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L7",
+      "from": "S3",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L8",
+      "from": "S3",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L9",
+      "from": "S3",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L10",
+      "from": "S3",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L11",
+      "from": "S3",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L12",
+      "from": "S3",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L13",
+      "from": "S3",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L14",
+      "from": "S3",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L15",
+      "from": "S3",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L16",
+      "from": "S3",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L17",
+      "from": "S3",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L18",
+      "from": "S3",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L19",
+      "from": "S3",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L20",
+      "from": "S3",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L21",
+      "from": "S3",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L22",
+      "from": "S3",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L23",
+      "from": "S3",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L24",
+      "from": "S3",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L25",
+      "from": "S3",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L26",
+      "from": "S3",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L27",
+      "from": "S3",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L28",
+      "from": "S3",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L29",
+      "from": "S3",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L30",
+      "from": "S3",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L31",
+      "from": "S3",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L32",
+      "from": "S3",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L33",
+      "from": "S3",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L34",
+      "from": "S3",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L35",
+      "from": "S3",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L36",
+      "from": "S3",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L37",
+      "from": "S3",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L38",
+      "from": "S3",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L39",
+      "from": "S3",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L40",
+      "from": "S3",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L41",
+      "from": "S3",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L42",
+      "from": "S3",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L43",
+      "from": "S3",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L44",
+      "from": "S3",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L45",
+      "from": "S3",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L46",
+      "from": "S3",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L47",
+      "from": "S3",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L48",
+      "from": "S3",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L49",
+      "from": "S3",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L50",
+      "from": "S3",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L51",
+      "from": "S3",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L52",
+      "from": "S3",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L53",
+      "from": "S3",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L54",
+      "from": "S3",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L55",
+      "from": "S3",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L56",
+      "from": "S3",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L57",
+      "from": "S3",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L58",
+      "from": "S3",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L59",
+      "from": "S3",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L60",
+      "from": "S3",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L61",
+      "from": "S3",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L62",
+      "from": "S3",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L63",
+      "from": "S3",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S3L64",
+      "from": "S3",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L1",
+      "from": "S4",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L2",
+      "from": "S4",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L3",
+      "from": "S4",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L4",
+      "from": "S4",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L5",
+      "from": "S4",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L6",
+      "from": "S4",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L7",
+      "from": "S4",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L8",
+      "from": "S4",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L9",
+      "from": "S4",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L10",
+      "from": "S4",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L11",
+      "from": "S4",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L12",
+      "from": "S4",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L13",
+      "from": "S4",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L14",
+      "from": "S4",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L15",
+      "from": "S4",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L16",
+      "from": "S4",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L17",
+      "from": "S4",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L18",
+      "from": "S4",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L19",
+      "from": "S4",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L20",
+      "from": "S4",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L21",
+      "from": "S4",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L22",
+      "from": "S4",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L23",
+      "from": "S4",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L24",
+      "from": "S4",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L25",
+      "from": "S4",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L26",
+      "from": "S4",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L27",
+      "from": "S4",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L28",
+      "from": "S4",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L29",
+      "from": "S4",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L30",
+      "from": "S4",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L31",
+      "from": "S4",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L32",
+      "from": "S4",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L33",
+      "from": "S4",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L34",
+      "from": "S4",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L35",
+      "from": "S4",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L36",
+      "from": "S4",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L37",
+      "from": "S4",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L38",
+      "from": "S4",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L39",
+      "from": "S4",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L40",
+      "from": "S4",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L41",
+      "from": "S4",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L42",
+      "from": "S4",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L43",
+      "from": "S4",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L44",
+      "from": "S4",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L45",
+      "from": "S4",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L46",
+      "from": "S4",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L47",
+      "from": "S4",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L48",
+      "from": "S4",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L49",
+      "from": "S4",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L50",
+      "from": "S4",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L51",
+      "from": "S4",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L52",
+      "from": "S4",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L53",
+      "from": "S4",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L54",
+      "from": "S4",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L55",
+      "from": "S4",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L56",
+      "from": "S4",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L57",
+      "from": "S4",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L58",
+      "from": "S4",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L59",
+      "from": "S4",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L60",
+      "from": "S4",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L61",
+      "from": "S4",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L62",
+      "from": "S4",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L63",
+      "from": "S4",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S4L64",
+      "from": "S4",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L1",
+      "from": "S5",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L2",
+      "from": "S5",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L3",
+      "from": "S5",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L4",
+      "from": "S5",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L5",
+      "from": "S5",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L6",
+      "from": "S5",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L7",
+      "from": "S5",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L8",
+      "from": "S5",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L9",
+      "from": "S5",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L10",
+      "from": "S5",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L11",
+      "from": "S5",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L12",
+      "from": "S5",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L13",
+      "from": "S5",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L14",
+      "from": "S5",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L15",
+      "from": "S5",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L16",
+      "from": "S5",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L17",
+      "from": "S5",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L18",
+      "from": "S5",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L19",
+      "from": "S5",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L20",
+      "from": "S5",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L21",
+      "from": "S5",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L22",
+      "from": "S5",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L23",
+      "from": "S5",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L24",
+      "from": "S5",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L25",
+      "from": "S5",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L26",
+      "from": "S5",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L27",
+      "from": "S5",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L28",
+      "from": "S5",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L29",
+      "from": "S5",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L30",
+      "from": "S5",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L31",
+      "from": "S5",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L32",
+      "from": "S5",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L33",
+      "from": "S5",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L34",
+      "from": "S5",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L35",
+      "from": "S5",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L36",
+      "from": "S5",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L37",
+      "from": "S5",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L38",
+      "from": "S5",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L39",
+      "from": "S5",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L40",
+      "from": "S5",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L41",
+      "from": "S5",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L42",
+      "from": "S5",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L43",
+      "from": "S5",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L44",
+      "from": "S5",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L45",
+      "from": "S5",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L46",
+      "from": "S5",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L47",
+      "from": "S5",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L48",
+      "from": "S5",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L49",
+      "from": "S5",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L50",
+      "from": "S5",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L51",
+      "from": "S5",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L52",
+      "from": "S5",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L53",
+      "from": "S5",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L54",
+      "from": "S5",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L55",
+      "from": "S5",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L56",
+      "from": "S5",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L57",
+      "from": "S5",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L58",
+      "from": "S5",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L59",
+      "from": "S5",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L60",
+      "from": "S5",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L61",
+      "from": "S5",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L62",
+      "from": "S5",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L63",
+      "from": "S5",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S5L64",
+      "from": "S5",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L1",
+      "from": "S6",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L2",
+      "from": "S6",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L3",
+      "from": "S6",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L4",
+      "from": "S6",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L5",
+      "from": "S6",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L6",
+      "from": "S6",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L7",
+      "from": "S6",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L8",
+      "from": "S6",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L9",
+      "from": "S6",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L10",
+      "from": "S6",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L11",
+      "from": "S6",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L12",
+      "from": "S6",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L13",
+      "from": "S6",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L14",
+      "from": "S6",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L15",
+      "from": "S6",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L16",
+      "from": "S6",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L17",
+      "from": "S6",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L18",
+      "from": "S6",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L19",
+      "from": "S6",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L20",
+      "from": "S6",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L21",
+      "from": "S6",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L22",
+      "from": "S6",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L23",
+      "from": "S6",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L24",
+      "from": "S6",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L25",
+      "from": "S6",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L26",
+      "from": "S6",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L27",
+      "from": "S6",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L28",
+      "from": "S6",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L29",
+      "from": "S6",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L30",
+      "from": "S6",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L31",
+      "from": "S6",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L32",
+      "from": "S6",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L33",
+      "from": "S6",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L34",
+      "from": "S6",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L35",
+      "from": "S6",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L36",
+      "from": "S6",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L37",
+      "from": "S6",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L38",
+      "from": "S6",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L39",
+      "from": "S6",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L40",
+      "from": "S6",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L41",
+      "from": "S6",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L42",
+      "from": "S6",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L43",
+      "from": "S6",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L44",
+      "from": "S6",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L45",
+      "from": "S6",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L46",
+      "from": "S6",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L47",
+      "from": "S6",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L48",
+      "from": "S6",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L49",
+      "from": "S6",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L50",
+      "from": "S6",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L51",
+      "from": "S6",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L52",
+      "from": "S6",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L53",
+      "from": "S6",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L54",
+      "from": "S6",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L55",
+      "from": "S6",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L56",
+      "from": "S6",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L57",
+      "from": "S6",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L58",
+      "from": "S6",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L59",
+      "from": "S6",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L60",
+      "from": "S6",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L61",
+      "from": "S6",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L62",
+      "from": "S6",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L63",
+      "from": "S6",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S6L64",
+      "from": "S6",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L1",
+      "from": "S7",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L2",
+      "from": "S7",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L3",
+      "from": "S7",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L4",
+      "from": "S7",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L5",
+      "from": "S7",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L6",
+      "from": "S7",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L7",
+      "from": "S7",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L8",
+      "from": "S7",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L9",
+      "from": "S7",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L10",
+      "from": "S7",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L11",
+      "from": "S7",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L12",
+      "from": "S7",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L13",
+      "from": "S7",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L14",
+      "from": "S7",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L15",
+      "from": "S7",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L16",
+      "from": "S7",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L17",
+      "from": "S7",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L18",
+      "from": "S7",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L19",
+      "from": "S7",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L20",
+      "from": "S7",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L21",
+      "from": "S7",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L22",
+      "from": "S7",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L23",
+      "from": "S7",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L24",
+      "from": "S7",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L25",
+      "from": "S7",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L26",
+      "from": "S7",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L27",
+      "from": "S7",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L28",
+      "from": "S7",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L29",
+      "from": "S7",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L30",
+      "from": "S7",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L31",
+      "from": "S7",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L32",
+      "from": "S7",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L33",
+      "from": "S7",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L34",
+      "from": "S7",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L35",
+      "from": "S7",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L36",
+      "from": "S7",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L37",
+      "from": "S7",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L38",
+      "from": "S7",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L39",
+      "from": "S7",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L40",
+      "from": "S7",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L41",
+      "from": "S7",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L42",
+      "from": "S7",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L43",
+      "from": "S7",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L44",
+      "from": "S7",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L45",
+      "from": "S7",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L46",
+      "from": "S7",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L47",
+      "from": "S7",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L48",
+      "from": "S7",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L49",
+      "from": "S7",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L50",
+      "from": "S7",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L51",
+      "from": "S7",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L52",
+      "from": "S7",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L53",
+      "from": "S7",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L54",
+      "from": "S7",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L55",
+      "from": "S7",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L56",
+      "from": "S7",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L57",
+      "from": "S7",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L58",
+      "from": "S7",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L59",
+      "from": "S7",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L60",
+      "from": "S7",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L61",
+      "from": "S7",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L62",
+      "from": "S7",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L63",
+      "from": "S7",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S7L64",
+      "from": "S7",
+      "to": "L64",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L1",
+      "from": "S8",
+      "to": "L1",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L2",
+      "from": "S8",
+      "to": "L2",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L3",
+      "from": "S8",
+      "to": "L3",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L4",
+      "from": "S8",
+      "to": "L4",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L5",
+      "from": "S8",
+      "to": "L5",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L6",
+      "from": "S8",
+      "to": "L6",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L7",
+      "from": "S8",
+      "to": "L7",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L8",
+      "from": "S8",
+      "to": "L8",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L9",
+      "from": "S8",
+      "to": "L9",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L10",
+      "from": "S8",
+      "to": "L10",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L11",
+      "from": "S8",
+      "to": "L11",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L12",
+      "from": "S8",
+      "to": "L12",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L13",
+      "from": "S8",
+      "to": "L13",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L14",
+      "from": "S8",
+      "to": "L14",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L15",
+      "from": "S8",
+      "to": "L15",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L16",
+      "from": "S8",
+      "to": "L16",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L17",
+      "from": "S8",
+      "to": "L17",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L18",
+      "from": "S8",
+      "to": "L18",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L19",
+      "from": "S8",
+      "to": "L19",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L20",
+      "from": "S8",
+      "to": "L20",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L21",
+      "from": "S8",
+      "to": "L21",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L22",
+      "from": "S8",
+      "to": "L22",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L23",
+      "from": "S8",
+      "to": "L23",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L24",
+      "from": "S8",
+      "to": "L24",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L25",
+      "from": "S8",
+      "to": "L25",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L26",
+      "from": "S8",
+      "to": "L26",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L27",
+      "from": "S8",
+      "to": "L27",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L28",
+      "from": "S8",
+      "to": "L28",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L29",
+      "from": "S8",
+      "to": "L29",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L30",
+      "from": "S8",
+      "to": "L30",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L31",
+      "from": "S8",
+      "to": "L31",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L32",
+      "from": "S8",
+      "to": "L32",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L33",
+      "from": "S8",
+      "to": "L33",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L34",
+      "from": "S8",
+      "to": "L34",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L35",
+      "from": "S8",
+      "to": "L35",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L36",
+      "from": "S8",
+      "to": "L36",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L37",
+      "from": "S8",
+      "to": "L37",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L38",
+      "from": "S8",
+      "to": "L38",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L39",
+      "from": "S8",
+      "to": "L39",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L40",
+      "from": "S8",
+      "to": "L40",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L41",
+      "from": "S8",
+      "to": "L41",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L42",
+      "from": "S8",
+      "to": "L42",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L43",
+      "from": "S8",
+      "to": "L43",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L44",
+      "from": "S8",
+      "to": "L44",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L45",
+      "from": "S8",
+      "to": "L45",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L46",
+      "from": "S8",
+      "to": "L46",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L47",
+      "from": "S8",
+      "to": "L47",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L48",
+      "from": "S8",
+      "to": "L48",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L49",
+      "from": "S8",
+      "to": "L49",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L50",
+      "from": "S8",
+      "to": "L50",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L51",
+      "from": "S8",
+      "to": "L51",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L52",
+      "from": "S8",
+      "to": "L52",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L53",
+      "from": "S8",
+      "to": "L53",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L54",
+      "from": "S8",
+      "to": "L54",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L55",
+      "from": "S8",
+      "to": "L55",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L56",
+      "from": "S8",
+      "to": "L56",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L57",
+      "from": "S8",
+      "to": "L57",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L58",
+      "from": "S8",
+      "to": "L58",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L59",
+      "from": "S8",
+      "to": "L59",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L60",
+      "from": "S8",
+      "to": "L60",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L61",
+      "from": "S8",
+      "to": "L61",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L62",
+      "from": "S8",
+      "to": "L62",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L63",
+      "from": "S8",
+      "to": "L63",
+      "rate_gbps": 400
+    },
+    {
+      "id": "S8L64",
+      "from": "S8",
+      "to": "L64",
+      "rate_gbps": 400
+    }
+  ],
+  "cables": [
+    {
+      "id": "B-Z1-S1-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L1",
+        "S1L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S1-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L3",
+        "S1L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S1-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L5",
+        "S1L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S1-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L7",
+        "S1L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S2-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L1",
+        "S2L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S2-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L3",
+        "S2L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S2-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L5",
+        "S2L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S2-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L7",
+        "S2L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S3-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L1",
+        "S3L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S3-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L3",
+        "S3L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S3-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L5",
+        "S3L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S3-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L7",
+        "S3L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S4-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L1",
+        "S4L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S4-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L3",
+        "S4L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S4-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L5",
+        "S4L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S4-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L7",
+        "S4L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S5-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L1",
+        "S5L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S5-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L3",
+        "S5L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S5-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L5",
+        "S5L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S5-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L7",
+        "S5L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S6-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L1",
+        "S6L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S6-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L3",
+        "S6L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S6-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L5",
+        "S6L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S6-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L7",
+        "S6L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S7-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L1",
+        "S7L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S7-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L3",
+        "S7L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S7-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L5",
+        "S7L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S7-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L7",
+        "S7L8"
+      ]
+    },
+    {
+      "id": "B-Z1-S8-1",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L1",
+        "S8L2"
+      ]
+    },
+    {
+      "id": "B-Z1-S8-2",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L3",
+        "S8L4"
+      ]
+    },
+    {
+      "id": "B-Z1-S8-3",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L5",
+        "S8L6"
+      ]
+    },
+    {
+      "id": "B-Z1-S8-4",
+      "tray": "Z1",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L7",
+        "S8L8"
+      ]
+    },
+    {
+      "id": "B-Z2-S1-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L9",
+        "S1L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S1-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L11",
+        "S1L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S1-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L13",
+        "S1L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S1-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L15",
+        "S1L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S2-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L9",
+        "S2L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S2-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L11",
+        "S2L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S2-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L13",
+        "S2L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S2-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L15",
+        "S2L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S3-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L9",
+        "S3L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S3-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L11",
+        "S3L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S3-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L13",
+        "S3L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S3-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L15",
+        "S3L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S4-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L9",
+        "S4L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S4-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L11",
+        "S4L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S4-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L13",
+        "S4L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S4-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L15",
+        "S4L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S5-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L9",
+        "S5L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S5-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L11",
+        "S5L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S5-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L13",
+        "S5L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S5-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L15",
+        "S5L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S6-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L9",
+        "S6L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S6-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L11",
+        "S6L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S6-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L13",
+        "S6L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S6-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L15",
+        "S6L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S7-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L9",
+        "S7L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S7-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L11",
+        "S7L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S7-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L13",
+        "S7L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S7-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L15",
+        "S7L16"
+      ]
+    },
+    {
+      "id": "B-Z2-S8-1",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L9",
+        "S8L10"
+      ]
+    },
+    {
+      "id": "B-Z2-S8-2",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L11",
+        "S8L12"
+      ]
+    },
+    {
+      "id": "B-Z2-S8-3",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L13",
+        "S8L14"
+      ]
+    },
+    {
+      "id": "B-Z2-S8-4",
+      "tray": "Z2",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L15",
+        "S8L16"
+      ]
+    },
+    {
+      "id": "B-Z3-S1-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L17",
+        "S1L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S1-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L19",
+        "S1L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S1-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L21",
+        "S1L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S1-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L23",
+        "S1L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S2-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L17",
+        "S2L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S2-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L19",
+        "S2L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S2-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L21",
+        "S2L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S2-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L23",
+        "S2L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S3-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L17",
+        "S3L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S3-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L19",
+        "S3L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S3-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L21",
+        "S3L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S3-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L23",
+        "S3L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S4-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L17",
+        "S4L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S4-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L19",
+        "S4L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S4-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L21",
+        "S4L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S4-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L23",
+        "S4L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S5-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L17",
+        "S5L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S5-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L19",
+        "S5L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S5-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L21",
+        "S5L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S5-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L23",
+        "S5L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S6-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L17",
+        "S6L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S6-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L19",
+        "S6L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S6-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L21",
+        "S6L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S6-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L23",
+        "S6L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S7-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L17",
+        "S7L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S7-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L19",
+        "S7L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S7-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L21",
+        "S7L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S7-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L23",
+        "S7L24"
+      ]
+    },
+    {
+      "id": "B-Z3-S8-1",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L17",
+        "S8L18"
+      ]
+    },
+    {
+      "id": "B-Z3-S8-2",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L19",
+        "S8L20"
+      ]
+    },
+    {
+      "id": "B-Z3-S8-3",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L21",
+        "S8L22"
+      ]
+    },
+    {
+      "id": "B-Z3-S8-4",
+      "tray": "Z3",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L23",
+        "S8L24"
+      ]
+    },
+    {
+      "id": "B-Z4-S1-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L25",
+        "S1L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S1-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L27",
+        "S1L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S1-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L29",
+        "S1L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S1-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L31",
+        "S1L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S2-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L25",
+        "S2L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S2-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L27",
+        "S2L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S2-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L29",
+        "S2L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S2-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L31",
+        "S2L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S3-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L25",
+        "S3L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S3-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L27",
+        "S3L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S3-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L29",
+        "S3L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S3-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L31",
+        "S3L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S4-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L25",
+        "S4L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S4-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L27",
+        "S4L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S4-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L29",
+        "S4L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S4-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L31",
+        "S4L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S5-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L25",
+        "S5L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S5-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L27",
+        "S5L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S5-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L29",
+        "S5L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S5-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L31",
+        "S5L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S6-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L25",
+        "S6L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S6-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L27",
+        "S6L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S6-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L29",
+        "S6L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S6-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L31",
+        "S6L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S7-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L25",
+        "S7L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S7-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L27",
+        "S7L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S7-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L29",
+        "S7L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S7-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L31",
+        "S7L32"
+      ]
+    },
+    {
+      "id": "B-Z4-S8-1",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L25",
+        "S8L26"
+      ]
+    },
+    {
+      "id": "B-Z4-S8-2",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L27",
+        "S8L28"
+      ]
+    },
+    {
+      "id": "B-Z4-S8-3",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L29",
+        "S8L30"
+      ]
+    },
+    {
+      "id": "B-Z4-S8-4",
+      "tray": "Z4",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L31",
+        "S8L32"
+      ]
+    },
+    {
+      "id": "B-Z5-S1-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L33",
+        "S1L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S1-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L35",
+        "S1L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S1-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L37",
+        "S1L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S1-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L39",
+        "S1L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S2-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L33",
+        "S2L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S2-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L35",
+        "S2L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S2-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L37",
+        "S2L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S2-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L39",
+        "S2L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S3-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L33",
+        "S3L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S3-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L35",
+        "S3L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S3-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L37",
+        "S3L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S3-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L39",
+        "S3L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S4-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L33",
+        "S4L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S4-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L35",
+        "S4L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S4-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L37",
+        "S4L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S4-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L39",
+        "S4L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S5-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L33",
+        "S5L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S5-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L35",
+        "S5L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S5-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L37",
+        "S5L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S5-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L39",
+        "S5L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S6-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L33",
+        "S6L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S6-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L35",
+        "S6L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S6-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L37",
+        "S6L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S6-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L39",
+        "S6L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S7-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L33",
+        "S7L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S7-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L35",
+        "S7L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S7-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L37",
+        "S7L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S7-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L39",
+        "S7L40"
+      ]
+    },
+    {
+      "id": "B-Z5-S8-1",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L33",
+        "S8L34"
+      ]
+    },
+    {
+      "id": "B-Z5-S8-2",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L35",
+        "S8L36"
+      ]
+    },
+    {
+      "id": "B-Z5-S8-3",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L37",
+        "S8L38"
+      ]
+    },
+    {
+      "id": "B-Z5-S8-4",
+      "tray": "Z5",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L39",
+        "S8L40"
+      ]
+    },
+    {
+      "id": "B-Z6-S1-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L41",
+        "S1L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S1-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L43",
+        "S1L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S1-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L45",
+        "S1L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S1-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L47",
+        "S1L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S2-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L41",
+        "S2L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S2-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L43",
+        "S2L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S2-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L45",
+        "S2L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S2-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L47",
+        "S2L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S3-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L41",
+        "S3L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S3-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L43",
+        "S3L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S3-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L45",
+        "S3L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S3-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L47",
+        "S3L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S4-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L41",
+        "S4L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S4-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L43",
+        "S4L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S4-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L45",
+        "S4L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S4-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L47",
+        "S4L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S5-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L41",
+        "S5L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S5-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L43",
+        "S5L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S5-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L45",
+        "S5L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S5-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L47",
+        "S5L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S6-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L41",
+        "S6L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S6-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L43",
+        "S6L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S6-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L45",
+        "S6L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S6-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L47",
+        "S6L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S7-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L41",
+        "S7L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S7-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L43",
+        "S7L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S7-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L45",
+        "S7L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S7-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L47",
+        "S7L48"
+      ]
+    },
+    {
+      "id": "B-Z6-S8-1",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L41",
+        "S8L42"
+      ]
+    },
+    {
+      "id": "B-Z6-S8-2",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L43",
+        "S8L44"
+      ]
+    },
+    {
+      "id": "B-Z6-S8-3",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L45",
+        "S8L46"
+      ]
+    },
+    {
+      "id": "B-Z6-S8-4",
+      "tray": "Z6",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L47",
+        "S8L48"
+      ]
+    },
+    {
+      "id": "B-Z7-S1-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L49",
+        "S1L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S1-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L51",
+        "S1L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S1-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L53",
+        "S1L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S1-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L55",
+        "S1L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S2-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L49",
+        "S2L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S2-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L51",
+        "S2L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S2-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L53",
+        "S2L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S2-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L55",
+        "S2L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S3-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L49",
+        "S3L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S3-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L51",
+        "S3L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S3-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L53",
+        "S3L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S3-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L55",
+        "S3L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S4-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L49",
+        "S4L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S4-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L51",
+        "S4L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S4-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L53",
+        "S4L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S4-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L55",
+        "S4L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S5-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L49",
+        "S5L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S5-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L51",
+        "S5L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S5-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L53",
+        "S5L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S5-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L55",
+        "S5L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S6-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L49",
+        "S6L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S6-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L51",
+        "S6L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S6-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L53",
+        "S6L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S6-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L55",
+        "S6L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S7-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L49",
+        "S7L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S7-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L51",
+        "S7L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S7-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L53",
+        "S7L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S7-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L55",
+        "S7L56"
+      ]
+    },
+    {
+      "id": "B-Z7-S8-1",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L49",
+        "S8L50"
+      ]
+    },
+    {
+      "id": "B-Z7-S8-2",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L51",
+        "S8L52"
+      ]
+    },
+    {
+      "id": "B-Z7-S8-3",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L53",
+        "S8L54"
+      ]
+    },
+    {
+      "id": "B-Z7-S8-4",
+      "tray": "Z7",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L55",
+        "S8L56"
+      ]
+    },
+    {
+      "id": "B-Z8-S1-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L57",
+        "S1L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S1-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L59",
+        "S1L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S1-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L61",
+        "S1L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S1-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S1L63",
+        "S1L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S2-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L57",
+        "S2L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S2-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L59",
+        "S2L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S2-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L61",
+        "S2L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S2-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S2L63",
+        "S2L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S3-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L57",
+        "S3L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S3-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L59",
+        "S3L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S3-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L61",
+        "S3L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S3-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S3L63",
+        "S3L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S4-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L57",
+        "S4L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S4-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L59",
+        "S4L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S4-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L61",
+        "S4L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S4-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S4L63",
+        "S4L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S5-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L57",
+        "S5L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S5-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L59",
+        "S5L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S5-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L61",
+        "S5L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S5-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S5L63",
+        "S5L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S6-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L57",
+        "S6L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S6-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L59",
+        "S6L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S6-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L61",
+        "S6L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S6-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S6L63",
+        "S6L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S7-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L57",
+        "S7L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S7-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L59",
+        "S7L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S7-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L61",
+        "S7L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S7-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S7L63",
+        "S7L64"
+      ]
+    },
+    {
+      "id": "B-Z8-S8-1",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L57",
+        "S8L58"
+      ]
+    },
+    {
+      "id": "B-Z8-S8-2",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L59",
+        "S8L60"
+      ]
+    },
+    {
+      "id": "B-Z8-S8-3",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L61",
+        "S8L62"
+      ]
+    },
+    {
+      "id": "B-Z8-S8-4",
+      "tray": "Z8",
+      "connector_per_end": "1 × MPO-24 (2 × 12 rows)",
+      "presented_fibers": 24,
+      "links": [
+        "S8L63",
+        "S8L64"
+      ]
+    }
+  ],
+  "cable_fibers": 24,
+  "layout": "B",
+  "cable_scope": "leaf-spine"
+}

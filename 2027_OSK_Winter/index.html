@@ -10,7 +10,7 @@
 <body>
 <main>
   <header>
-    <p class="version">STEP 4 · v0.4.0</p>
+    <p class="version">STEP 5 · v0.5.0</p>
     <h1>400GbE MPO 광케이블 배치</h1>
     <p>2 Spine × 4 Leaf · 8 × 400 Gb/s · 업링크 정격 합계 3.2 Tb/s</p>
   </header>
@@ -70,6 +70,24 @@
       <a href="results/step4/statistics.csv">반복 계측 통계 CSV</a> ·
       <a href="results/step4/step4_measurements.mat">MATLAB 데이터</a> ·
       <a href="figures/step4/02-time-packet-loss.pdf">손실 시계열 PDF</a></p>
+  </section>
+  <section class="panel">
+    <h2>STEP 5 대규모 확장</h2>
+    <p>2 Spine × 4 Leaf에서 8 Spine × 64 Leaf까지 링크 속도, MPO 트렁크와 공용 트레이 장애를 비교했습니다.</p>
+    <div class="scroll"><table>
+      <caption>S07 · 400G DR4와 512개 업링크</caption>
+      <thead><tr><th scope="col">트렁크</th><th scope="col">수량</th><th scope="col">활성심 활용률</th><th scope="col">피크 트레이 단면 점유율</th><th scope="col">단일 트렁크 장애 연결 쌍 A / B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">24F</th><td>256</td><td>66.67%</td><td>12.57%</td><td>2,016 / 2,016</td></tr>
+        <tr><th scope="row">96F</th><td>64</td><td>66.67%</td><td>16.62%</td><td>1,953 / 2,016</td></tr>
+        <tr><th scope="row">144F</th><td>64</td><td>44.44%</td><td>25.05%</td><td>1,953 / 2,016</td></tr>
+      </tbody>
+    </table></div>
+    <p>정상 연결 쌍은 2,016개입니다. 한 트레이를 잃으면 A와 B 모두 1,540쌍이 남습니다.</p>
+    <p><a href="results/step5/speed_capacity.csv">속도·정격 용량 CSV</a> ·
+      <a href="results/step5/fiber_tray_bom.csv">트렁크 BOM CSV</a> ·
+      <a href="results/step5/failure_resilience.csv">장애 비교 CSV</a> ·
+      <a href="results/step5/cross_validation.csv">GNS3 교차 검증 CSV</a></p>
   </section>
   <footer>
     <p>장애 미리보기는 연결 구조의 이론 계산입니다. Case D는 Step 6에서 추가합니다.</p>

@@ -1,0 +1,5 @@
+run,case,scenario,replicate_carrier,targets,fabric_links,access_links,reachable_pairs_during,reachable_pairs_after,requested_hold_s,observed_hold_s,peer_state_match_after_apply_s,carrier_state_match_after_apply_s,fault_ping_sweep_after_apply_s,recover_peer_after_restore_begin_s,successful_ping_sweep_after_restore_begin_s,restore_complete_s
+carrier/A-T1,A,F02,True,T1,S1L1|S2L1,,3,6,9.0,9.000145,2.082527,1.507688,5.146972,2.941891,4.485375,10.19424
+carrier/B-T1,B,F02,True,T1,S1L1|S1L2,,6,6,9.0,9.000132,1.765315,1.765315,1.909585,3.096738,3.23802,10.17981
+carrier/B-WEST,B,F04,True,TRAY-W,S1L1|S1L2|S2L1|S2L2,,1,6,9.0,9.000101,2.423855,1.381637,5.493565,3.15743,4.681171,10.744916
+carrier/C-C-S1L1,C,F01,True,S1L1,S1L1,,6,6,9.0,9.000128,0.805946,0.805946,0.948237,3.102747,3.240284,9.973486

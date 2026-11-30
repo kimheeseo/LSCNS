@@ -31,6 +31,20 @@ class PhysicalTests(unittest.TestCase):
         self.assertLess(r["margin_after_reserve_db"], 0)
         self.assertFalse(r["feasible"])
 
+    def test_custom_diameter_and_fault_limit(self):
+        p = PhysicalProblem(self.setup_args("--diameters", "24:10", "--max-links-per-fault", "1"), 24)
+        r, _ = choose(p, "srlg", 2027)
+        self.assertEqual(r["diameter_mm"], 10)
+        self.assertEqual(r["max_links_per_cable"], 2)
+        self.assertIn("cable_fault_limit", r["violations"])
+
+    def test_exact_balanced_reference(self):
+        p = PhysicalProblem(self.setup_args(), 24)
+        exact, count = choose(p, "exact-balanced", 2027)
+        swap, _ = choose(p, "soca-swap", 2027)
+        self.assertEqual(count, 2)
+        self.assertLessEqual(exact["rank"], swap["rank"] + 1e-12)
+
     def test_optical_formula(self):
         p = PhysicalProblem(self.setup_args("--patch-m", "20", "--splice-count", "2"), 24)
         r, _ = choose(p, "srlg", 2027)

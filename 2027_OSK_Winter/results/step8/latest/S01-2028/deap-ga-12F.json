@@ -1,0 +1,365 @@
+{
+  "cables": [
+    {
+      "id": "T1",
+      "links": [
+        "S1L1"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 31,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 31,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4123999999999999,
+      "optical_margin_db": 1.5876000000000001,
+      "margin_after_reserve_db": 1.0876000000000001
+    },
+    {
+      "id": "T2",
+      "links": [
+        "S1L2"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 32,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 32,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4127999999999998,
+      "optical_margin_db": 1.5872000000000002,
+      "margin_after_reserve_db": 1.0872000000000002
+    },
+    {
+      "id": "T3",
+      "links": [
+        "S1L3"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 33,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 33,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4132,
+      "optical_margin_db": 1.5868,
+      "margin_after_reserve_db": 1.0868
+    },
+    {
+      "id": "T4",
+      "links": [
+        "S1L4"
+      ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 34,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 34,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4136,
+      "optical_margin_db": 1.5864,
+      "margin_after_reserve_db": 1.0864
+    },
+    {
+      "id": "T5",
+      "links": [
+        "S2L1"
+      ],
+      "route": 1,
+      "zone": 0,
+      "length_m": 36,
+      "segments": [
+        "BACKBONE-1",
+        "TRAY-0-1",
+        "PANEL-0-1"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 36,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4143999999999999,
+      "optical_margin_db": 1.5856000000000001,
+      "margin_after_reserve_db": 1.0856000000000001
+    },
+    {
+      "id": "T6",
+      "links": [
+        "S2L2"
+      ],
+      "route": 1,
+      "zone": 0,
+      "length_m": 37,
+      "segments": [
+        "BACKBONE-1",
+        "TRAY-0-1",
+        "PANEL-0-1"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 37,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4147999999999998,
+      "optical_margin_db": 1.5852000000000002,
+      "margin_after_reserve_db": 1.0852000000000002
+    },
+    {
+      "id": "T7",
+      "links": [
+        "S2L3"
+      ],
+      "route": 1,
+      "zone": 0,
+      "length_m": 38,
+      "segments": [
+        "BACKBONE-1",
+        "TRAY-0-1",
+        "PANEL-0-1"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 38,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4152,
+      "optical_margin_db": 1.5848,
+      "margin_after_reserve_db": 1.0848
+    },
+    {
+      "id": "T8",
+      "links": [
+        "S2L4"
+      ],
+      "route": 1,
+      "zone": 0,
+      "length_m": 39,
+      "segments": [
+        "BACKBONE-1",
+        "TRAY-0-1",
+        "PANEL-0-1"
+      ],
+      "fibers": 12,
+      "connector_per_end": "1 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 3,
+      "channel_length_m": 39,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4156,
+      "optical_margin_db": 1.5844,
+      "margin_after_reserve_db": 1.0844
+    }
+  ],
+  "failures": [
+    {
+      "resource": "CABLE-T1",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T2",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T3",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T4",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T5",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T6",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T7",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "CABLE-T8",
+      "failed_links": 1,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 2800,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "BACKBONE-0",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "TRAY-0-0",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "PANEL-0-0",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "BACKBONE-1",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "TRAY-0-1",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    },
+    {
+      "resource": "PANEL-0-1",
+      "failed_links": 4,
+      "pairs": 6,
+      "connectivity": 1.0,
+      "residual_gbps": 1600,
+      "critical_probe_service": 1.0
+    }
+  ],
+  "feasible": true,
+  "violations": "",
+  "objective": 0.1290321533443128,
+  "rank": 0.1290321533443128,
+  "cost": 409.6,
+  "length_m": 280,
+  "tray_fill": 0.005654866776461627,
+  "unused_ratio": 0.33333333333333337,
+  "spare_ratio": 0.0,
+  "risk": 0.0,
+  "worst_connectivity": 1.0,
+  "min_residual_ratio": 0.5,
+  "min_residual_gbps": 1600.0,
+  "critical_service": 1.0,
+  "trunks": 8,
+  "srlgs": 14,
+  "mean_failed_links": 2.2857142857142856,
+  "max_failed_links": 4,
+  "max_loss_db": 1.4156,
+  "loss_budget_db": 3,
+  "components": [
+    0.512,
+    0.35,
+    0.005654866776461627,
+    0.33333333333333337,
+    0.0
+  ],
+  "optical_margin_db": 1.5844,
+  "margin_after_reserve_db": 1.0844,
+  "max_channel_m": 39,
+  "tray_detail": {
+    "BACKBONE-0": {
+      "used_mm2": 28.274333882308138,
+      "available_mm2": 30000,
+      "fill": 0.0009424777960769379,
+      "limit": 0.4
+    },
+    "TRAY-0-0": {
+      "used_mm2": 28.274333882308138,
+      "available_mm2": 5000,
+      "fill": 0.005654866776461627,
+      "limit": 0.4
+    },
+    "BACKBONE-1": {
+      "used_mm2": 28.274333882308138,
+      "available_mm2": 30000,
+      "fill": 0.0009424777960769379,
+      "limit": 0.4
+    },
+    "TRAY-0-1": {
+      "used_mm2": 28.274333882308138,
+      "available_mm2": 5000,
+      "fill": 0.005654866776461627,
+      "limit": 0.4
+    }
+  },
+  "fibers_per_trunk": 12,
+  "installed_fibers": 96,
+  "active_fibers": 64,
+  "assigned_slots": 96,
+  "diameter_mm": 3,
+  "max_links_per_cable": 1,
+  "max_cable_fault_gbps": 400
+}

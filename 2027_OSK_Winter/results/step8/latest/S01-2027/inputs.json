@@ -1,0 +1,42 @@
+{
+  "spines": 2,
+  "leaves": 4,
+  "fibers": [
+    12,
+    24,
+    48,
+    96,
+    144
+  ],
+  "methods": [
+    "leaf",
+    "spine",
+    "srlg",
+    "near-greedy",
+    "soca-swap",
+    "deap-ga",
+    "pymoo-nsga2",
+    "exact-balanced"
+  ],
+  "asymmetric": true,
+  "seed": 2027,
+  "spare": 0,
+  "diameters": {},
+  "available_bend_mm": 300,
+  "bend_factor": 20,
+  "max_links_per_fault": 0,
+  "backbone_a_mm2": 30000,
+  "backbone_b_mm2": 30000,
+  "branch_mm2": 5000,
+  "max_fill": 0.4,
+  "atten_db_km": 0.4,
+  "connector_db": 0.35,
+  "connector_pairs_a": 4,
+  "connector_pairs_b": 4,
+  "splice_db": 0.1,
+  "splice_count": 0,
+  "patch_m": 0,
+  "reserve_db": 0.5,
+  "budget_db": 3,
+  "output": "/home/runner/work/LSCNS/LSCNS/2027_OSK_Winter/results/step8/latest/S01-2027"
+}

@@ -46,6 +46,10 @@ export function createSceneAdapter(T, canvas) {
   const world = new THREE.Group(); scene.add(world);
   const zoneRoot = new THREE.Group(), assetRoot = new THREE.Group(), routeRoot = new THREE.Group(), peopleRoot = new THREE.Group();
   world.add(zoneRoot, assetRoot, routeRoot, peopleRoot);
+  const tourAisles=new THREE.Group(),tourPdu=new THREE.Group();world.add(tourAisles,tourPdu);
+  let tourPduKey='';
+  for(const [z,color] of [[-4.5,0x168dff],[4.5,0xf03940]]){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(20,3.2),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}));mesh.rotation.x=-Math.PI/2;mesh.position.set(-6,.15,z);mesh.renderOrder=2;mesh.userData.noPick=true;tourAisles.add(mesh);}
+  tourAisles.visible=tourPdu.visible=false;
   const hemi = new THREE.HemisphereLight(0xdce5ee, 0x33465a, 1.8); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff4e8, 2.4);
   sun.position.set(-75, 130, 64);
@@ -118,10 +122,11 @@ export function createSceneAdapter(T, canvas) {
   const architecture = createArchitectureKit(THREE, {cube});
   function zoneScene(flags, dt) {
     const mode=T.facilityMode, current=T.currentZone;
-    const available=T.visibleZones();
+    const available=T.visibleZones().filter(z=>current==='campus'||z.id===current);
     const sig=[mode,current,!!flags.showRoof,!!flags.showSection,
       ...available.map(z=>[z.id,z.pos.join(','),z.size.join(',')].join(':'))].join('|');
     zoneRoot.visible=!flags.inspect&&!flags.coloTour;
+    if(!zoneRoot.visible){diagnostic.zones=0;return;}
     if(sig!==zoneSignature) {
       zoneSignature=sig;
       cameraOcclusion.restore();
@@ -1179,10 +1184,19 @@ export function createSceneAdapter(T, canvas) {
       t<6.05?'전진':t<6.35?'정지':t<8.50?'후진':
       t<9.75?'하차':'다음 작업 준비';
   }
+  function updateTourFocus(flags){
+    tourAisles.visible=!!flags.tourActive&&T.currentZone==='hall'&&!flags.inspect&&!flags.coloTour;
+    tourPdu.visible=flags.tourFocus==='pdu';
+    if(!tourPdu.visible)return;
+    const a=T.selected;if(!a)return;
+    if(tourPduKey===a.id)return;
+    tourPduKey=a.id;clearGroup(tourPdu);tourPdu.position.set(a.x,0,a.z);
+    for(const side of [-1,1]){const x=side*.62,color=side<0?'#f6c86a':'#67c8e6';cube(tourPdu,x,.30,0,.26,a.h*.79,.25,color,.52,.42);for(let k=0;k<12;k++)cube(tourPdu,x,.5+k*a.h*.058,-.15,.16,.14,.05,'#203d4e');}
+  }
   function refreshAssets(flags,dt=.016) {
     const showDetail = !!flags.inspect;
     if(selectedRackPart&&selectedRackPart.assetId!==T.selected?.id)showRackPart(null);
-    const visible = T.visibleAssets().filter(a => (T.currentZone === 'campus' || a.zone === T.currentZone) &&
+    const visible = (flags.tourFocus==='pdu'?[]:T.visibleAssets()).filter(a => (T.currentZone === 'campus' || a.zone === T.currentZone) &&
       (!showDetail || a.id === T.selected?.id) &&
       (!flags.coloTour || a.id==='colo' || /^colo-rack-[abc]$/.test(a.id)));
     const present = new Set();
@@ -1328,7 +1342,7 @@ export function createSceneAdapter(T, canvas) {
   // STEP 17: calibrated as *example geometry*, unlike the old WebGL2 flat lines.
   // This layer anchors curves to actual equipment IDs and shares the scene RAF.
   function routeScene(flags) {
-    diagnostic.mep=mepRoutes.update(flags.coloTour?{...flags,inspect:true}:flags);
+    diagnostic.mep=mepRoutes.update(flags.coloTour||flags.tourActive?{...flags,inspect:true}:flags);
   }
   // STEP 06 replaces simple block people with reusable articulated Three.Group rigs.
   // Position/heading/action are still sampled from original T.npcPose; pathfinding is STEP 07.
@@ -1402,7 +1416,7 @@ export function createSceneAdapter(T, canvas) {
       width:rect.width,quality,devicePixelRatio:window.devicePixelRatio||1
     });
     // Avoid mobile shadow-map cost on LOW quality or sustained MEDIUM slowdown.
-    const reducedShadows=quality==='low'||
+    const reducedShadows=quality==='low'||(!!view.flags?.tourActive&&quality!=='high')||
       (rect.width<=640&&quality==='medium'&&viewportPolicy.summary().degraded);
     renderer.shadowMap.enabled=!reducedShadows;
     if(qualityApplied!==quality){
@@ -1424,7 +1438,7 @@ export function createSceneAdapter(T, canvas) {
     // or a campus MEP/cage layer fill the front/rear camera view.
     if(focusedRack&&!rackFocusActive(focusedRack,T))focusedRack=null;
     const isolatedRack=!!focusedRack;
-    const flags = {...(view.flags||{}),visitorGate:window.__LS3D_VISITOR__?.state?.gateDemo,inspect:!!view.flags?.inspect||isolatedRack};
+    const flags = {...(view.flags||{}),visitorGate:window.__LS3D_VISITOR__?.state?.gateDemo,inspect:!!view.flags?.inspect||isolatedRack||view.flags?.tourFocus==='pdu'};
     diagnostic.isolatedRack=isolatedRack?focusedRack.id:null;
     const eye = view.eye, direction = view.forward, up = view.up;
     camera.position.set(eye[0],eye[1],eye[2]);
@@ -1438,6 +1452,7 @@ export function createSceneAdapter(T, canvas) {
     if(inspectedScenePart&&((flags.inspect&&!inspectedScenePart.assetId)||sceneInspectionContext!==T.currentZone+'|'+T.facilityMode+'|'+T.selected?.id))clearInspectionSelection();
     zoneScene(flags, dt);
     refreshAssets(flags,dt);
+    updateTourFocus(flags);
     const rooms=zoneExtras.update(flags,dt);
     diagnostic.mmr=rooms.mmr;
     diagnostic.colocation=rooms.colocation;
@@ -1457,7 +1472,7 @@ export function createSceneAdapter(T, canvas) {
       mep:document.getElementById('ls3dMEPControls'),
       rack:rackControls
     });
-    securityState=security.simulate(T.simTime||0);
+    securityState=(!flags.inspect&&!flags.coloTour&&(!flags.tourActive||T.currentZone==='campus'))?security.simulate(T.simTime||0):{active:false};
     security.root.visible=securityState.active&&!flags.inspect&&!flags.coloTour;
     refreshPeople(flags);
     diagnostic.security=security.diagnostic();

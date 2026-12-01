@@ -32,7 +32,9 @@ const mobile=document.createElement('details');mobile.id='mobileInspectorTools';
 $('viewport').insertAdjacentElement('beforebegin',mobile);
 function moveTools(){
  const dock=innerWidth<=790?$('ls3dMobileToolDock'):$('ls3dToolDock');
- for(const id of ['phase2-bar','phase5-open','phase6-open','phase7-open','phase8-open']){const node=$(id);if(node&&node.parentElement!==dock)dock.appendChild(node);}
+ // Phase 6 calculation API remains available; remove its standalone menu entry.
+ $('phase6-open')?.remove();
+ for(const id of ['phase2-bar','phase5-open','phase7-open','phase8-open']){const node=$(id);if(node&&node.parentElement!==dock)dock.appendChild(node);}
 }
 moveTools();window.addEventListener('resize',moveTools);
 const selector=document.createElement('section');selector.className='inspector-selectors';

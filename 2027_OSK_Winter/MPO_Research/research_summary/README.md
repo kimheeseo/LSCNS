@@ -2,7 +2,7 @@
 
 정리일: 2026-12-02 · 기존 연구 v0.8.3 기준
 
-이 문서는 VMWARE 폴더의 실습 자료를 제외하고 기존 Python/Colab/GNS3 연구를 한 곳에서 탐색하기 위한 독립 연구 인덱스다. 기존 소스·결과·실행 URL은 이동하거나 변경하지 않는다.
+이 문서는 VMWARE 폴더의 실습 자료를 제외하고 기존 Python/Colab/GNS3 연구를 한 곳에서 탐색하기 위한 독립 연구 인덱스다. 기존 소스·결과는 MPO_Research에 함께 이동했으며 실행 URL도 새 경로를 사용한다.
 
 ## 1. 연구 개요
 
@@ -16,10 +16,10 @@
 
 | 구분 | 자료 |
 |---|---|
-| 웹 시각화 | [기본 토폴로지](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/) · [연구 앱](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/research/) |
-| Colab 알고리즘 비교 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [매뉴얼](../colab/README.md) |
-| Colab 네트워크 편집 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb) · [매뉴얼](../colab/editor/README.md) |
-| Colab 물리 제약 최적화 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Physical_Optimization.ipynb) · [STEP 8 실행 기록](../analysis/step8/COLAB_EXECUTION.md) · [출력 포함 노트북](../results/step8/latest/MPO_Physical_Optimization.executed.ipynb) |
+| 웹 시각화 | [기본 토폴로지](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/) · [연구 앱](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/research/) |
+| Colab 알고리즘 비교 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [매뉴얼](../colab/README.md) |
+| Colab 네트워크 편집 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb) · [매뉴얼](../colab/editor/README.md) |
+| Colab 물리 제약 최적화 | [실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Physical_Optimization.ipynb) · [STEP 8 실행 기록](../analysis/step8/COLAB_EXECUTION.md) · [출력 포함 노트북](../results/step8/latest/MPO_Physical_Optimization.executed.ipynb) |
 | 기존 GNS3 | [프로젝트](../gns3/MPO-400G-SRLG-Lab.gns3) · [한국어 실행 매뉴얼](../README_KO.md) |
 | 논문 | [결과 정리](../research_report/RESULTS_KO.md) · [검토 코멘트](../research_report/PAPER_REVIEW_COMMENTS_20261130.md) |
 

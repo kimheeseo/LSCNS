@@ -48,6 +48,6 @@ Colab은 공식적으로 로컬 런타임 연결을 제공합니다. GNS3 서버
 
 노트북은 기본값에서 신규 에뮬레이션을 실행하지 않으며 저장된 결과를 표시합니다. RECOMPUTE와 RUN_GNS3가 선택 실행을 제어합니다. Python 3.12의 별도 가상 환경에 STEP 7 고정 의존성을 설치하고, 소스 커밋·런타임 정보를 기록합니다. 이미지와 QEMU 경로가 준비되지 않으면 구체적인 누락 파일을 알려줍니다.
 
-[Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [실행 안내](../colab/README.md)
+[Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [실행 안내](../colab/README.md)
 
 2026-11-30 추가 검증: 독립 편집 노트북의 Google 호스팅 출력·단선 상태 Python 콜백을 확인했습니다. 비교 노트북 전체의 Google 호스팅 실행과 호스팅 GNS3 설치는 별도 미검증입니다. Linux에서 새 알고리즘 80실행·GNS3 18조건을 완료했습니다. [새 실행 기록](EXECUTION_20261130.md).

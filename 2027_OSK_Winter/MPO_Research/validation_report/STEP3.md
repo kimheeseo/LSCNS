@@ -8,7 +8,7 @@ GNS3 2.2.55, QEMU 10.0.13 TCG, uBridge 0.9.19와 FRRouting 10.3으로 구동한 
 
 - [장애 주입·복구 코드](../gns3/step3/run_faults.py)와 [재현 매뉴얼](../gns3/step3/README.md)
 - [F01–F10 시나리오](../failure_models/scenarios.json)와 [A/B/C SRLG 데이터베이스](../failure_models/srlg.json)
-- [채널 손실·전력 스크리닝 코드](../failure_models/optical.py)와 [브라우저 시각화](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/)
+- [채널 손실·전력 스크리닝 코드](../failure_models/optical.py)와 [브라우저 시각화](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/)
 - [이벤트 원본](../results/step3/)과 [결과 CSV](../results/step3/summary.csv)
 
 ## 실제 장애·복구 결과

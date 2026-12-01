@@ -1,6 +1,6 @@
 # STEP 6 SRLG-aware cable assignment
 
-Python 3.10+ 환경에서 저장소의 `2027_OSK_Winter/` 경로를 기준으로 실행합니다.
+Python 3.10+ 환경에서 저장소의 `2027_OSK_Winter/MPO_Research/` 경로를 기준으로 실행합니다.
 
 ```bash
 python -m pip install -r analysis/step6/requirements.txt

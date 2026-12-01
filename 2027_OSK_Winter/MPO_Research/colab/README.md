@@ -1,8 +1,8 @@
 # Colab + GNS3 알고리즘 비교
 
-[Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [노트북](MPO_GNS3_Algorithm_Comparison.ipynb) · [검증 보고서](../validation_report/COLAB.md)
+[Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [노트북](MPO_GNS3_Algorithm_Comparison.ipynb) · [검증 보고서](../validation_report/COLAB.md)
 
-[네트워크 직접 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb)에서 장비 추가·이동·포트 연결과 도식 저장을 사용할 수 있습니다. [편집기 안내](editor/README.md)
+[네트워크 직접 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb)에서 장비 추가·이동·포트 연결과 도식 저장을 사용할 수 있습니다. [편집기 안내](editor/README.md)
 
 ## 실행 순서
 
@@ -36,7 +36,7 @@ S01의 기본 SRLG와 SOCA는 같은 해입니다. 작은 랩만으로 알고리
 
 ## CLI 재현
 
-저장소의 2027_OSK_Winter 경로에서 실행합니다.
+저장소의 2027_OSK_Winter/MPO_Research 경로에서 실행합니다.
 
 ```bash
 python -m pip install -r analysis/step7/requirements.txt

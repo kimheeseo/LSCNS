@@ -2,7 +2,7 @@
 
 [검증 보고서](../../validation_report/STEP5.md) · [생성 결과](../../results/step5/)
 
-저장소의 `2027_OSK_Winter/`에서 Python 3.10+ 가상 환경을 사용합니다.
+저장소의 `2027_OSK_Winter/MPO_Research/`에서 Python 3.10+ 가상 환경을 사용합니다.
 
 ```bash
 python -m pip install -r analysis/step5/requirements.txt

@@ -17,7 +17,7 @@
 
 ## Google 호스팅 Colab 관찰 기록
 
-[독립 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb)을 Google CPU Python 3 런타임에서 실행했습니다. 초기 모델의 10장비·12링크·4서버·6/6쌍과 Python 동기화 완료 문구를 확인했습니다. S1L1을 선택해 같은 케이블 전체 단선을 누른 뒤 다음 요약 셀을 다시 실행했습니다.
+[독립 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb)을 Google CPU Python 3 런타임에서 실행했습니다. 초기 모델의 10장비·12링크·4서버·6/6쌍과 Python 동기화 완료 문구를 확인했습니다. S1L1을 선택해 같은 케이블 전체 단선을 누른 뒤 다음 요약 셀을 다시 실행했습니다.
 
 관찰한 Python 출력:
 
@@ -45,7 +45,7 @@
 재실행 명령은 준비된 Linux GNS3 호스트에서 실행합니다. 새 출력 경로와 실제 이미지·QEMU 경로를 지정해야 합니다.
 
 ```bash
-# 프로젝트의 2027_OSK_Winter 경로
+# 프로젝트의 2027_OSK_Winter/MPO_Research 경로
 python -m pip install -r analysis/step7/requirements.txt
 PYTHONPATH=analysis/step7 python - <<'PY'
 from pathlib import Path

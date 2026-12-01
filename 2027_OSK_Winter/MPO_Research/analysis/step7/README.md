@@ -1,6 +1,6 @@
 # STEP 7 재현
 
-Python 3.12 환경에서 `2027_OSK_Winter/`를 작업 경로로 사용합니다.
+Python 3.12 환경에서 `2027_OSK_Winter/MPO_Research/`를 작업 경로로 사용합니다.
 
 ```bash
 python -m pip install -r analysis/step7/requirements.txt

@@ -35,4 +35,4 @@ Google의 공식 고급 출력 예제는 출력 프레임의 JavaScript에서 re
 
 장비 아이콘은 설계 역할을 나타내며 연결성은 그래프 모델입니다. 실제 라우터 OS, BGP, NAT, 패킷 전송은 별도 GNS3 환경에서 실행합니다. 자유 편집 모델의 IP·BGP 자동 생성은 미구현입니다. 연구 프리셋의 기존 Docker/VPCS 프로젝트는 파일 생성까지 확인했고, 이 프로필의 실제 기동은 미검증입니다. 기존 QEMU/FRR 비교 실구동은 Colab 비교 보고서에 기록했습니다.
 
-[독립 Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb) · [브라우저 미리보기](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/colab/editor/index.html?v=0.8.0) · [사용 안내](../colab/editor/README.md) · [기존 실구동](COLAB.md)
+[독립 Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb) · [브라우저 미리보기](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/colab/editor/index.html?v=0.8.0) · [사용 안내](../colab/editor/README.md) · [기존 실구동](COLAB.md)

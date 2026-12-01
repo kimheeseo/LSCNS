@@ -1,6 +1,6 @@
 # Colab 네트워크 구성·도식화
 
-[Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb) · [브라우저 미리보기](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/colab/editor/index.html?v=0.8.0) · [검증 보고서](../../validation_report/COLAB_EDITOR.md)
+[Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb) · [브라우저 미리보기](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/colab/editor/index.html?v=0.8.0) · [검증 보고서](../../validation_report/COLAB_EDITOR.md)
 
 ## 편집
 

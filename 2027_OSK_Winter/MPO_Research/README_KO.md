@@ -9,7 +9,7 @@ Spine 2대, Leaf 4대, 서버 역할 VPCS 4대를 연결합니다. Leaf–Spine 
 - 기존 연구실과 같은 FRR 이미지 기본값은 `gns3/frr:latest`입니다. 엔진이 동작하는 Compute에서 Docker 이미지 태그 또는 digest를 확인해 기록합니다. `vtysh`, zebra, bgpd가 제공되는 태그를 사용합니다. 이미지 메타데이터나 FRR 실구동 버전은 이번 환경에서 확인하지 못했습니다.
 
 ```bash
-cd 2027_OSK_Winter
+cd 2027_OSK_Winter/MPO_Research
 python3 lab.py theory
 python3 -m unittest discover -s tests -v
 ```
@@ -40,7 +40,7 @@ python3 lab.py --server http://127.0.0.1:3080 --state lab_state_step1.json build
 
 ## 4. 광케이블 데이터와 시각화
 
-[GitHub Pages](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/) 에서 확인합니다. 로컬에서는 프로젝트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행한 뒤 브라우저에서 `http://127.0.0.1:8000/`을 엽니다. 배치, 장애 자원, Leaf 쌍을 선택하면 논리 링크와 포설 경로가 업데이트됩니다. 화면의 장애 선택은 이론 미리보기입니다.
+[GitHub Pages](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/) 에서 확인합니다. 로컬에서는 프로젝트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행한 뒤 브라우저에서 `http://127.0.0.1:8000/`을 엽니다. 배치, 장애 자원, Leaf 쌍을 선택하면 논리 링크와 포설 경로가 업데이트됩니다. 화면의 장애 선택은 이론 미리보기입니다.
 
 | 파일 | 내용 |
 |---|---|

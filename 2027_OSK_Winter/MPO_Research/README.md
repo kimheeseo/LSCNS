@@ -4,9 +4,9 @@ STEP 8 analytical extension · v0.8.3 · research index updated 2026-12-02
 
 ## 연구 자료 바로가기 (VMWARE 제외)
 
-- **[연구 종합 정리 / STEP 1–8 / 논문 결과](research_summary/README.md)** — 기존 연구의 독립 인덱스. 원본 코드와 실행 경로는 그대로 유지합니다.
-- [STEP 8 물리 제약 Colab 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Physical_Optimization.ipynb) · [실행 결과](results/step8/latest/) · [실행 출처](results/step8/latest/provenance.json)
-- [VMWARE 실습 자료 (별도)](VMWARE/)
+- **[연구 종합 정리 / STEP 1–8 / 논문 결과](research_summary/README.md)** — 기존 연구의 독립 인덱스. 연구 자료 전체를 MPO_Research 폴더로 이동했습니다.
+- [STEP 8 물리 제약 Colab 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Physical_Optimization.ipynb) · [실행 결과](results/step8/latest/) · [실행 출처](results/step8/latest/provenance.json)
+- [VMWARE 실습 자료 (별도)](../VMWARE/)
 
 STEP 8은 GitHub Actions nbclient 분석 결과가 저장되어 있습니다. Google 호스팅 Colab 자체 실행, 신규 GNS3 실구동 및 실물 광계측과는 구분합니다.
 
@@ -33,12 +33,12 @@ This lab models a two-spine, four-leaf fabric with four server endpoints and eig
 - [STEP 6 논문 주제·선행연구](references/STEP6.md) · [비교 결과](results/step6/) · [그래프](figures/step6/)
 - [STEP 7 통합 검증 보고서](validation_report/STEP7.md) · [연구 웹 앱](research/)
 - [STEP 7 재현 코드](analysis/step7/README.md) · [논문 결과 정리](research_report/RESULTS_KO.md) · [오픈소스 비교](results/step7/opensource_summary.csv)
-- [Colab + GNS3 비교 노트북](colab/README.md) · [Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [Colab 검증](validation_report/COLAB.md)
-- [Colab 드래그·포트 연결 편집기](colab/editor/README.md) · [독립 Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Network_Editor.ipynb) · [편집기 검증](validation_report/COLAB_EDITOR.md)
+- [Colab + GNS3 비교 노트북](colab/README.md) · [Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison.ipynb) · [Colab 검증](validation_report/COLAB.md)
+- [Colab 드래그·포트 연결 편집기](colab/editor/README.md) · [독립 Colab 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb) · [편집기 검증](validation_report/COLAB_EDITOR.md)
 - [광케이블 설계 및 극성](optical_cabling/DESIGN_KO.md)
 - [선행연구 및 기술 근거](references/STEP1.md)
 - [GNS3 native project](gns3/MPO-400G-SRLG-Lab.gns3)
-- [GitHub Pages visualizer](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/)
+- [GitHub Pages visualizer](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/)
 
 The GNS3 lab is designed for FRRouting Docker and VPCS. The 400 Gb/s rate is a nominal input to the analytical model. Step 2 verifies the same logical topology on live GNS3 with FRRouting QEMU guests. The physical cable assemblies and optical insertion loss await hardware measurements.
 

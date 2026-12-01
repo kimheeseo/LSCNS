@@ -62,7 +62,7 @@ Case D의 최적화는 Step 6, GNS3 장애 주입·복구와 광 링크 버짓�
 
 ## 8. GitHub 대상
 
-[LSCNS main / 2027_OSK_Winter](https://github.com/kimheeseo/LSCNS/tree/main/2027_OSK_Winter) · [공개 시각화 주소](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/). 업로드 커밋 및 GitHub Pages 확인 결과는 단계별 채팅 보고에 기록합니다.
+[LSCNS main / 2027_OSK_Winter/MPO_Research](https://github.com/kimheeseo/LSCNS/tree/main/2027_OSK_Winter/MPO_Research) · [공개 시각화 주소](https://kimheeseo.github.io/LSCNS/2027_OSK_Winter/MPO_Research/). 업로드 커밋 및 GitHub Pages 확인 결과는 단계별 채팅 보고에 기록합니다.
 
 ## 9. Step 2 계획
 

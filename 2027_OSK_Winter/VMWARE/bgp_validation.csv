@@ -1,0 +1,11 @@
+router,neighbor,remote_as,state,prefixes_received,prefixes_sent,evidence
+Spine-1,10.0.1.2,65101,Established,2,8,images/v0.2.0/bgp_spine1.png
+Spine-1,10.0.1.6,65102,Established,2,8,images/v0.2.0/bgp_spine1.png
+Spine-1,10.0.1.10,65103,Established,2,8,images/v0.2.0/bgp_spine1.png
+Spine-1,10.0.1.14,65104,Established,2,8,images/v0.2.0/bgp_spine1.png
+Spin-2,10.0.2.2,65101,Established,2,8,images/v0.2.0/bgp_spine2.png
+Spin-2,10.0.2.6,65102,Established,2,8,images/v0.2.0/bgp_spine2.png
+Spin-2,10.0.2.10,65103,Established,2,8,images/v0.2.0/bgp_spine2.png
+Spin-2,10.0.2.14,65104,Established,2,8,images/v0.2.0/bgp_spine2.png
+Leaf-4,10.0.1.13,65000,Established,6,8,images/v0.2.0/bgp_leaf4.png
+Leaf-4,10.0.2.13,65000,Established,6,8,images/v0.2.0/bgp_leaf4.png

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date_kst": "2026-12-02",
   "host_os": "Windows 64-bit",
   "virtualization": "VMware Workstation",
@@ -21,10 +21,34 @@
   "leaf_vpcs_links": 8,
   "frr_adapters_per_node": 8,
   "archive_integrity": "pass",
-  "archive_sha256": "395bc4d471c807de28c223083661dcf2c356f06a7e70b6d08f6b60d0f017556d",
-  "ipv4_bgp_ecmp_saved": false,
-  "ping_test": null,
+  "archive_sha256": "14d24fcabd7e8cc333f5ab7d85697aae8e954aaccf34ac983491bc9f7b23c3a9",
+  "ipv4_bgp_ecmp_saved": true,
+  "ping_test": {
+    "source": "PC1",
+    "destinations": 8,
+    "packets_sent": 40,
+    "packets_received": 40,
+    "loss_pct": 0,
+    "server_only_sent": 35,
+    "server_only_received": 35,
+    "scope": "PC1 to gateway and seven other PCs"
+  },
   "import_retest": null,
   "physical_optics_model": null,
-  "notes": "Original second spine node name is Spin-2. No actual 400GbE throughput or optical measurements."
+  "notes": "Spin-2 original name preserved. FRR startup/watchfrr warnings observed and live connectivity recovered; import/restart retest pending. No physical optics or 400GbE throughput measurements.",
+  "archive_size_bytes": 75754,
+  "frr_configs_saved": 6,
+  "vpcs_startup_configs_saved": 8,
+  "bgp_sessions_observed": {
+    "established": 8,
+    "expected": 8
+  },
+  "ecmp_observed": {
+    "router": "Leaf-1",
+    "prefix": "10.1.4.0/30",
+    "next_hops": [
+      "10.0.1.1",
+      "10.0.2.1"
+    ]
+  }
 }

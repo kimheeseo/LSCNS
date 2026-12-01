@@ -1,5 +1,7 @@
 # STEP 8 · MPO 물리 제약 공동 비교 (2026-11-30)
 
+> **실행 상태 갱신 (2026-12-02):** 아래 모델 문서 작성 당시의 미검증 표기는 역사적 상태다. 이후 GitHub Actions nbclient 분석 실행 결과가 [latest](../../results/step8/latest/)에 저장되었다. [실행 출처](../../results/step8/latest/provenance.json) 및 [실행 안내](COLAB_EXECUTION.md)를 참조한다. Google 호스팅 Colab 자체 실행, STEP 8 GNS3 및 실물 광계측은 미검증이다.
+
 기존 STEP 7 결과는 변경하지 않는다. 400G DR4, MPO-12 기반 12슬롯(8활성심) 매핑을 유지한다. 동일 심수 후보와 물리 제약을 모든 방식에 적용한다. 심수별로 경로를 탐색한 후 가능한 해 중 기존 가중 목적함수 최소값을 선택한다. 동일 설계 내 혼합 심수 및 링크별 자유 경로 최적화는 아직 미구현이다.
 
 | 방식 | 의미 | 특징 |
@@ -28,7 +30,7 @@ python analysis/step8/physical.py --asymmetric --output results/step8-example
 출력: inputs.json, all_candidates.csv, best_by_method.csv, candidate_pareto.csv, 각 방식/심수별 케이블 및 트레이 상세 JSON. 불가능한 설계는 feasible=false와 위반 항목으로 표시하며 최적화 성공으로 간주하지 않는다. 고정 심수 비교는 all_candidates.csv를 사용한다. 기존 GNS3 실험과 독립된 분석 모드이다.
 
 ## 검증 상태
-이번 변경은 코드 및 문서 추가 단계다. 신규 실험 실행, 실제 GNS3 검증, 실물 광케이블 시험은 별도로 수행해야 한다. 기존 수치를 STEP 8 결과로 재사용하지 않는다.
+최초 문서 작성 시에는 코드 및 문서 추가 단계였다. 이후 GitHub Actions nbclient 분석 실행 결과가 저장되었다. 신규 GNS3 검증, 실물 광케이블 시험 및 Google 호스팅 Colab 자체 실행은 별도 과제다. 기존 STEP 7 수치를 STEP 8 결과로 재사용하지 않는다.
 
 ## 비전공자용 비교
 | 방식 | 쉬운 설명 | 장점 | 한계 |
@@ -51,4 +53,4 @@ DEAP과 pymoo는 라이브러리이며 GA와 NSGA-II가 사용 알고리즘이�
 - Exact-balanced는 각 심수에서 모든 균형 이진 Spine 회랑 배정을 평가한다(8 Spine이면 70개). 링크별 경로 및 혼합 심수 전역 최적해는 아니다.
 - best_by_method.csv에는 선택된 심수의 연산량과 전체 심수 탐색 시간/평가 수를 함께 기록한다.
 - 노트북에 알고리즘 비교 표와 실행 후 심수별 트렁크 수·트레이 점유율·광손실·단선 영향 그래프를 추가한다.
-- 신규 실행 검증 전이며 기존 STEP 7 결과를 STEP 8 결과로 대체하지 않는다.
+- 이 항목은 v0.8.3 모델 변경 내용이며, 이후 분석 실행 기록은 위 상태 갱신을 참조한다. 기존 STEP 7 결과를 STEP 8 결과로 대체하지 않는다.

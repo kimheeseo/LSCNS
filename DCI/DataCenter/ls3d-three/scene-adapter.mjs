@@ -127,6 +127,7 @@ export function createSceneAdapter(T, canvas) {
       ...available.map(z=>[z.id,z.pos.join(','),z.size.join(',')].join(':'))].join('|');
     zoneRoot.visible=!flags.inspect&&!flags.coloTour;
     if(!zoneRoot.visible){diagnostic.zones=0;return;}
+    diagnostic.zones=available.filter(z=>z.id!=='campus').length+(mode==='server-room'?0:1);
     if(sig!==zoneSignature) {
       zoneSignature=sig;
       cameraOcclusion.restore();
@@ -1342,7 +1343,7 @@ export function createSceneAdapter(T, canvas) {
   // STEP 17: calibrated as *example geometry*, unlike the old WebGL2 flat lines.
   // This layer anchors curves to actual equipment IDs and shares the scene RAF.
   function routeScene(flags) {
-    diagnostic.mep=mepRoutes.update(flags.coloTour||flags.tourActive?{...flags,inspect:true}:flags);
+    diagnostic.mep=mepRoutes.update(flags.coloTour?{...flags,inspect:true}:flags);
   }
   // STEP 06 replaces simple block people with reusable articulated Three.Group rigs.
   // Position/heading/action are still sampled from original T.npcPose; pathfinding is STEP 07.
@@ -1562,7 +1563,7 @@ export function createSceneAdapter(T, canvas) {
     rackDoors.reset();rackRails.reset();rackOptics.reset();rackNetwork.reset();rackPatch.reset();rackPatchDesign.reset();rackLcDesign.reset();odfBox.reset();focusedRack=null;
     security.root.removeFromParent?.();
     clearGroup(security.root);
-    clearGroup(routeRoot);clearGroup(zoneRoot);clearGroup(peopleRoot);
+    clearGroup(routeRoot);clearGroup(zoneRoot);clearGroup(peopleRoot);clearGroup(tourAisles);clearGroup(tourPdu);
     for(const item of registry.values())disposeAsset(item);
     registry.clear();
     for(const m of materialCache.values())m.dispose();

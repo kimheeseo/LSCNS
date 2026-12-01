@@ -33,36 +33,6 @@
     {
       "id": "T2",
       "links": [
-        "S2L1",
-        "S2L2",
-        "S2L3",
-        "S2L4",
-        "S2L5",
-        "S2L6",
-        "S2L7",
-        "S2L8"
-      ],
-      "route": 0,
-      "zone": 0,
-      "length_m": 37,
-      "segments": [
-        "BACKBONE-0",
-        "TRAY-0-0",
-        "PANEL-0-0"
-      ],
-      "fibers": 96,
-      "connector_per_end": "8 \u00d7 MPO-12",
-      "optic": "400-DR4",
-      "diameter_mm": 11.5,
-      "channel_length_m": 37,
-      "connector_pairs": 4,
-      "optical_loss_db": 1.4147999999999998,
-      "optical_margin_db": 1.5852000000000002,
-      "margin_after_reserve_db": 1.0852000000000002
-    },
-    {
-      "id": "T3",
-      "links": [
         "S3L1",
         "S3L2",
         "S3L3",
@@ -72,9 +42,39 @@
         "S3L7",
         "S3L8"
       ],
+      "route": 0,
+      "zone": 0,
+      "length_m": 67,
+      "segments": [
+        "BACKBONE-0",
+        "TRAY-0-0",
+        "PANEL-0-0"
+      ],
+      "fibers": 96,
+      "connector_per_end": "8 \u00d7 MPO-12",
+      "optic": "400-DR4",
+      "diameter_mm": 11.5,
+      "channel_length_m": 67,
+      "connector_pairs": 4,
+      "optical_loss_db": 1.4267999999999998,
+      "optical_margin_db": 1.5732000000000002,
+      "margin_after_reserve_db": 1.0732000000000002
+    },
+    {
+      "id": "T3",
+      "links": [
+        "S2L1",
+        "S2L2",
+        "S2L3",
+        "S2L4",
+        "S2L5",
+        "S2L6",
+        "S2L7",
+        "S2L8"
+      ],
       "route": 1,
       "zone": 0,
-      "length_m": 42,
+      "length_m": 72,
       "segments": [
         "BACKBONE-1",
         "TRAY-0-1",
@@ -84,11 +84,11 @@
       "connector_per_end": "8 \u00d7 MPO-12",
       "optic": "400-DR4",
       "diameter_mm": 11.5,
-      "channel_length_m": 42,
+      "channel_length_m": 72,
       "connector_pairs": 6,
-      "optical_loss_db": 2.1167999999999996,
-      "optical_margin_db": 0.8832000000000004,
-      "margin_after_reserve_db": 0.38320000000000043
+      "optical_loss_db": 2.1287999999999996,
+      "optical_margin_db": 0.8712000000000004,
+      "margin_after_reserve_db": 0.3712000000000004
     },
     {
       "id": "T4",
@@ -205,10 +205,10 @@
   ],
   "feasible": false,
   "violations": "cable_fault_limit",
-  "objective": 0.08565669808852917,
-  "rank": 10.08565669808853,
-  "cost": 923.28,
-  "length_m": 158,
+  "objective": 0.09079419808852918,
+  "rank": 10.09079419808853,
+  "cost": 992.88,
+  "length_m": 218,
   "tray_fill": 0.20773781421862506,
   "unused_ratio": 0.33333333333333337,
   "spare_ratio": 0.0,
@@ -221,18 +221,18 @@
   "srlgs": 10,
   "mean_failed_links": 12.8,
   "max_failed_links": 16,
-  "max_loss_db": 2.1167999999999996,
+  "max_loss_db": 2.1287999999999996,
   "loss_budget_db": 3,
   "components": [
-    0.288525,
-    0.049375,
+    0.310275,
+    0.068125,
     0.20773781421862506,
     0.33333333333333337,
     0.0
   ],
-  "optical_margin_db": 0.8832000000000004,
-  "margin_after_reserve_db": 0.38320000000000043,
-  "max_channel_m": 42,
+  "optical_margin_db": 0.8712000000000004,
+  "margin_after_reserve_db": 0.3712000000000004,
+  "max_channel_m": 72,
   "tray_detail": {
     "BACKBONE-0": {
       "used_mm2": 207.73781421862506,

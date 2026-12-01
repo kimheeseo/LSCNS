@@ -1,11 +1,21 @@
 # 400GbE Leaf–Spine Optical Cable Resilience
 
-STEP 8 analytical extension · v0.8.3 · 2026-11-30
+STEP 8 analytical extension · v0.8.3 · research index updated 2026-12-02
+
+## 연구 자료 바로가기 (VMWARE 제외)
+
+- **[연구 종합 정리 / STEP 1–8 / 논문 결과](research_summary/README.md)** — 기존 연구의 독립 인덱스. 원본 코드와 실행 경로는 그대로 유지합니다.
+- [STEP 8 물리 제약 Colab 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/colab/MPO_Physical_Optimization.ipynb) · [실행 결과](results/step8/latest/) · [실행 출처](results/step8/latest/provenance.json)
+- [VMWARE 실습 자료 (별도)](VMWARE/)
+
+STEP 8은 GitHub Actions nbclient 분석 결과가 저장되어 있습니다. Google 호스팅 Colab 자체 실행, 신규 GNS3 실구동 및 실물 광계측과는 구분합니다.
+
+## Existing research documentation
 
 This lab models a two-spine, four-leaf fabric with four server endpoints and eight 400 Gb/s uplinks. Cases A and B use the same four 24-fiber OS2 trunks. Case C uses eight 12-fiber OS2 cables. The static visualizer displays cable, tray, and panel dependencies and surviving two-hop paths.
 
 - [2026-11-30 실행 검증](validation_report/EXECUTION_20261130.md) · [논문 검토 코멘트](research_report/PAPER_REVIEW_COMMENTS_20261130.md)
-- [STEP 8 MPO 물리 제약 공동 비교 (신규 실행 미검증)](analysis/step8/README.md)
+- [STEP 8 MPO 물리 제약 공동 비교 (모델 설명)](analysis/step8/README.md)
 - [연구 진행 현황과 남은 과제](PROGRESS_KO.md)
 - [한국어 설치·실행 매뉴얼](README_KO.md)
 - [STEP 1 검증 보고서](validation_report/STEP1.md)

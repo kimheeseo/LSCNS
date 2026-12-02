@@ -1,4 +1,4 @@
-import {createBlenderDetail} from './blender-detail.mjs?v=20261203-hq1';
+import {createBlenderDetail} from './blender-detail.mjs?v=20261203-utility-hq2';
 import {mechanicalButtons} from './rack-mechanical-policy.mjs?v=20261115-server-storage-v6';
 import {createRackHardwareDetail} from './rack-hardware-detail.mjs?v=20261118-all-rack-components-v1';
 import {registerRackSurfaceParts} from './rack-universal-picking.mjs?v=20261118-all-rack-components-v2';
@@ -23,7 +23,7 @@ import { createRackLcAdapterDesign } from './rack-lc-adapter-design.mjs?v=202611
 import { createOdfSmallFiberBox } from './odf-small-fiber-box.mjs?v=20261101-odf-small-design-v4';
 import { createZoneSpecializations } from './zone-specializations.mjs?v=20261026-black-mesh-cage-v2';
 import { createCampusMEPRoutes } from './campus-mep-routes.mjs?v=20261015-step17';
-import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261203-hq1';
+import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261203-utility-hq2';
 import { createRackPanelDisclosure } from './rack-panel-disclosure.mjs?v=20261115-server-storage-v6';
 import { createVisualFinish } from './visual-finish.mjs?v=20261126-visual-hq-v1';
 

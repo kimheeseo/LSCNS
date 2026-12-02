@@ -31,3 +31,24 @@ test('missing GLB preserves procedural equipment and reports failure without rej
   kit.attach(a.high,{id:'test'},'pdu');await flush();
   assert.equal(kit.diagnostic.status,'failed');assert.equal(a.high.children.length,0);kit.dispose();
 });
+test('utility shells swap only after success and preserve controls, labels and animated smoke',async()=>{
+  const {blenderModelFor}=await import('./blender-detail.mjs');
+  for(const kind of ['transformer','switchgear','generator','ats','fuel-tank'])
+    assert.equal(blenderModelFor({zone:'utility'},kind),'utility/'+kind);
+  assert.equal(blenderModelFor({zone:'gray'},'ups'),'cabinet-detail');
+  assert.equal(blenderModelFor({zone:'hall'},'generator'),null);
+  let resolve;const a=fixture(),shell=new THREE.Group(),label=new THREE.Group();
+  shell.name='equipment-part:ats-cabinet';label.name='equipment-part:ats-transfer-handle';
+  a.high.add(shell,label);
+  const kit=createBlenderDetail(THREE,{load:()=>new Promise(r=>resolve=r)});
+  kit.attach(a.high,{id:'ats',zone:'utility',w:4,h:3,d:3},'ats');
+  assert.equal(shell.visible,true);resolve({scene:new THREE.Group()});await flush();
+  assert.equal(shell.visible,false);assert.equal(label.visible,true);kit.dispose();
+});
+test('one failed utility model does not prevent another equipment model loading',async()=>{
+  const a=fixture(),b=fixture();let calls=0;
+  const kit=createBlenderDetail(THREE,{load:async url=>{calls++;if(url.includes('generator.glb'))throw Error('missing generator');return {scene:new THREE.Group()};}});
+  kit.attach(a.high,{id:'gen',zone:'utility',w:8,h:4,d:5},'generator');
+  kit.attach(b.high,{id:'ats',zone:'utility',w:4,h:3,d:3},'ats');await flush();
+  assert.equal(calls,2);assert.equal(a.high.children.length,0);assert.equal(b.high.children.length,1);kit.dispose();
+});

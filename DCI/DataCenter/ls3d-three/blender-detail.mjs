@@ -16,7 +16,15 @@ const coolingParts={
   'pump-hx': /^(equipment-part:(heat-exchanger-frame$|circulation-pump-)|equipment-instance:heat-exchanger-plates$)/,
   cdu: /^equipment-part:cdu-case$/
 };
+const grayParts={
+  ups: /^equipment-part:ups-white-chassis$/,
+  'battery-bank': /^equipment-part:battery-cabinet$/,
+  pdu: /^equipment-part:pdu-cabinet$/,
+  cdu: /^equipment-part:cdu-case$/,
+  busway: /^equipment-part:busway-aluminium-enclosure$/
+};
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='gray' && grayParts[kind])return 'gray/'+kind;
   if(asset.zone==='cooling' && coolingParts[kind])return 'cooling/'+kind;
   if(asset.zone==='utility' && utilityParts[kind])return 'utility/'+kind;
   return supported.has(kind)?'cabinet-detail':null;
@@ -55,7 +63,7 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:null;
+      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:null;
       if(replaced)parent.traverse(object=>{
         if(replaced.test(object.name))object.visible=false;
       });

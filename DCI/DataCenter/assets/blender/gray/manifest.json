@@ -1,0 +1,47 @@
+{
+  "ups": {
+    "file": "ups.glb",
+    "bytes": 885964,
+    "nominalDimensions": [
+      6,
+      5,
+      4
+    ]
+  },
+  "battery-bank": {
+    "file": "battery-bank.glb",
+    "bytes": 1004268,
+    "nominalDimensions": [
+      7,
+      3,
+      3
+    ]
+  },
+  "pdu": {
+    "file": "pdu.glb",
+    "bytes": 419268,
+    "nominalDimensions": [
+      6,
+      4,
+      3
+    ]
+  },
+  "cdu": {
+    "file": "cdu.glb",
+    "bytes": 370680,
+    "nominalDimensions": [
+      5,
+      4,
+      4
+    ]
+  },
+  "busway": {
+    "file": "busway.glb",
+    "bytes": 753420,
+    "nominalDimensions": [
+      7,
+      2,
+      4
+    ]
+  }
+}

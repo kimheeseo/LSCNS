@@ -35,7 +35,7 @@ test('utility shells swap only after success and preserve controls, labels and a
   const {blenderModelFor}=await import('./blender-detail.mjs');
   for(const kind of ['transformer','switchgear','generator','ats','fuel-tank'])
     assert.equal(blenderModelFor({zone:'utility'},kind),'utility/'+kind);
-  assert.equal(blenderModelFor({zone:'gray'},'ups'),'cabinet-detail');
+  assert.equal(blenderModelFor({zone:'gray'},'ups'),'gray/ups');
   assert.equal(blenderModelFor({zone:'hall'},'generator'),null);
   let resolve;const a=fixture(),shell=new THREE.Group(),label=new THREE.Group();
   shell.name='equipment-part:ats-cabinet';label.name='equipment-part:ats-transfer-handle';
@@ -56,7 +56,7 @@ test('cooling models are scoped to Cooling Plant and retain blades, HMI and pipe
  const {blenderModelFor}=await import('./blender-detail.mjs');
  for(const kind of ['cooling-tower','chiller','water-tank','pump-hx','cdu'])
   assert.equal(blenderModelFor({zone:'cooling'},kind),'cooling/'+kind);
- assert.equal(blenderModelFor({zone:'gray'},'cdu'),null);
+ assert.equal(blenderModelFor({zone:'gray'},'cdu'),'gray/cdu');
  const a=fixture(),shell=new THREE.Group(),fan=new THREE.Group(),pipe=new THREE.Group();
  shell.name='equipment-part:tower-filled-media';fan.name='equipment-instance:fan-blades';pipe.name='equipment-part:tower-hot-water-inlet';
  a.high.add(shell,fan,pipe);
@@ -69,4 +69,17 @@ test('failed cooling GLB keeps the original shell visible',async()=>{
  const kit=createBlenderDetail(THREE,{load:async()=>{throw Error('missing');}});
  kit.attach(a.high,{id:'chiller',zone:'cooling',w:5,h:4,d:5},'chiller');await flush();
  assert.equal(shell.visible,true);kit.dispose();
+});
+test('Gray Zone replaces only static cabinets and retains brand, controls, modules and tap-off',async()=>{
+ const {blenderModelFor}=await import('./blender-detail.mjs');
+ for(const kind of ['ups','battery-bank','pdu','cdu','busway'])assert.equal(blenderModelFor({zone:'gray'},kind),'gray/'+kind);
+ assert.equal(blenderModelFor({zone:'cooling'},'cdu'),'cooling/cdu');
+ for(const [kind,shellName,keepName] of [
+  ['ups','ups-white-chassis','ups-hmi-display'],['battery-bank','battery-cabinet','battery-module-0-0'],
+  ['pdu','pdu-cabinet','pdu-feeder-breaker-0'],['cdu','cdu-case','cdu-display'],['busway','busway-aluminium-enclosure','busway-tapoff-breaker']]){
+  const a=fixture(),shell=new THREE.Group(),keep=new THREE.Group();shell.name='equipment-part:'+shellName;keep.name='equipment-part:'+keepName;a.high.add(shell,keep);
+  const kit=createBlenderDetail(THREE,{load:async()=>({scene:new THREE.Group()})});
+  kit.attach(a.high,{id:kind,zone:'gray',w:6,h:4,d:3},kind);await flush();
+  assert.equal(shell.visible,false);assert.equal(keep.visible,true);kit.dispose();
+ }
 });

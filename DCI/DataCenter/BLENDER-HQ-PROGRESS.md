@@ -64,3 +64,21 @@ Five GLBs, compressed `.blend` sources, a file-size manifest and reproducible `s
 Validation: all 29 relevant Node tests passed (lifecycle, zone scoping, failure fallback, picking, render policy, materials, and all 10 actual Utility/Cooling GLBs). JavaScript syntax and diff whitespace checks passed. Blender Workbench review image shows only replacement geometry, without retained host assemblies/labels; it is not a browser screenshot. Actual WebGL2 appearance and FPS remain unverified.
 
 Release: publish Utility Yard and Cooling Plant together to the default GitHub branch as requested. Keep the existing default engine; use `LS_Datacenter_3D.html?engine=three`, select Cooling Plant, approach equipment or select it, and set quality High. Next zone: Gray Zone.
+
+## Zone-by-zone upgrade: Gray Zone (2026-12-03 KST)
+
+| Equipment | Blender geometry | Existing host elements retained |
+| --- | --- | --- |
+| UPS A/B | Rounded white chassis, circular intake guards, side louvers, service latches | Schneider-style nameplate, green control spine, HMI, power modules, fan details, bypass column |
+| Battery bank | Rounded enclosure, module handles/captive screws, side ventilation | Samsung SDI-style nameplates, module fronts/terminals, DC busbars, LEDs and cable exits |
+| PDU | Rounded cabinet, feeder hinges, lower louvers, side seams | Feeder doors, breakers/handles, LEDs and load meter |
+| Gray CDU | Rounded cabinet, intake vents, hinges, union collars and handles | Door, display, supply/return manifolds, labels and indicators |
+| Busway | Rounded aluminium enclosure, joint edges/bolts and extrusion ribs | Top/bottom flanges, phase windows, tap-off breaker/feeder, hangers and nameplate |
+
+Five models cover six assets (UPS A/B share one cached GLB). Gray CDU is built for the host's 5 × 4 × 4 m width/depth/height; Cooling Plant CDU continues using its separate 5 × 4 × 3 m model. The two zones do not cross-load models. Static shell replacement is restricted to Gray Zone high LOD and waits for successful GLB load; original medium/far LOD and failure fallback remain.
+
+Sources and GLBs: `assets/blender/gray/`; regenerate with `blender -b --threads 2 --python scripts/build-gray-zone.py`. Review image shows Blender replacement geometry only, without original labels and control assemblies, not the final browser view. These are educational models, not manufacturer CAD.
+
+Validation: 35 relevant tests passed, including all 15 Utility/Cooling/Gray GLBs, zone routing, retained controls, lifecycle/failure behavior, picking, render policy and material checks. JS syntax and whitespace checks passed. Actual browser WebGL2 appearance and FPS remain unverified; existing browser CI has an OS/Playwright installation incompatibility noted in the previous release.
+
+Publish this zone immediately to `main` and verify the live release marker. View with `LS_Datacenter_3D.html?engine=three&v=20261203-gray-hq4`, choose Gray Zone and High quality, then approach equipment to activate high LOD. Next zone: Data Hall.

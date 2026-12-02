@@ -1,4 +1,4 @@
-import {createWorkspace} from './workspace.mjs?v=20261116-dual-2d-v6';
+import {createWorkspace} from './workspace.mjs?v=20261202-operations-default-v1';
 // STEP 03 opt-in bootstrap; legacy remains the default renderer.
 // Query: ?engine=three or ?engine=legacy. No extra requestAnimationFrame is created.
 const params = new URLSearchParams(window.location.search);

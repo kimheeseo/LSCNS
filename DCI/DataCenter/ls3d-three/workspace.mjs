@@ -15,16 +15,27 @@ export function createWorkspace(T, status) {
   document.querySelector('.top').prepend(controls);
   const operations=$('mobileOperations');
   if(operations){
-    shell.classList.add('workspace-operations-collapsed');
-    const toggle=button('운영 설정',()=>{const closed=shell.classList.toggle('workspace-operations-collapsed');toggle.setAttribute('aria-expanded',String(!closed));});
-    toggle.setAttribute('aria-controls','mobileOperations');toggle.setAttribute('aria-expanded','false');controls.append(toggle);
+    shell.classList.remove('workspace-operations-collapsed');
+    operations.classList.remove('is-collapsed');
+    const toggle=button('운영 설정',()=>{
+      if(!shell.classList.contains('workspace-operations-collapsed')&&operations.classList.contains('is-collapsed')){
+        $('mobileOpsToggle')?.click();
+      }else{
+        const closed=shell.classList.toggle('workspace-operations-collapsed');
+        if(!closed&&operations.classList.contains('is-collapsed'))$('mobileOpsToggle')?.click();
+      }
+      sync();
+    });
+    const sync=()=>toggle.setAttribute('aria-expanded',String(!shell.classList.contains('workspace-operations-collapsed')&&!operations.classList.contains('is-collapsed')));
+    toggle.setAttribute('aria-controls','mobileOperations');sync();controls.append(toggle);
+    $('mobileOpsToggle')?.addEventListener('click',()=>queueMicrotask(sync));
   }
   const tree=document.createElement('section');tree.className='workspace-tree';tree.setAttribute('aria-label','현재 구역의 랙 및 장비');
   const heading=document.createElement('h2');heading.textContent='구역 내 장비';tree.append(heading);
   const list=document.createElement('div');tree.append(list);side.insertBefore(tree,side.querySelector('.side-bottom'));
   const path=document.createElement('div');path.className='workspace-path';path.setAttribute('aria-label','현재 탐색 경로');$('viewport').append(path);
   const tools=document.createElement('nav');tools.className='workspace-tools';tools.setAttribute('aria-label','3D 화면 조작');
-  const reset=()=>{if(T.rackIsolateActive&&T.selected)status.adapter?.focusRackSide(T.selected.id,'front');else T.setZone(T.currentZone);};
+  const reset=()=>{if(window.__LS3D_VISITOR__?.state.active){$('visitorRecenter')?.click();return;}if(T.rackIsolateActive&&T.selected)status.adapter?.focusRackSide(T.selected.id,'front');else T.setZone(T.currentZone);};
   tools.append(button('이동 모드',()=>T.setDragMode('pan')),button('회전 모드',()=>T.setDragMode('rotate')),button('회전 ↶',()=>T.dragCamera(45,0,{button:0,cameraMode:'rotate'})),button('이동 ←',()=>T.panCamera(35,0)),button('이동 →',()=>T.panCamera(-35,0)),button('이동 ↑',()=>T.panCamera(0,-35)),button('이동 ↓',()=>T.panCamera(0,35)),button('확대 +',()=>T.zoomCamera(-.18)),button('축소 −',()=>T.zoomCamera(.18)),button('시점 초기화',reset),button('전체화면',()=>$('btnFull').click()));
   const xray=button('투시 꺼짐',()=>{const enabled=status.adapter?.setRackXray(!status.adapter.rackXray);xray.setAttribute('aria-pressed',String(!!enabled));xray.textContent=enabled?'투시 켜짐':'투시 꺼짐';});xray.setAttribute('aria-pressed','false');tools.append(xray);
   $('viewport').append(tools);

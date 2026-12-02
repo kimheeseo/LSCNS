@@ -1,3 +1,4 @@
+import {createBlenderDetail} from './blender-detail.mjs?v=20261203-cooling-hq3';
 import {mechanicalButtons} from './rack-mechanical-policy.mjs?v=20261115-server-storage-v6';
 import {createRackHardwareDetail} from './rack-hardware-detail.mjs?v=20261118-all-rack-components-v1';
 import {registerRackSurfaceParts} from './rack-universal-picking.mjs?v=20261118-all-rack-components-v2';
@@ -22,7 +23,7 @@ import { createRackLcAdapterDesign } from './rack-lc-adapter-design.mjs?v=202611
 import { createOdfSmallFiberBox } from './odf-small-fiber-box.mjs?v=20261101-odf-small-design-v4';
 import { createZoneSpecializations } from './zone-specializations.mjs?v=20261026-black-mesh-cage-v2';
 import { createCampusMEPRoutes } from './campus-mep-routes.mjs?v=20261015-step17';
-import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261115-server-storage-v6';
+import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261203-cooling-hq3';
 import { createRackPanelDisclosure } from './rack-panel-disclosure.mjs?v=20261115-server-storage-v6';
 import { createVisualFinish } from './visual-finish.mjs?v=20261126-visual-hq-v1';
 
@@ -138,6 +139,7 @@ export function createSceneAdapter(T, canvas) {
     if(!flags.inspect)architecture.tick(dt,current,flags);
     diagnostic.architecture=architecture.summary;
   }
+  const blenderDetail=createBlenderDetail(THREE);
   const equipmentFactory=createEquipmentFactory(THREE,{cube,cylinder,material,boxGeometry});
   function disposeAsset(item) {
     if(!item)return;
@@ -1102,6 +1104,7 @@ export function createSceneAdapter(T, canvas) {
     } else {
       const result=equipmentFactory.build(a);
       kind=result.kind;equipmentLOD=result.lod;g.add(equipmentLOD);
+      blenderDetail.attach(equipmentLOD.levels[0].object,a,kind,{isAlive:()=>!!g.parent});
     }
     cube(g,0,-.09,0,w*1.08,.11,d*1.08,'#8a9297',.12,.88);
     const caption=visitorCaption(a);if(caption)g.add(caption);
@@ -1422,7 +1425,7 @@ export function createSceneAdapter(T, canvas) {
       (rect.width<=640&&quality==='medium'&&viewportPolicy.summary().degraded);
     renderer.shadowMap.enabled=!reducedShadows;
     if(qualityApplied!==quality){
-      qualityApplied=quality;const size=quality==='high'?2048:1024;
+      qualityApplied=quality;const size=quality==='high'?4096:1024;
       sun.shadow.mapSize.set(size,size);
       if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
       sun.shadow.needsUpdate=true;
@@ -1430,6 +1433,7 @@ export function createSceneAdapter(T, canvas) {
     if(xray.active&&(!T.rackIsolateActive||xray.active!==T.selected?.id)){clearRackPartEmphasis();xray.clear();}
     diagnostic.quality=quality;diagnostic.shadowSize=reducedShadows?0:sun.shadow.mapSize.x;
     diagnostic.dpr=dpr;diagnostic.postprocessing='none';
+    diagnostic.blender={...blenderDetail.diagnostic};
     const pixelWidth=Math.floor(rect.width),pixelHeight=Math.floor(rect.height);
     if(viewportWidth!==pixelWidth || viewportHeight!==pixelHeight || viewportDpr!==dpr) {
       renderer.setPixelRatio(dpr);
@@ -1569,6 +1573,7 @@ export function createSceneAdapter(T, canvas) {
     registry.clear();
     for(const m of materialCache.values())m.dispose();
     materialCache.clear();boxGeometry.dispose();cylinderGeometry.dispose();
+    blenderDetail.dispose();
     visualFinish.dispose();
     renderer.dispose();
   }

@@ -21,10 +21,10 @@ export function createViewportPolicy({mobileBreakpoint=640}={}){
   function settings({width=800,quality='medium',devicePixelRatio=1}={}){
     requested=['low','medium','high'].includes(quality)?quality:'medium';
     mobile=width<=mobileBreakpoint;
-    const caps={low:.8,medium:1.1,high:1.55};
-    const cap=mobile?{low:.8,medium:1.0,high:1.3}[requested]:caps[requested];
+    const caps={low:.8,medium:1.1,high:2};
+    const cap=mobile?{low:.8,medium:1.0,high:1.5}[requested]:caps[requested];
     // Manual low/high settings are never silently reclassified as medium.
-    ratio=clamp(Math.min(devicePixelRatio||1,cap)*(degraded&&requested==='medium'?.77:1),.55,1.55);
+    ratio=clamp(Math.min(devicePixelRatio||1,cap)*(degraded&&requested==='medium'?.77:1),.55,2);
     return {dpr:ratio,quality:requested,mobile,adaptive:degraded,
       frameAverageMs:averageMs};
   }

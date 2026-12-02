@@ -1,0 +1,47 @@
+{
+  "transformer": {
+    "file": "transformer.glb",
+    "bytes": 829804,
+    "nominalDimensions": [
+      5,
+      4,
+      5
+    ]
+  },
+  "switchgear": {
+    "file": "switchgear.glb",
+    "bytes": 485748,
+    "nominalDimensions": [
+      6,
+      4,
+      3
+    ]
+  },
+  "generator": {
+    "file": "generator.glb",
+    "bytes": 472972,
+    "nominalDimensions": [
+      8,
+      4,
+      5
+    ]
+  },
+  "ats": {
+    "file": "ats.glb",
+    "bytes": 280288,
+    "nominalDimensions": [
+      4,
+      3,
+      3
+    ]
+  },
+  "fuel-tank": {
+    "file": "fuel-tank.glb",
+    "bytes": 677048,
+    "nominalDimensions": [
+      5,
+      3,
+      4
+    ]
+  }
+}

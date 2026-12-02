@@ -1,0 +1,47 @@
+{
+  "cooling-tower": {
+    "file": "cooling-tower.glb",
+    "bytes": 659748,
+    "nominalDimensions": [
+      7,
+      8,
+      7
+    ]
+  },
+  "chiller": {
+    "file": "chiller.glb",
+    "bytes": 522232,
+    "nominalDimensions": [
+      5,
+      4,
+      5
+    ]
+  },
+  "water-tank": {
+    "file": "water-tank.glb",
+    "bytes": 389260,
+    "nominalDimensions": [
+      6,
+      6,
+      6
+    ]
+  },
+  "pump-hx": {
+    "file": "pump-hx.glb",
+    "bytes": 748528,
+    "nominalDimensions": [
+      6,
+      3,
+      4
+    ]
+  },
+  "cdu": {
+    "file": "cdu.glb",
+    "bytes": 402440,
+    "nominalDimensions": [
+      5,
+      3,
+      4
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+# Three.js + Blender graphics upgrade
+
+Updated: 2026-12-03 (KST). Stage 1: render quality and Blender asset pipeline.
+
+## Implemented
+
+- High quality DPR ceiling: desktop 2.0 (previously 1.55), narrow viewport 1.5 (previously 1.3). Medium/low adaptive policy retained.
+- High quality directional shadow map: 4096 instead of 2048. This increases GPU memory and rendering cost; use Medium on constrained devices.
+- Actual Blender-authored supplemental side hardware on UPS, switchgear, ATS and PDU at near/high LOD: folded corner rails, captive fasteners, service handles and ventilation louvers. This is an illustrative detail kit, not manufacturer CAD or a complete equipment replacement.
+- Authored `.blend`, exported `.glb`, and reproducible `scripts/build-cabinet-detail.py`. Two meshes/materials, GLB 392,488 bytes. No external textures or Draco decoder required.
+- Asynchronous GLTFLoader cache. A missing model retains procedural equipment. Asset identities, interactive fronts, labels, doors, positions, BOM and simulation remain owned by the existing host.
+- Asset removal ignores late loads; attached geometry/materials have independent disposal ownership.
+
+## Use
+
+Open `LS_Datacenter_3D.html?engine=three`, then change the top quality control to High. Approach a supported cabinet to see the high LOD detail. Legacy remains the default engine.
+
+## Verification
+
+- 15 Node tests passed: render policy, occlusion, HUD placement, base material preservation, rack picking, equipment description and asynchronous Blender asset lifecycle.
+- JavaScript syntax, whitespace and GLB header/mesh/material checks passed.
+- Preview opens and the WebGL2-unavailable fallback works. The available browser lacks WebGL2, so rendered appearance, live GLB loading, GPU memory and frame rate are **not visually/performance validated**. No FPS target is claimed.
+
+## Following stages
+
+2. Review this stage on a WebGL2-capable device; tune environment lighting, reflections and contact shadows using before/after views.
+3. Author equipment-specific GPU rack/server and optical patch/ODF models, preserving individual component IDs, moving parts and cable-only inspection.
+4. Extend equipment-specific models to cooling plant and exterior facilities; assess full tour and mobile performance.
+
+Stage 1 does not complete those later stages.
+
+## Zone-by-zone upgrade: Utility Yard (2026-12-03 KST)
+
+Implemented on the existing review branch; not merged into production.
+
+| Equipment | Authored Blender geometry | Existing behavior retained |
+| --- | --- | --- |
+| Transformer A/B | Rounded oil vessel, folded radiator fins, ceramic insulator sheds, brass terminals | Asset IDs, dimensions, position, nameplates, simulation |
+| Switchgear | Rounded metalclad shell, hinges, lower ventilation louvers | Five feeder faces, metering, LEDs, labels |
+| Generator | Rounded acoustic enclosure, angled louvers, panel seams, service latch, isolation pads | Radiator tower, exhaust, labels, state |
+| ATS | Rounded cabinet, hinges, side ventilation | Source faces, transfer handle, controller and LEDs |
+| Fuel tank | Rolled vessel, weld beads, manway bolts, platform handrail | Platform, stack, animated plume and label |
+
+Assets: `assets/blender/utility/` contains five compressed Blender sources, five uncompressed GLBs and a size manifest. The two transformers share one cached source. `scripts/build-utility-yard.py` recreates all five. Geometry uses normalized x/height/depth coordinates; the host applies equipment dimensions. Only high LOD is replaced. Medium and far LOD remain procedural.
+
+`model-review.png` is a Blender Workbench **replacement-geometry-only** review image. It excludes existing labels, controls, exhaust assemblies and the actual Three.js scene; it is not a screenshot of the finished browser tour.
+
+Validation: 17 lifecycle/render-policy/picking/material tests and 5 actual GLB geometry tests passed (22 total). All five GLBs have finite bounded positions and at most five meshes each. Blender rendered the replacement geometry for inspection. Browser appearance, actual WebGL2 model loading and FPS remain unverified in this environment; no full-zone photorealism or FPS claim is made.
+
+Next zone: Cooling Plant (cooling towers, chiller, water storage, pumps/HX and CDU). Following order: Gray Zone → Data Hall → Network/MMR → NOC/Safety → Campus exterior. Utility Yard still needs final browser visual/performance review before release.
+
+## Zone-by-zone upgrade: Cooling Plant (2026-12-03 KST)
+
+| Equipment | Blender replacement and supplemental detail | Preserved host elements |
+| --- | --- | --- |
+| Cooling towers A/B | Rounded fill enclosure, folded louvers, open concentric fan guard, corner columns | Basin, fan blades/housing, drift eliminators, inlet/outlet |
+| Chiller | Rounded chassis, fine condenser fins, compressor cases/seams, flanges, isolation mounts | Opaque coil backing, rear HMI/7.2°C panel, pipes and top fan symbols |
+| Water tank | Rolled insulated shell, circular cladding straps, inspection cover/bolts, vertical seams | Foundation, dome, ladder, level gauge, status panel and supply/return pipes |
+| Pump/HX | Rounded exchanger frame, fine plate edges, pump volutes, motor cooling ribs, flange rings | Existing motor blocks and layout |
+| CDU | Rounded cabinet, side louvers, hinges, pipe couplings and service handles | Service door, controls, labels, manifold and indicators |
+
+Five GLBs, compressed `.blend` sources, a file-size manifest and reproducible `scripts/build-cooling-plant.py` are included. Cooling replacements apply only to `zone === 'cooling'`; Gray Zone CDU remains unchanged. New assets attach after successful load, then hide the replaced static meshes. Failed loads preserve the complete original equipment. Near/high LOD only; original medium/far LOD retained.
+
+Validation: all 29 relevant Node tests passed (lifecycle, zone scoping, failure fallback, picking, render policy, materials, and all 10 actual Utility/Cooling GLBs). JavaScript syntax and diff whitespace checks passed. Blender Workbench review image shows only replacement geometry, without retained host assemblies/labels; it is not a browser screenshot. Actual WebGL2 appearance and FPS remain unverified.
+
+Release: publish Utility Yard and Cooling Plant together to the default GitHub branch as requested. Keep the existing default engine; use `LS_Datacenter_3D.html?engine=three`, select Cooling Plant, approach equipment or select it, and set quality High. Next zone: Gray Zone.

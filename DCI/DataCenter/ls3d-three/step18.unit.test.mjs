@@ -46,7 +46,7 @@ test('adaptive render quality reacts only after sustained bad frames',()=>{
   assert.equal(perf.summary().degraded,true);
   assert.ok(perf.settings({width:1200,quality:'medium',devicePixelRatio:2}).dpr<.9);
   assert.equal(perf.settings({width:390,quality:'medium',devicePixelRatio:3}).mobile,true);
-  assert.equal(perf.settings({width:390,quality:'high',devicePixelRatio:3}).dpr,1.3);
+  assert.equal(perf.settings({width:390,quality:'high',devicePixelRatio:3}).dpr,1.5);
   for(let i=0;i<260;i++)perf.sample(.014);
   assert.equal(perf.summary().degraded,false);
   assert.equal(perf.settings({width:390,quality:'medium',devicePixelRatio:3}).dpr,1);
@@ -55,7 +55,7 @@ test('adaptive render quality reacts only after sustained bad frames',()=>{
 test('render quality accepts bounded fractional dpr on low-density screens',()=>{
   const perf=createViewportPolicy();
   assert.equal(perf.settings({width:390,quality:'low',devicePixelRatio:3}).dpr,.8);
-  assert.equal(perf.settings({width:1200,quality:'high',devicePixelRatio:2}).dpr,1.55);
+  assert.equal(perf.settings({width:1200,quality:'high',devicePixelRatio:2}).dpr,2);
   assert.equal(perf.settings({width:1200,quality:'medium',devicePixelRatio:.75}).dpr,.75);
   perf.sample(NaN);perf.sample(-3);perf.sample(30);
   assert.equal(perf.summary().sampleCount,0);

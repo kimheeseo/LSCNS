@@ -1,4 +1,4 @@
-// Authored in Blender; supplemental hardware never replaces interactive parts.
+// Blender static shells/detail preserve all existing interactive parts.
 const supported = new Set(['ups', 'switchgear', 'ats', 'pdu']);
 // Replace static shells only after a complete GLB load. Operational labels,
 // status LEDs, transfer handle and smoke retain the original host ownership.
@@ -9,7 +9,15 @@ const utilityParts = {
   ats: /^equipment-part:ats-cabinet$/,
   'fuel-tank': /^equipment-part:fuel-cyl-tank$/
 };
+const coolingParts={
+  'cooling-tower': /^(equipment-part:(tower-filled-media|fan-protective-grille)$|equipment-instance:louver-blades-)/,
+  chiller: /^(equipment-part:(chiller-chassis|compressor-can-)|equipment-instance:condenser-coil-fins$)/,
+  'water-tank': /^equipment-part:(water-tank-insulated-shell$|water-tank-band-|water-tank-manhole$)/,
+  'pump-hx': /^(equipment-part:(heat-exchanger-frame$|circulation-pump-)|equipment-instance:heat-exchanger-plates$)/,
+  cdu: /^equipment-part:cdu-case$/
+};
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='cooling' && coolingParts[kind])return 'cooling/'+kind;
   if(asset.zone==='utility' && utilityParts[kind])return 'utility/'+kind;
   return supported.has(kind)?'cabinet-detail':null;
 }
@@ -47,8 +55,9 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      if(asset.zone==='utility' && utilityParts[kind])parent.traverse(object=>{
-        if(utilityParts[kind].test(object.name))object.visible=false;
+      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:null;
+      if(replaced)parent.traverse(object=>{
+        if(replaced.test(object.name))object.visible=false;
       });
       parent.add(detail);diagnostic.attached++;
     });

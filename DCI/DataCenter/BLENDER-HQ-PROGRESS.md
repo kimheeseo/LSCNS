@@ -48,3 +48,19 @@ Assets: `assets/blender/utility/` contains five compressed Blender sources, five
 Validation: 17 lifecycle/render-policy/picking/material tests and 5 actual GLB geometry tests passed (22 total). All five GLBs have finite bounded positions and at most five meshes each. Blender rendered the replacement geometry for inspection. Browser appearance, actual WebGL2 model loading and FPS remain unverified in this environment; no full-zone photorealism or FPS claim is made.
 
 Next zone: Cooling Plant (cooling towers, chiller, water storage, pumps/HX and CDU). Following order: Gray Zone → Data Hall → Network/MMR → NOC/Safety → Campus exterior. Utility Yard still needs final browser visual/performance review before release.
+
+## Zone-by-zone upgrade: Cooling Plant (2026-12-03 KST)
+
+| Equipment | Blender replacement and supplemental detail | Preserved host elements |
+| --- | --- | --- |
+| Cooling towers A/B | Rounded fill enclosure, folded louvers, open concentric fan guard, corner columns | Basin, fan blades/housing, drift eliminators, inlet/outlet |
+| Chiller | Rounded chassis, fine condenser fins, compressor cases/seams, flanges, isolation mounts | Opaque coil backing, rear HMI/7.2°C panel, pipes and top fan symbols |
+| Water tank | Rolled insulated shell, circular cladding straps, inspection cover/bolts, vertical seams | Foundation, dome, ladder, level gauge, status panel and supply/return pipes |
+| Pump/HX | Rounded exchanger frame, fine plate edges, pump volutes, motor cooling ribs, flange rings | Existing motor blocks and layout |
+| CDU | Rounded cabinet, side louvers, hinges, pipe couplings and service handles | Service door, controls, labels, manifold and indicators |
+
+Five GLBs, compressed `.blend` sources, a file-size manifest and reproducible `scripts/build-cooling-plant.py` are included. Cooling replacements apply only to `zone === 'cooling'`; Gray Zone CDU remains unchanged. New assets attach after successful load, then hide the replaced static meshes. Failed loads preserve the complete original equipment. Near/high LOD only; original medium/far LOD retained.
+
+Validation: all 29 relevant Node tests passed (lifecycle, zone scoping, failure fallback, picking, render policy, materials, and all 10 actual Utility/Cooling GLBs). JavaScript syntax and diff whitespace checks passed. Blender Workbench review image shows only replacement geometry, without retained host assemblies/labels; it is not a browser screenshot. Actual WebGL2 appearance and FPS remain unverified.
+
+Release: publish Utility Yard and Cooling Plant together to the default GitHub branch as requested. Keep the existing default engine; use `LS_Datacenter_3D.html?engine=three`, select Cooling Plant, approach equipment or select it, and set quality High. Next zone: Gray Zone.

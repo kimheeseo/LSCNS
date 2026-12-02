@@ -52,3 +52,21 @@ test('one failed utility model does not prevent another equipment model loading'
   kit.attach(b.high,{id:'ats',zone:'utility',w:4,h:3,d:3},'ats');await flush();
   assert.equal(calls,2);assert.equal(a.high.children.length,0);assert.equal(b.high.children.length,1);kit.dispose();
 });
+test('cooling models are scoped to Cooling Plant and retain blades, HMI and pipework',async()=>{
+ const {blenderModelFor}=await import('./blender-detail.mjs');
+ for(const kind of ['cooling-tower','chiller','water-tank','pump-hx','cdu'])
+  assert.equal(blenderModelFor({zone:'cooling'},kind),'cooling/'+kind);
+ assert.equal(blenderModelFor({zone:'gray'},'cdu'),null);
+ const a=fixture(),shell=new THREE.Group(),fan=new THREE.Group(),pipe=new THREE.Group();
+ shell.name='equipment-part:tower-filled-media';fan.name='equipment-instance:fan-blades';pipe.name='equipment-part:tower-hot-water-inlet';
+ a.high.add(shell,fan,pipe);
+ const kit=createBlenderDetail(THREE,{load:async()=>({scene:new THREE.Group()})});
+ kit.attach(a.high,{id:'tower-a',zone:'cooling',w:7,h:8,d:7},'cooling-tower');await flush();
+ assert.equal(shell.visible,false);assert.equal(fan.visible,true);assert.equal(pipe.visible,true);kit.dispose();
+});
+test('failed cooling GLB keeps the original shell visible',async()=>{
+ const a=fixture(),shell=new THREE.Group();shell.name='equipment-part:chiller-chassis';a.high.add(shell);
+ const kit=createBlenderDetail(THREE,{load:async()=>{throw Error('missing');}});
+ kit.attach(a.high,{id:'chiller',zone:'cooling',w:5,h:4,d:5},'chiller');await flush();
+ assert.equal(shell.visible,true);kit.dispose();
+});

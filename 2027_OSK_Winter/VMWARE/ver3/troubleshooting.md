@@ -1,0 +1,16 @@
+# TEST 1–3 실험 환경 장애 및 복구 이력
+
+## 관측된 문제
+- TEST 1 복구 시 일반 콘솔 응답 지연 및 빈 화면. Auxiliary console에서 `vtysh`로 FRR 접근 성공. 이전 `watchfrr Thread Starvation` 경고 및 관리 요청 timeout 관측.
+- TEST 3 최초 시험: PC1에서 4개 목적지 모두 초반 2회 timeout 후 응답. 원인은 확정하지 않았다.
+- 장시간 단선 상태 유지 중 PC1, PC2, PC3의 게이트웨이 통신 실패. Leaf-1 eth2는 UP/LOWER_UP 및 10.1.1.1/30, PC1 IP/GW 정상. PC1 ARP 비어 있음, Leaf-1 `ip neigh` eth2/eth3 FAILED. Leaf-1→PC1 0/34, PC2 0/5, Spin-2 5/5(평균 0.207 ms).
+- Windows→GNS3 VM ICMP 4/4, HTTP `/v2/version` 정상(2.2.61). 이는 관리 경로 정상의 증거이며 UDP 데이터 경로 정상의 증거는 아니다.
+
+## 복구
+- VPCS 설정 `save`, 해당 VPCS Stop→Start. PC1/PC2 재시작 후 게이트웨이 및 내부 통신 복구; 이후 PC3/PC5/PC7 게이트웨이 정상 확인. 모든 VPCS에 대한 재시작 여부를 독립적으로 확인한 것은 아님.
+- 실험 대상 uplink 두 개는 Suspend 유지, FRR 설정은 변경하지 않았다. Leaf-1에는 Spin-2 경로가 계속 관측됨. 최종 6개 대표 PC 쌍 30/30 성공.
+- 이후 두 uplink Resume, Leaf-1/2 BGP Established 2/2 및 각 6 prefixes 수신. 대표 ECMP 2개 관측; 두 Leaf에서 `write memory` [OK].
+- Leaf-2 정상화 중 watchfrr `Thread Starvation` (timer r=-6.740, scheduled to pop greater than 4s ago) 추가 관측. CPU/스케줄링/가상 네트워크 원인은 가설이며 확정하지 않음.
+
+## 해석 및 후속 검증
+VPCS 관련 장애와 트렁크 장애를 분리 기록한다. 초기 시험, 장애 발생, 복구 후 최종 시험을 합산하지 않는다. 장애 감지/복구 시간은 정확한 차단·복구 타임스탬프가 없어 측정하지 않았다. 다음 실험에서는 동일 부하 조건, 사전 게이트웨이 검사, ARP 상태, CPU/메모리, 캡처와 타임스탬프, 반복 시험을 포함한다. 정확한 근본 원인과 재현성은 추가 확인 대상이다.

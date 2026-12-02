@@ -1,0 +1,39 @@
+test,phase,source,destination,sent,echo_replies,loss_pct,mean_success_rtt_ms,successful_rtt_samples_ms,notes
+T1,baseline,PC1,PC7,5,5,0.0,1.5146,1.681;1.571;1.107;1.899;1.315,
+T1,continuous_observed,PC1,PC7,71,71,0.0,,,Displayed seq 1–71 replied; cut timestamp unavailable; not a complete time-series.
+T1,post_convergence,PC1,PC7,5,5,0.0,1.8614,3.184;1.733;1.588;1.416;1.386,
+T1,resume_neighbor,Leaf-1,Spine-1,27,27,0.0,0.208,,Reported mean 0.208 ms; raw samples unavailable.
+T2,initial,PC1,PC2,5,5,0.0,3.0376,1.233;9.766;1.495;1.219;1.475,
+T2,initial,PC1,PC3,5,0,100.0,,,ICMP network unreachable or timeout; no Echo Reply.
+T2,initial,PC1,PC5,5,0,100.0,,,ICMP network unreachable or timeout; no Echo Reply.
+T2,initial,PC1,PC7,5,0,100.0,,,ICMP network unreachable or timeout; no Echo Reply.
+T2,initial,PC3,PC5,5,5,0.0,2.141,3.315;1.372;3.155;1.553;1.31,
+T2,initial,PC3,PC7,5,3,40.0,1.410333,1.447;1.369;1.415,First two timeouts; reason unknown.
+T2,initial,PC5,PC7,5,5,0.0,1.4684,2.045;1.394;1.197;1.344;1.362,
+T2,retest,PC3,PC7,5,5,0.0,1.9042,2.045;2.428;1.372;1.753;1.923,
+T2,router_diagnostic,Leaf-1,PC7,702,0,100.0,,,Start and cut timestamps unknown; +18 errors; do not use as convergence measurement.
+T2,router_diagnostic,Leaf-1,PC2,22,22,0.0,0.746,,Reported mean 0.746 ms.
+T3,baseline,PC1,PC7,5,5,0.0,1.5144,1.256;1.512;1.256;1.843;1.705,
+T3,initial,PC1,PC2,5,3,40.0,1.464,1.995;1.131;1.266,First two timeouts; reason unknown.
+T3,initial,PC1,PC3,5,3,40.0,1.608667,1.549;1.559;1.718,First two timeouts; reason unknown.
+T3,initial,PC1,PC5,5,3,40.0,1.654,1.423;1.73;1.809,First two timeouts; reason unknown.
+T3,initial,PC1,PC7,5,3,40.0,1.670667,1.464;1.409;2.139,First two timeouts; reason unknown.
+T3,initial,PC3,PC5,5,5,0.0,1.5502,1.724;2.135;1.276;1.328;1.288,
+T3,initial,PC3,PC7,5,5,0.0,1.3378,1.362;1.274;1.423;1.274;1.356,
+T3,initial,PC5,PC7,5,5,0.0,1.2652,1.252;1.01;1.183;1.508;1.373,
+T3,final_after_vpcs_recovery,PC1,PC3,5,5,0.0,1.4796,1.764;1.157;1.91;1.267;1.3,Both trial uplinks still suspended; after VPCS recovery.
+T3,final_after_vpcs_recovery,PC1,PC5,5,5,0.0,1.4232,1.409;1.014;1.369;2.063;1.261,Both trial uplinks still suspended; after VPCS recovery.
+T3,final_after_vpcs_recovery,PC1,PC7,5,5,0.0,1.2054,1.56;1.086;1.187;1.067;1.127,Both trial uplinks still suspended; after VPCS recovery.
+T3,final_after_vpcs_recovery,PC3,PC5,5,5,0.0,1.3824,1.358;1.511;1.6;1.225;1.218,Both trial uplinks still suspended; after VPCS recovery.
+T3,final_after_vpcs_recovery,PC3,PC7,5,5,0.0,1.1854,1.262;1.105;1.227;1.108;1.225,Both trial uplinks still suspended; after VPCS recovery.
+T3,final_after_vpcs_recovery,PC5,PC7,5,5,0.0,1.277,1.007;1.453;1.708;1.082;1.135,Both trial uplinks still suspended; after VPCS recovery.
+T3,incident,Leaf-1,PC1,34,0,100.0,,,ARP FAILED; +24 errors.
+T3,incident,Leaf-1,PC2,5,0,100.0,,,ARP FAILED.
+T3,incident,Leaf-1,Spin-2,5,5,0.0,0.207,0.216;0.174;0.259;0.19;0.196,
+T3,recovery,PC1,Gateway,5,5,0.0,0.8304,0.93;0.724;0.929;0.764;0.805,
+T3,recovery,PC2,Gateway,5,5,0.0,0.6056,0.811;0.554;0.541;0.567;0.555,
+T3,recovery,PC3,Gateway,5,5,0.0,0.714,0.777;0.7;0.817;0.566;0.71,
+T3,recovery,PC3,PC1,5,5,0.0,1.0758,1.362;0.909;1.084;0.956;1.068,
+T3,recovery,PC5,Gateway,5,5,0.0,0.7406,1.231;0.514;0.626;0.631;0.701,
+T3,recovery,PC7,Gateway,5,5,0.0,0.859,1.492;0.515;0.672;0.618;0.998,
+T3,resume_neighbor,Leaf-1,Spine-1,7,7,0.0,0.303,,Reported mean 0.303 ms; rounded console samples not used.

@@ -1,7 +1,7 @@
 # GNS3 / VMware 기반 Leaf-Spine 데이터센터 연구
 
-**최신 실습 버전:** v0.2.0 (ver2) · **정리일:** 2026-12-02 (KST)  
-**현재 상태:** 기본 토폴로지 구축 및 정상 상태의 IPv4/eBGP/ECMP, PC1 기준 통신 검증 완료.
+**최신 실습 버전:** v0.3.0-test3 (ver3 중간본) · **정리일:** 2026-12-03 (KST)  
+**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–3 단선 시험 완료. TEST 4–6 미수행.
 
 ## 1. 연구 목적
 
@@ -13,6 +13,8 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 |---|---|---|---|
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
+
+| **ver3 (v0.3.0-test3)** | 12F 단일 / 24F 집중형·분산형 단선 검증 (중간본) | [ver3 README](ver3/readme.md) | [프로젝트](ver3/v0.3.0-test3.gns3project) |
 
 [전체 변경 이력](CHANGELOG.md)
 
@@ -67,7 +69,25 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 
 상세 자료: [IP 주소](ver2/ip_address.csv) · [BGP](ver2/bgp_validation.csv) · [ECMP](ver2/ecmp_validation.csv) · [Ping 원시값](ver2/ping_results.csv) · [시험 화면](ver2/images/v0.2.0/).
 
-## 5. 폴더 구성 및 재현
+## 5. Ver3 주요 결과 (TEST 1–3)
+
+| 시험 | 차단 uplink | 잔존 uplink | 대표 Leaf 쌍 도달 가능성 |
+|---|---:|---:|---:|
+| 12F 단일 | 1 | 7/8 | 100% (이론, 대표 구간 검증) |
+| 24F Leaf 집중형 | 2 | 6/8 | 50% (3/6 실측) |
+| 24F Leaf 분산형 | 2 | 6/8 | 100% (6/6 실측) |
+
+![24F 집중형 실제 장애 화면](ver3/images/test2_concentrated.webp)
+
+![24F 분산형 실제 장애 화면](ver3/images/test3_distributed.webp)
+
+![Leaf 쌍 연결성 비교](ver3/images/reachability_comparison.svg)
+
+TEST 3 최종 재시험 30/30, 평균 RTT 1.3255 ms. 중간에 VPCS 통신 장애 및 watchfrr 경고가 관측되었고 VPCS 복구 후 재시험하였다. 명목 용량은 링크 수 기반 가정이며 실제 400GbE 처리량이나 광학 성능을 측정하지 않았다. 정확한 장애 수렴 시간도 미측정이다.
+
+상세 자료: [ver3 README](ver3/readme.md) · [실험 결과](ver3/ping_results.csv) · [장애 시나리오](ver3/failure_scenarios.csv) · [장애 복구](ver3/troubleshooting.md).
+
+## 6. 폴더 구성 및 재현
 
 ```text
 VMWARE/
@@ -79,7 +99,7 @@ VMWARE/
 │   ├── environment.json
 │   ├── link_mapping.csv
 │   └── topology.webp
-└── ver2/
+├── ver2/
     ├── readme.md
     ├── DCI_Leaf_Spine_MPO_v0.2.0.gns3project
     ├── environment.json
@@ -90,22 +110,32 @@ VMWARE/
     ├── ecmp_validation.csv
     ├── ping_results.csv
     └── images/v0.2.0/
+└── ver3/
+    ├── readme.md
+    ├── v0.3.0-test3.gns3project
+    ├── environment.json
+    ├── failure_scenarios.csv
+    ├── ping_results.csv
+    ├── bgp_validation.csv
+    ├── connectivity_matrix.csv
+    ├── troubleshooting.md
+    └── images/
 ```
 
-GNS3에서 File → Import portable project로 원하는 버전을 불러온다. 동일한 GNS3 VM 및 FRR 이미지가 필요하며, 실행 절차와 기동 오류 복구 방법은 각 버전 README에 기록한다. ver1은 초기 보존본, ver2는 이후 장애 시험의 기준 모델로 사용한다. 두 원본 프로젝트는 경로만 변경하고 바이너리 내용은 유지한다.
+GNS3에서 File → Import portable project로 원하는 버전을 불러온다. 동일한 GNS3 VM 및 FRR 이미지가 필요하며, 실행 절차와 기동 오류 복구 방법은 각 버전 README에 기록한다. ver1은 초기 보존본, ver2는 이후 장애 시험의 기준 모델로 사용한다. Ver1·Ver2는 기존 상태 그대로 유지하며 Ver3도 첨부 프로젝트 원본 바이너리를 보존한다.
 
-## 6. 다음 연구 단계
+## 7. 다음 연구 단계
 
 | 버전 | 계획 | 상태 |
 |---|---|---|
 | v0.1.0 | 토폴로지 구축 | 완료 |
 | v0.2.0 | IPv4/BGP/ECMP/PC1 통신 | 완료 (범위 제한) |
-| v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | 다음 |
+| v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–3 완료, TEST 4–6 및 반복 검증 예정 |
 | v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 예정 |
 | v0.5.0 | 광손실, 트레이 수용량, 굽힘반경 | 예정 |
 | v0.6.0 | SOCA-swap / GA / NSGA-II 비교 | 예정 |
 | v0.7.0 | 대규모 데이터센터 및 반복 실험 | 예정 |
 
-## 7. 연구 한계
+## 8. 연구 한계
 
-GNS3는 논리 네트워크 에뮬레이션이다. RTT는 가상 환경 관측값으로 실제 400GbE 광전송 지연이나 처리량을 나타내지 않는다. 전체 28개 서버 쌍, 재시작/재가져오기, 장애 복구 시간, 실제 광학 특성은 아직 검증하지 않았다. 물리적 장애 그룹(SRLG)은 별도 모델로 논리 링크 장애에 매핑할 예정이다. FRR 기동 및 watchfrr 경고가 있었으므로 재시작 검증을 먼저 수행한다.
+GNS3는 논리 네트워크 에뮬레이션이다. RTT는 가상 환경 관측값으로 실제 400GbE 광전송 지연이나 처리량을 나타내지 않는다. 전체 28개 서버 쌍, 프로젝트 재가져오기 및 반복 재현, 정확한 장애 복구 시간, 실제 광학 특성은 아직 검증하지 않았다. Ver3는 지정된 SRLG 시나리오를 수동 Suspend로 매핑한 기초 시험이다. VPCS 추가 장애와 watchfrr 경고의 근본 원인은 미확인이다.

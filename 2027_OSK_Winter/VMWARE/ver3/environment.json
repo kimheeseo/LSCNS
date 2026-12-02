@@ -1,0 +1,27 @@
+{
+  "version": "v0.3.0-test3",
+  "status": "partial_ver3_tests_1_to_3",
+  "project_file": "v0.3.0-test3.gns3project",
+  "sha256": "5af67cdbc816d998de21784a3ef4abcc1decfe72b5f39290a1bbbdd4418f3c67",
+  "bytes": 223046,
+  "gns3": "2.2.61",
+  "frr": "10.3",
+  "docker_image": "gns3/frr:latest",
+  "host": "Windows / VMware Workstation",
+  "nodes": 14,
+  "spines": 2,
+  "leaves": 4,
+  "vpcs": 8,
+  "links": 16,
+  "uplinks": 8,
+  "suspended_links_in_export": 0,
+  "current_node_saved_configs": {
+    "frr": 6,
+    "vpcs": 8
+  },
+  "archive_additional_entries": "Historical node directories also present; original untouched.",
+  "bgp_observed_hold_s": 180,
+  "bgp_observed_keepalive_s": 60,
+  "model_assumed_uplink_gbps": 400,
+  "validation": "ZIP CRC and active topology/config entries checked; runtime re-import not performed"
+}

@@ -1,0 +1,15 @@
+test,phase,device,spine1_state,spine1_prefixes,spine2_state,spine2_prefixes,rib_entries,next_hop_to_10.1.4.0_30,notes
+T1,post_convergence,Leaf-1,not_established,,Established,6,,10.0.2.1,Route observed; state not in same snapshot
+T1,restored,Leaf-1,Established,6,Established,6,15,,ECMP verified later
+T2,before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,
+T2,before_hold_expiry,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,Traffic already failing
+T2,post_convergence,Leaf-1,Active,0,Active,0,3,,Network not in table; Spine-1 Hold Timer Expired
+T2,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,
+T3,before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,
+T3,before,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,
+T3,post_convergence,Leaf-1,Active,0,Established,6,15,,Hold Timer Expired; route observed later
+T3,post_convergence,Leaf-2,Active,0,Established,6,15,10.0.2.5,Hold Timer Expired
+T3,long_hold,Leaf-1,Connect,0,Established,6,15,10.0.2.1,Route age 07:08:29; not proof of continuous data connectivity
+T3,restore_intermediate,Leaf-1,Established,4,Established,6,15,10.0.1.1;10.0.2.1,
+T3,restored,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,write memory OK
+T3,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,Route observed at intermediate stage; final prefixes 6/6; write memory OK

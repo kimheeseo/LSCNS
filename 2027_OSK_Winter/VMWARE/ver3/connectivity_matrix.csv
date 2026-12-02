@@ -1,0 +1,7 @@
+leaf_a,leaf_b,source,destination,T2_initial_replies_of_5,T2_retest_replies_of_5,T2_reachable,T3_initial_replies_of_5,T3_final_replies_of_5,T3_reachable
+Leaf-1,Leaf-2,PC1,PC3,0,,0,3,5,1
+Leaf-1,Leaf-3,PC1,PC5,0,,0,3,5,1
+Leaf-1,Leaf-4,PC1,PC7,0,,0,3,5,1
+Leaf-2,Leaf-3,PC3,PC5,5,,1,5,5,1
+Leaf-2,Leaf-4,PC3,PC7,3,5,1,5,5,1
+Leaf-3,Leaf-4,PC5,PC7,5,,1,5,5,1

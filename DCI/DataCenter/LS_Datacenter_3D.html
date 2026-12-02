@@ -1010,7 +1010,7 @@ addLog('INFO','캠퍼스 시뮬레이션 세션 시작 · 모든 값은 교육·
 updateNote();compare();updateMarkers();
 Object.assign(window.__LS3D_TEST__,{scenarioDefs:configs,compareValue:compareValue,addEventLog:addLog,scenarioElapsed:function(){return Math.max(0,simTime-scenarioStart)},get redundancy(){return redundancy},set redundancy(v){redundancy=v},get samples(){return samples},get logs(){return logs},get currentStage(){return currentStage()},get currentMetrics(){return metrics()},refreshTimeAxisCompare:compare});Object.defineProperty(window.__LS3D_TEST__,'scenario',{configurable:true,get:function(){return scenario}});
 })();
-</script><script src="./visitor-tour-policy.js?v=20261029-tour-gate-v1"></script><script src="./server-room-geometry.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Extensions.js?v=20261102-remove-2d-tour-v1"></script><script src="./LS_Datacenter_3D_Phase2A.js?v=20261031-navigation-v1"></script><script src="./LS_Datacenter_3D_Phase2B.js?v=20261011-462-phase4"></script><script src="./phase7-bom-engine.js?v=20261011-phase7-hardening"></script><script src="./phase7-compatibility.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Phase6.js?v=20261026-hall-ui"></script><script src="./LS_Datacenter_3D_Phase7.js?v=20261026-hall-ui"></script><script>
+</script><script src="./visitor-tour-policy.js?v=20261029-tour-gate-v1"></script><script src="./server-room-geometry.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Extensions.js?v=20261202-no-start-guide-v1"></script><script src="./LS_Datacenter_3D_Phase2A.js?v=20261031-navigation-v1"></script><script src="./LS_Datacenter_3D_Phase2B.js?v=20261011-462-phase4"></script><script src="./phase7-bom-engine.js?v=20261011-phase7-hardening"></script><script src="./phase7-compatibility.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Phase6.js?v=20261026-hall-ui"></script><script src="./LS_Datacenter_3D_Phase7.js?v=20261026-hall-ui"></script><script>
 /* Visitor tour: educational simulation; no identity/biometric collection. */
 (function(){
 'use strict';
@@ -1430,8 +1430,7 @@ function init(){
  document.getElementById('ls3dStartScenarios')?.addEventListener('click',()=>{try{localStorage.setItem(FIRST_KEY,'done')}catch(e){}guide.classList.remove('open');begin()});
  document.getElementById('ls3dOpenFiber')?.addEventListener('click',()=>{try{localStorage.setItem(FIRST_KEY,'done')}catch(e){}guide.classList.remove('open');window.__LS3D_TEST__?.setZone?.('network');const fiberButton=document.querySelector('[data-flow="fiber"]');if(fiberButton&&!fiberButton.classList.contains('active'))fiberButton.click();document.getElementById('optOpen')?.click()});
  for(const id of ['tourClose','tourSkip','tourNext'])document.getElementById(id)?.addEventListener('click',()=>{try{localStorage.setItem(FIRST_KEY,'done')}catch(e){}},{once:false});
- let firstSeen=false;try{firstSeen=localStorage.getItem(FIRST_KEY)==='done'}catch(e){}
- if(!firstSeen){guide.classList.add('open');document.getElementById('tourStepTitle').textContent='3D 데이터센터 가이드 시작';document.getElementById('tourStepBody').textContent='추천 경로를 따라 전력·냉각·네트워크 구역을 둘러보고, 입력 가정과 광 링크 장애 영향을 확인할 수 있습니다.';document.getElementById('tourCount').textContent='첫 방문 안내 · 3가지 시작 방법';document.getElementById('tourTip').textContent='8구역 자동 투어 또는 추천 장애 시나리오 자동 재생을 선택하세요.'}
+ // Do not auto-open onboarding. The top Guide button remains available.
 }
 document.addEventListener('DOMContentLoaded',init,{once:true});
 })();

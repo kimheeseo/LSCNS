@@ -1179,10 +1179,13 @@ const upsView=index===3&&a.id==='ups-a';
    tourFocus=stagingView?'staging':'ups';
    const rect=el('viewport').getBoundingClientRect(),aspect=Math.max(.45,rect.width/Math.max(1,rect.height));
    const tan=Math.tan(Math.PI/8),fit=Math.max(a.h/(2*tan),a.w/(2*tan*aspect));
-   const distance=stagingView?Math.max(6.8,fit*1.12+a.d*.28):Math.max(10.5,fit*1.38+a.d*.5);
-   tourOrbit(a,0,stagingView?.12:.04,distance,[a.x,a.h*(stagingView?.48:.51),a.z+(stagingView?.20:0)]);
+   // Fit the complete UPS including the elevated caption (up to 1.32 h), not only its chassis.
+   // Leave room for viewport controls at both the top and bottom and side overlays.
+   const upsFit=Math.max((a.h*1.36)/(2*tan*.72),a.w*1.12/(2*tan*aspect*.70));
+   const distance=stagingView?Math.max(6.8,fit*1.12+a.d*.28):Math.max(14,upsFit+a.d*.55);
+   tourOrbit(a,0,stagingView?.12:.025,distance,[a.x,a.h*(stagingView?.48:.66),a.z+(stagingView?.20:0)]);
    el('sceneName').textContent=stagingView?'STAGING · 서버 설치 전 준비실':'UPS · Schneider Electric';
-   el('sceneInfo').textContent='정면 보기 · 휠 확대/축소 · 가운데/우클릭 드래그 상하좌우 이동';
+   el('sceneInfo').textContent=upsView?'Schneider Electric 로고 및 UPS 전체 정면 · 휠 확대/축소':'정면 보기 · 휠 확대/축소 · 가운데/우클릭 드래그 상하좌우 이동';
    el('cameraHint').textContent='좌클릭 회전 · 휠 확대/축소 · 가운데/우클릭 드래그 이동 · WASD 앞뒤/좌우 · Q/E 상하';
    el('visitorViewLabel').textContent='설비 자유 관찰 · 정면 시작';
    return;
@@ -1318,7 +1321,7 @@ if(new URLSearchParams(location.search).get('visitor')==='1'){start();if(new URL
 
 })();
 
-</script><script type="module" src="./ls3d-three/bootstrap.mjs?v=20261202-grayzone-v1"></script><script>
+</script><script type="module" src="./ls3d-three/bootstrap.mjs?v=20261202-ups-brand-v2"></script><script>
 (()=>{'use strict';
 const FIRST_KEY='ls3d-first-guide-v481';
 const css=document.createElement('style');

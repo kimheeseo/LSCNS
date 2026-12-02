@@ -6,7 +6,7 @@ import {isVisiblePickObject,describeEquipment} from './scene-inspection.mjs?v=20
 import { applyRackCamera, rackFocusActive } from './rack-camera-policy.mjs?v=20261115-free-camera-v7';
 import * as THREE from 'three';
 import { createArchitectureKit } from './architecture.mjs?v=20261115-aisle-labels-v8';
-import { createEquipmentFactory } from './equipment-factory.mjs?v=20261115-server-storage-v6';
+import { createEquipmentFactory } from './equipment-factory.mjs?v=20261202-ups-brand-v2';
 import { createNpcCharacterFactory } from './npc-characters.mjs?v=20261025-visitor-motion';
 import { createVisitorSecurity } from './visitor-security.mjs?v=20261025-visitor-checkin';
 import { createNpcNavigation } from './npc-navigation.mjs?v=20261015-step07';
@@ -1054,8 +1054,8 @@ export function createSceneAdapter(T, canvas) {
       'switchgear':['SWITCHGEAR','PROTECTION · DISTRIBUTION'],
       'ats':['ATS','UTILITY / GENERATOR TRANSFER'],
       'battery-a':['BATTERY BANK A','DC STRING · UPS BACKUP'],
-      'ups-a':['UPS A','ONLINE UPS · 500 kVA'],
-      'ups-b':['UPS B','STANDBY UPS · 500 kVA']
+      'ups-a':['UPS A · Schneider Electric','ONLINE UPS · 500 kVA'],
+      'ups-b':['UPS B · Schneider Electric','STANDBY UPS · 500 kVA']
     };
     const text=explicit[a.id];if(!text||typeof document==='undefined')return null;
     const c=document.createElement('canvas');c.width=640;c.height=150;
@@ -1069,6 +1069,7 @@ export function createSceneAdapter(T, canvas) {
     const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
     sprite.name='visitor-caption:'+a.id;sprite.scale.set(Math.max(3.8,a.w*.88),Math.max(.9,a.h*.23),1);
     sprite.position.set(0,a.h+Math.max(.55,a.h*.15),-a.d*.16);
+    if(a.type==='UPS'){sprite.scale.set(a.w*1.08,a.h*.18,1);sprite.position.set(0,a.h*1.23,-a.d*.16);}
     sprite.userData.noPick=true;return sprite;
   }
   function assetMesh(a) {

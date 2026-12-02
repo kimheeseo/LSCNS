@@ -13,7 +13,6 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 |---|---|---|---|
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
-
 | **ver3 (v0.3.0-test3)** | 12F 단일 / 24F 집중형·분산형 단선 검증 (중간본) | [ver3 README](ver3/readme.md) | [프로젝트](ver3/v0.3.0-test3.gns3project) |
 
 [전체 변경 이력](CHANGELOG.md)

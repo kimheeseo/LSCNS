@@ -117,7 +117,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     ctx.strokeStyle='#ffffff';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(292,270);ctx.lineTo(348,270);ctx.moveTo(320,242);ctx.lineTo(320,298);ctx.stroke();
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,transparent:true,depthWrite:false}));
-    mesh.name='equipment-schneider-logo:'+name;mesh.position.set(x,y,z);mesh.rotation.y=rotationY;root.add(mesh);return mesh;
+    mesh.name='equipment-schneider-logo:'+name;mesh.position.set(x,y,z);mesh.rotation.y=rotationY;mesh.material.toneMapped=false;mesh.material.side=THREE.FrontSide;mesh.userData.ownedTexture=texture;root.add(mesh);return mesh;
   }
   function statusPanel(root,name,title,value,x,y,z,w,h,rotationY=0){
     if(typeof document==='undefined')return null;
@@ -345,7 +345,9 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
           (i%2?-w*.36:w*.34),h*.18+Math.floor(i/2)*h*.056,front-.102]),w*.095,.014,.012,'#3c494c');
         // The service face points toward local -Z. Turn the textured panel
         // with that face so its wordmark reads normally after the Gray Zone rotation.
-        schneiderLogoPanel(root,'ups-front',-w*.08,h*.84,front-.090,w*.58,h*.18,Math.PI);
+        // Raise the white wordmark above the cabinet and keep its face readable from +Z in Gray Zone.
+        // The asset's PI world rotation turns the local -Z service face toward +Z.
+        schneiderLogoPanel(root,'ups-front',0,h*.94,front-.13,w*.72,h*.23,Math.PI);
         // White bypass section with a smaller operational HMI sits to the right, as on a modular UPS lineup.
         part(root,'ups-bypass-column',w*.43,h*.14,0,w*.10,h*.70,d*.76,'#f1f3f2',.50,.30);
         part(root,'ups-bypass-hmi',w*.43,h*.55,front-.39,w*.068,h*.10,.018,'#6ed0df',.06,.16);

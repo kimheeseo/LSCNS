@@ -260,7 +260,7 @@ const baseResponseScenario=scenarioApply;
 scenarioApply=function(id){baseResponseScenario(id);if(id==='normal'){responseDispatch=null}else startResponse()};
 T.scenarioApply=scenarioApply;
 if(!T.gl){const f=document.createElement('div');f.className='ux-fallback';f.setAttribute('role','status');f.innerHTML='<strong>3D 그래픽을 사용할 수 없습니다</strong><p>브라우저의 WebGL 지원 여부와 그래픽 가속 설정을 확인한 후 페이지를 새로고침하세요.</p>';document.getElementById('viewport').append(f)}
-layout();try{if(!localStorage.getItem('ls3d-tour-v45'))openTour()}catch(e){openTour()}
+layout(); // Startup guide is opt-in via the Guide button, never opened automatically.
 
 function syncTopology(){
  const keep=TOPOLOGY_BASE_NODES.filter(n=>c.topology!=='fat-tree'||!['spA','spB'].includes(n.id));

@@ -52,7 +52,7 @@ export function createRackComponentKit(THREE,{cube}){
   if(typeof document==='undefined')return null;
   const t=asset.type||'',spine=t==='Spine',leaf=t==='Leaf',tor=t==='Top-of-Rack switch',gpu=/gpu/i.test(t),storage=/storage/i.test(t),compute=/compute/i.test(t);
   const which=/[- ]b$/i.test(asset.id)?'B':'A';
-  const title=tor?'NETWORK RACK':spine?'SPINE '+which:leaf?'LEAF '+which:gpu?'GPU SERVER RACK':storage?'STORAGE RACK':compute?'COMPUTE RACK':t==='Core'?'CORE ROUTER':t==='MMR rack'?'MMR RACK':t==='Co-location rack'?'CLIENT RACK':'SERVER RACK';
+  const title=asset.zone==='network'?(asset.name||({MMR:'MMR',ODF:'ODF',Core:'CORE ROUTER',Spine:'SPINE '+which,Leaf:'LEAF '+which}[t])||t).toUpperCase():tor?'NETWORK RACK':spine?'SPINE '+which:leaf?'LEAF '+which:gpu?'GPU SERVER RACK':storage?'STORAGE RACK':compute?'COMPUTE RACK':t==='Core'?'CORE ROUTER':t==='MMR rack'?'MMR RACK':t==='Co-location rack'?'CLIENT RACK':'SERVER RACK';
   const subtitle=tor?'PATCH · CABLE MANAGER · SPINE':gpu?'LEAF A/B (ToR) · GPU SERVERS':storage?'STORAGE SERVERS · DRIVE BAYS':compute?'COMPUTE SERVERS · NIC':spine?'NETWORK FABRIC / AGGREGATION':leaf?'SERVER ACCESS / LEAF SWITCH':'RACK · SELECT FOR INTERNAL VIEW';
   const accent=tor?'#f1ca60':gpu?'#e5bd62':storage?'#74d4d3':spine?'#579bfa':'#62d3b9';
   const c=document.createElement('canvas');c.width=768;c.height=192;const ctx=c.getContext('2d');if(!ctx)return null;
@@ -63,7 +63,7 @@ export function createRackComponentKit(THREE,{cube}){
   ctx.fillText(title,392,84);ctx.fillStyle='#cce5e9';ctx.font='700 30px system-ui,sans-serif';ctx.fillText(subtitle,392,148);
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
   const make=(parent,name,x,y,z,width,height,yaw)=>{
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,depthWrite:true}));
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(width,height),new THREE.MeshBasicMaterial({map:texture,side:THREE.FrontSide,depthWrite:true}));
    m.name='rack-type-label:'+name+':'+asset.id;m.position.set(x,y,z);m.rotation.y=yaw;parent.add(m);return m;
   };
   return {make,texture};
@@ -434,7 +434,7 @@ export function createRackComponentKit(THREE,{cube}){
   box(frontMesh,'front-door-kickplate',w*.5,0,0,w*.95,.19,.075,'#607a8b',.59,.44);
   box(frontMesh,'front-door-handle',w*.91,h*.47,-.08,w*.026,h*.14,.085,'#b8cbd4',.49,.39);
   perforatedDoorPanel(frontMesh,'front-door-perforated-mesh',w*.5,.19,-.048,w*.87,h-.40);
-  if(networkLabel&&!gpuVariant&&!networkRack)
+  if(networkLabel&&a.zone!=='network'&&!gpuVariant&&!networkRack)
    networkLabel.make(frontMesh,'front-door',w*.5,h*.80,-.088,w*.68,h*.16,Math.PI);
   retain(frontMesh);
   const rearDoor=new THREE.Group();rearDoor.name='rear-door-hinge';

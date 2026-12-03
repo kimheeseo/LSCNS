@@ -9,5 +9,11 @@
   }
   function gatePosition(hall){return {x:hall.pos[0],z:hall.pos[1]+hall.size[1]/2+2.3};}
   function loadingShot(a){return {eye:[a.x-a.w*.20,1.55,a.z+a.d*.359+5.4],target:[a.x-a.w*.20,.95,a.z+a.d*.20]};}
-  root.LS3D_VISITOR_POLICY={gateMotion,gatePosition,loadingShot,gateDuration:duration};
+  function keepsCampusContext(stage){return stage===4;}
+  function observationShot(a,aspect=1.6){
+    if(!['network','cooling'].includes(a.zone))return null;
+    const fit=Math.max(a.h*1.35/(2*Math.tan(Math.PI/8)),a.w*1.14/(2*Math.tan(Math.PI/8)*Math.max(.45,aspect)));
+    return {yaw:0,pitch:.18,distance:Math.max(14,fit+a.d*.65),target:[a.x,a.h*.58,a.z]};
+  }
+  root.LS3D_VISITOR_POLICY={gateMotion,gatePosition,loadingShot,keepsCampusContext,observationShot,gateDuration:duration};
 })(globalThis);

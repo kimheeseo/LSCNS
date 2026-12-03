@@ -284,6 +284,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     }
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,transparent:true,depthWrite:false}));
+    mesh.userData.ownedTexture=texture;
     mesh.name='equipment-noc-display:'+name;mesh.position.set(x,y,z);mesh.rotation.y=rotationY;root.add(mesh);return mesh;
   }
   function detailed(root,a,kind) {
@@ -738,7 +739,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
             part(root,'noc-operator-body-'+x,x,h*.30,d*.26,w*.12,h*.26,d*.10,'#405d7c',.24,.42);
             part(root,'noc-operator-arm-'+x,x+(x<0?w*.09:-w*.09),h*.39,d*.20,.032,h*.08,.14,'#d9a884',.12,.38);
             part(root,'noc-console-monitor-'+x,x,h*.47,d*.02,w*.17,h*.20,.035,'#142a38',.16,.24);
-            part(root,'noc-console-monitor-live-'+x,x,h*.51,d*.0,w*.14,h*.13,.012,'#52b8d1',.05,.16);
+            part(root,'noc-console-monitor-live-'+x,x,h*.51,d*.02+.03,w*.14,h*.13,.012,'#52b8d1',.05,.16);
           }
           nocOperationsPanel(root,'cctv-wall','cctv',-w*.24,h*.65,-d*.455,w*.34,h*.36,0);
           nocOperationsPanel(root,'bms-wall','bms',w*.16,h*.65,-d*.455,w*.42,h*.36,0);
@@ -775,8 +776,8 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         part(root,'maintenance-bench-front',0,.06,-d*.28,w*.80,.66,.15,'#325c73');
         part(root,'maintenance-bench-shelf',0,.20,d*.19,w*.68,.11,d*.26,'#253f50',.34,.38);
         for(const [i,x] of [-w*.24,0,w*.24].entries()){
-          part(root,'maintenance-carton-'+i,x,h*.69,-d*.08,w*.17,h*.18,d*.18,i===1?'#b9854d':'#cc9d5d',.18,.64);
-          part(root,'maintenance-carton-label-'+i,x,h*.77,-d*.181,w*.10,h*.045,.010,'#f1e8cf',.04,.46);
+          part(root,'maintenance-carton-'+i,x,.73,-d*.08,w*.17,h*.18,d*.18,i===1?'#b9854d':'#cc9d5d',.18,.64);
+          part(root,'maintenance-carton-label-'+i,x,.73+h*.08,-d*.181,w*.10,h*.045,.010,'#f1e8cf',.04,.46);
         }
         const worker=new THREE.Group();worker.name='equipment-maintenance-technician';
         worker.position.set(-w*.27,0,d*.25);
@@ -791,7 +792,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         part(carrying,'maintenance-carried-box',0,0,0,w*.20,h*.17,d*.18,'#c99554',.14,.62);
         part(carrying,'maintenance-carried-label',0,h*.02,-d*.096,w*.12,h*.040,.010,'#f4ecd8',.04,.44);
         for(const side of [-1,1])part(worker,'maintenance-worker-arm-'+side,side*w*.105,h*.39,-d*.08,.045,h*.10,.16,'#d9a884',.10,.37);
-        decal(root,'maintenance-zone-label','SPARES · MAINTENANCE',0,h*.92,-d*.39,w*.67,h*.075,'#254657','#eafffb');
+        decal(root,'maintenance-zone-label','SPARES · MAINTENANCE',0,h*.92,-d*.39,w*.67,h*.075,'#254657','#eafffb',Math.PI);
         break;
       }
       case 'identity-camera': {
@@ -1016,6 +1017,15 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     const high=new THREE.Group();high.name='equipment-high:'+kind;
     detailed(high,dims,kind);
     function identity(parent){
+      if(a.zone==='ops'){
+        const labels={noc:['NOC · 통합 관제','BMS / DCIM / CCTV'],security:['보안 관제실','SECURITY / ACCESS'],fire:['가스계 소화 설비','FIRE SUPPRESSION'],spare:['예비품 · 유지보수','SPARES / MAINTENANCE'],desk:['운영자 작업대','OPERATIONS DESK']};
+        const text=labels[a.id];
+        if(text)for(const side of [-1,1]){
+          const label=statusPanel(parent,'ops-product-'+side,text[0],text[1],0,h+.36,side*(d*.53+.12),w*.83,.57,side<0?Math.PI:0);
+          if(label)label.material.side=THREE.FrontSide;
+        }
+        return;
+      }
       if(a.zone!=='network'||!['network','odf'].includes(kind))return;
       const titles={'carrier-entry':'통신사업자 광 인입','carrier':'캐리어 · DCI 접속',mmr:'MMR · 회선 분계','cross-connect':'광 크로스커넥트'};
       for(const side of [-1,1]){
@@ -1029,7 +1039,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       /transformer|switchgear|generator|ups|battery|pdu|ats/.test(kind)?'#879aa3':'#507589';
     // Tour cameras often show assets at medium LOD: retain the operational
     // identity of switching and cooling equipment instead of a plain cabinet.
-    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','cable-tray','odf','network','loading-bay','staging-room'].includes(kind))detailed(mid,dims,kind);
+    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','cable-tray','odf','network','loading-bay','staging-room'].includes(kind)||(a.zone==='ops'&&['control-desk','maintenance','fire-suppression'].includes(kind)))detailed(mid,dims,kind);
     else {
       part(mid,'mid-shell',0,.08,0,w*.88,h*.84,d*.84,shellColor,.43,.52);
       part(mid,'mid-door',0,h*.24,-d*.44,w*.7,h*.43,.08,'#2e5269');

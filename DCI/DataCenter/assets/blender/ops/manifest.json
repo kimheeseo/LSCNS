@@ -1,0 +1,47 @@
+{
+  "noc": {
+    "file": "noc.glb",
+    "bytes": 84868,
+    "nominalDimensions": [
+      7,
+      3,
+      5
+    ]
+  },
+  "security": {
+    "file": "security.glb",
+    "bytes": 56520,
+    "nominalDimensions": [
+      5,
+      3,
+      5
+    ]
+  },
+  "desk": {
+    "file": "desk.glb",
+    "bytes": 82428,
+    "nominalDimensions": [
+      7,
+      3,
+      3
+    ]
+  },
+  "maintenance": {
+    "file": "maintenance.glb",
+    "bytes": 109012,
+    "nominalDimensions": [
+      7,
+      3,
+      3
+    ]
+  },
+  "fire": {
+    "file": "fire.glb",
+    "bytes": 469644,
+    "nominalDimensions": [
+      4,
+      4,
+      4
+    ]
+  }
+}

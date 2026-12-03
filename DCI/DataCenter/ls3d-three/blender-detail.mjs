@@ -33,7 +33,16 @@ const networkParts={
  network: /^equipment-part:network-cabinet$/,
  odf: /^equipment-part:odf-backboard$/
 };
+const opsModels={noc:'noc',security:'security',desk:'desk',spare:'maintenance',fire:'fire'};
+const opsParts={
+ noc: /^equipment-part:noc-console-(main|front)$/,
+ security: /^equipment-part:security-reception-(table|front)$/,
+ desk: /^equipment-part:(counter|desk-front)$/,
+ spare: /^equipment-part:maintenance-bench-(top|front)$/,
+ fire: /^equipment-part:suppression-cylinder-\d+$/
+};
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='ops' && opsModels[asset.id])return 'ops/'+opsModels[asset.id];
   if(asset.zone==='network' && networkParts[kind])return 'network/'+kind;
   if(asset.zone==='hall' && hallParts[kind])return 'hall/'+kind;
   if(asset.zone==='gray' && grayParts[kind])return 'gray/'+kind;
@@ -80,7 +89,7 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:asset.zone==='network'?networkParts[kind]:null;
+      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:asset.zone==='network'?networkParts[kind]:asset.zone==='ops'?opsParts[asset.id]:null;
       if(replaced)parent.traverse(object=>{
         if(replaced.test(object.name))object.visible=false;
       });

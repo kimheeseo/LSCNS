@@ -120,3 +120,21 @@ Validation: 71 focused Node tests passed. Includes three actual network GLBs (21
 Limitations: this stage does not redesign internal switch ASICs, transceivers, fiber polarity or optical loss. Geometry is educational rather than manufacturer CAD. Actual browser WebGL2 appearance/FPS remain unverified. The four pre-existing `rack-fill.test.mjs` expectation mismatches documented in Data Hall remain outside this focused pass; the complete repository suite is not claimed to pass.
 
 Release marker: `20261204-network-hq7`. Publish immediately to main and verify live HTML and model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-network-hq7`, select Network/MMR, set High quality and approach equipment. Next zone: NOC / Safety.
+
+## Zone-by-zone upgrade: NOC / Safety (2026-12-04 KST)
+
+| Asset | Blender static replacement/detail | Retained host assemblies |
+| --- | --- | --- |
+| NOC | Rounded wood-finish console, front panel, pedestals, monitor supports | Operators, seats, CCTV/BMS wall canvases, desktop monitors |
+| Security | Rounded reception surface/front, support blocks | Operator, chair, incident monitor, phone, forms and event lamp |
+| Operations desk | Rounded worktop/front, legs and adjustable feet | Existing monitor/display assemblies |
+| Maintenance | Rounded bench/front, legs, tool drawer/handle | Spare cartons, shelf, technician and carrying-box animation |
+| Fire suppression | Smooth vessel bodies, rounded shoulders, necks, restraints and retaining feet | Existing four valves and manifold/header |
+
+Five `.blend` sources and GLBs, plus manifest, are in `assets/blender/ops/`; regenerate using `scripts/build-noc-safety.py`. Scope is restricted to asset IDs in `zone === 'ops'`. Only named static meshes are hidden after successful loading; procedural fallback remains. Main/medium LOD retain the five equipment identities, original operator assemblies and bilingual outward-facing product plaques. Other zones' medium-LOD control desks are unchanged.
+
+Place stationary maintenance cartons at y=0.73 above the y=0.72 bench surface instead of leaving them suspended. Move NOC desktop screen faces slightly ahead of their monitor backing. Add explicit texture disposal ownership to the original NOC wall canvases. No changes to worker paths, simulation timing, fire logic, capacities or BOM. Vessel dimensions are illustrative, not a pressure rating or a fire-system engineering design. Existing CCTV/BMS images are educational graphics, not a live feed.
+
+Validation: 83 focused Node tests passed. Includes all 26 zone GLBs, OPS product sign normals/near-medium identity, unchanged input assets, operators/valves/monitor retention, maintenance carton elevation/animation metadata, NOC screen depth/texture ownership and preceding zone lifecycle/picking/camera/route/material regressions. JS syntax and whitespace checks passed. Actual browser WebGL2 appearance/FPS remain unverified. The four pre-existing rack-fill expectations documented in Data Hall remain outside this pass; a full-repository green suite is not claimed.
+
+Release marker: `20261204-ops-hq8`. Publish immediately to main and verify live HTML and model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-ops-hq8`, select NOC/Safety, set High quality and approach equipment. Next and final planned zone: Campus exterior.

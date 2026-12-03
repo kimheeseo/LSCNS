@@ -158,3 +158,14 @@ Changes:
 Validation: 96 focused tests passed, including server-room architecture with no aisle lanes, unchanged AI/onprem lanes, mode-specific asset routing, outward company equipment plaques, four actual GLBs, existing room-bounds checks, campus-route suppression, and previous-zone regressions. JS syntax and whitespace checks passed. Browser WebGL2 appearance/FPS remain unverified. Four pre-existing rack-fill expectation mismatches remain documented and outside this pass; the full repository suite is not claimed green.
 
 Release marker `20261204-server-room-hq9`; publish immediately to main and verify live HTML and model manifest. Open Three.js and choose 운영 형태 → 회사 서버실, then High quality. Campus exterior remains the next planned zone.
+
+
+## Campus exterior and rack consistency — 2026-12-04
+
+Release: `20261204-campus-hq10`.
+
+Resolved all four previously documented rack-fill failures. Restored front/rear perforated doors per README: approximately 82% illustrative open area, alpha-tested mesh, retained hinges and handles, no internal raycast interception. Aligned obsolete network count/label assertions with the documented single physical Spine plus expansion (two optical transceivers); retained logical Spine A/B topology. Storage assertions now verify seven shelves with eight independently selectable drives each (56 total). No equipment quantities or topology changed to satisfy tests.
+
+Campus: seven reproducible Blender models cover eight existing assets: visitor center, security gate/metal detector, baggage scanner, reception, identity/locker kiosk, mantrap frame and parking curbs/restraints. Rounded manufactured edges and material batches replace static shells only after successful loading, at both near and medium LOD. Existing doors, authentication readers/LEDs, conveyor/curtains, glass, displays and vehicles remain. Outward-facing teal product plaques identify each asset; corrected the visitor-center facade text direction. Layout, routes, counts and calculations remain unchanged.
+
+Validation: 120 of 123 selected Node checks passed, including all 12 rack-fill checks, a real Three.js canvas/material door check, all seven GLB geometry checks, campus sign normals/LOD identity and retained mantrap leaves, previous-zone regressions. The three failures are pre-existing loading-bay/camera test issues, reproduced unchanged in a clean worktree at base ec799164; they are separate from the four resolved rack failures. Thus a full green repository suite is not claimed. JS syntax/diff checks passed. Browser WebGL2 appearance and FPS remain unverified.

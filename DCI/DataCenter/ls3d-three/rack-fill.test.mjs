@@ -4,7 +4,7 @@ import {createRackServerRails} from './rack-server-rails.mjs';
 import {createRackNetworkCabling} from './rack-network-cabling.mjs';
 class Group{constructor(){this.children=[];this.userData={};this.position={set(x,y,z){Object.assign(this,{x,y,z})}};this.rotation={};}add(o){this.children.push(o);o.parent=this;}remove(o){this.children=this.children.filter(x=>x!==o);}traverse(fn){fn(this);this.children.forEach(o=>o.traverse?o.traverse(fn):fn(o));}}
 function cube(parent,x,y,z,w,h,d,color){const m={isMesh:true,userData:{},position:{x,y,z},scale:{x:w,y:h,z:d},name:'',material:{color}};parent.add(m);return m;}
-for(const [id,type,units,servers] of [['tor-a','Top-of-Rack switch',48,3],['odf','ODF',42,3],['gpu-0-0','GPU rack',48,4],['storage','Storage rack',42,7],['compute','Compute rack',42,6]]){
+for(const [id,type,units,servers] of [['tor-a','Top-of-Rack switch',48,2],['odf','ODF',42,3],['gpu-0-0','GPU rack',48,4],['storage','Storage rack',42,7],['compute','Compute rack',42,6]]){
  test(id+' has no unassigned front U and preserves active sled count',()=>{
   const kit=createRackComponentKit({Group},{cube}),root=new Group(),built=kit.build(root,{id,type,w:3,d:3,h:6});
   assert.equal(built.rackUnits,units);assert.equal(built.serverModules,servers);
@@ -53,23 +53,27 @@ test('GPU rack allocates two top Leaf switches above four server trays without o
  cabling.decorate(a,built,new Group());
  assert.equal(cabling.diagnostic(a.id).links.filter(l=>l.to===find('leaf-b').id).length,4);
 });
-test('network rack exposes Spine 1/2 modules above its expansion and blanking space',()=>{
+test('network rack exposes one physical Spine plus expansion without inventing a third module',()=>{
  const built=createRackComponentKit({Group},{cube}).build(new Group(),
    {id:'tor-a',type:'Top-of-Rack switch',w:2.7,d:3,h:6});
  const switchParts=built.parts.filter(p=>p.kind.startsWith('network-switch-'));
  assert.deepEqual(switchParts.map(p=>p.label),[
-   'Spine 1 · 네트워크 스위치','Spine 2 · 네트워크 스위치','네트워크 확장 모듈']);
+   'Spine · 네트워크 스위치','네트워크 확장 모듈']);
  assert.ok(switchParts[0].uStart>switchParts[1].uStart);
- assert.ok(switchParts[1].uStart>switchParts[2].uStart);
+ assert.equal(switchParts.length,2);
  assert.ok(built.frontFill.added.some(p=>p.kind==='horizontal-manager'));
- assert.equal(built.parts.filter(p=>p.kind.startsWith('optical-transceiver-')).length,4);
+ assert.equal(built.parts.filter(p=>p.kind.startsWith('optical-transceiver-')).length,2);
+ assert.ok(built.parts.filter(p=>p.kind.startsWith('optical-transceiver-')).every(p=>p.kind.startsWith('optical-transceiver-0-')));
  assert.equal(built.parts.filter(p=>p.kind.startsWith('gpu-module-')||p.kind.startsWith('storage-drive-')).length,0);
 });
 test('storage drive bays are selectable and move independently of the other drives and rack',()=>{
  const asset={id:'storage',type:'Storage rack',w:3,d:3,h:6};
  const built=createRackComponentKit({Group},{cube}).build(new Group(),asset);
  const driveParts=built.parts.filter(p=>p.kind.startsWith('storage-drive-'));
- assert.equal(driveParts.length,28);
+ assert.equal(driveParts.length,56);
+ assert.equal(new Set(driveParts.map(p=>p.id)).size,56);
+ const shelfCounts=new Map();for(const drive of built.storageDrives){const id=drive.userData.storageShelfId;shelfCounts.set(id,(shelfCounts.get(id)||0)+1);}
+ assert.equal(shelfCounts.size,7);assert.ok([...shelfCounts.values()].every(n=>n===8));
  assert.equal(built.parts.some(p=>p.kind.startsWith('gpu-module-')),false);
  const rails=createRackServerRails({Group},{cube});rails.decorate(asset,built,new Group());
  const first=built.storageDrives[0],second=built.storageDrives[1];

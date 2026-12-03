@@ -869,7 +869,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       case 'visitor-center': {
         part(root,'visitor-center-building',0,.06,0,w*.96,h*.83,d*.90,'#71808b',.40,.50);
         part(root,'visitor-center-glass',0,h*.43,front,w*.72,h*.42,.055,'#254c62',.12,.23);
-        decal(root,'visitor-center-sign','DATA CENTER',0,h*.73,front-.085,w*.34,.22,'#174a57','#ffffff');
+        decal(root,'visitor-center-sign','DATA CENTER',0,h*.73,front-.085,w*.34,.22,'#174a57','#ffffff',Math.PI);
         part(root,'visitor-center-canopy',0,h*.84,front,w*.88,.12,d*.34,'#d8e3e8',.45,.35);
         break;
       }
@@ -1017,6 +1017,15 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     const high=new THREE.Group();high.name='equipment-high:'+kind;
     detailed(high,dims,kind);
     function identity(parent){
+      if(a.zone==='campus'){
+        const labels={'site-sign':'캠퍼스 안내동',gate:'출입 보안 게이트','metal-detector':'금속 탐지 게이트',xray:'수하물 검색대','entry-desk':'방문객 접수','visitor-locker':'본인확인 · 보관','visitor-mantrap':'맨트랩','visitor-parking':'방문자 주차장'};
+        if(labels[a.id])for(const side of [-1,1]){
+          const label=statusPanel(parent,'campus-product-'+side,labels[a.id],a.type,0,h+.34,side*(d*.53+.12),w*.83,.52,side<0?Math.PI:0);
+          if(label)label.material.side=THREE.FrontSide;
+        }
+        return;
+      }
+
       if(String(a.id||'').startsWith('company-')){
         const labels={'company-ups':'서버실 UPS','company-pdu':'서버실 전력 분배반','company-crac':'서버실 항온항습기'};
         if(labels[a.id])for(const side of [-1,1]){
@@ -1047,7 +1056,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       /transformer|switchgear|generator|ups|battery|pdu|ats/.test(kind)?'#879aa3':'#507589';
     // Tour cameras often show assets at medium LOD: retain the operational
     // identity of switching and cooling equipment instead of a plain cabinet.
-    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','cable-tray','odf','network','loading-bay','staging-room'].includes(kind)||(a.zone==='ops'&&['control-desk','maintenance','fire-suppression'].includes(kind)))detailed(mid,dims,kind);
+    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','cable-tray','odf','network','loading-bay','staging-room'].includes(kind)||(a.zone==='ops'&&['control-desk','maintenance','fire-suppression'].includes(kind))||(a.zone==='campus'&&['visitor-center','access-gate','metal-detector','xray','control-desk','identity-camera','biometric-mantrap','visitor-parking'].includes(kind)))detailed(mid,dims,kind);
     else {
       part(mid,'mid-shell',0,.08,0,w*.88,h*.84,d*.84,shellColor,.43,.52);
       part(mid,'mid-door',0,h*.24,-d*.44,w*.7,h*.43,.08,'#2e5269');

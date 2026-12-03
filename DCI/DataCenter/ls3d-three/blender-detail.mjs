@@ -41,12 +41,24 @@ const opsParts={
  spare: /^equipment-part:maintenance-bench-(top|front)$/,
  fire: /^equipment-part:suppression-cylinder-\d+$/
 };
+const campusModels={'site-sign':'visitor-center',gate:'portal','metal-detector':'portal',xray:'scanner','entry-desk':'reception','visitor-locker':'identity-camera','visitor-mantrap':'mantrap-trim','visitor-parking':'parking-detail'};
+const campusParts={
+ 'site-sign':/^equipment-part:visitor-center-building$/,
+ gate:/^equipment-part:gate-(post-|lintel$)/,
+ 'metal-detector':/^equipment-part:gate-(post-|lintel$)/,
+ xray:/^equipment-part:baggage-scanner$/,
+ 'entry-desk':/^equipment-part:(counter|desk-front)$/,
+ 'visitor-locker':/^equipment-part:identity-camera-(upright|head)$/,
+ 'visitor-mantrap':/^equipment-part:mantrap-frame-/,
+ 'visitor-parking':/$^/
+};
 const serverRoomParts={
  'rack-frame':hallParts['rack-frame'],ups:/^equipment-part:ups-white-chassis$/,
  pdu:/^equipment-part:pdu-cabinet$/,'air-handler':/^equipment-part:crac-chassis$/
 };
 function isCompanyAsset(asset){return asset.zone==='hall' && String(asset.id||'').startsWith('company-');}
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='campus' && campusModels[asset.id])return 'campus/'+campusModels[asset.id];
   if(isCompanyAsset(asset) && serverRoomParts[kind])return 'server-room/'+kind;
   if(asset.zone==='ops' && opsModels[asset.id])return 'ops/'+opsModels[asset.id];
   if(asset.zone==='network' && networkParts[kind])return 'network/'+kind;
@@ -95,7 +107,7 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      const replaced=isCompanyAsset(asset)?serverRoomParts[kind]:asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:asset.zone==='network'?networkParts[kind]:asset.zone==='ops'?opsParts[asset.id]:null;
+      const replaced=asset.zone==='campus'?campusParts[asset.id]:isCompanyAsset(asset)?serverRoomParts[kind]:asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:asset.zone==='network'?networkParts[kind]:asset.zone==='ops'?opsParts[asset.id]:null;
       if(replaced)parent.traverse(object=>{
         if(replaced.test(object.name))object.visible=false;
       });

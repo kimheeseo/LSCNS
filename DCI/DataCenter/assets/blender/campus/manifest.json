@@ -1,0 +1,65 @@
+{
+  "visitor-center": {
+    "file": "visitor-center.glb",
+    "bytes": 97292,
+    "nominalDimensions": [
+      11,
+      3,
+      5
+    ]
+  },
+  "portal": {
+    "file": "portal.glb",
+    "bytes": 67888,
+    "nominalDimensions": [
+      9,
+      3,
+      3
+    ]
+  },
+  "scanner": {
+    "file": "scanner.glb",
+    "bytes": 83896,
+    "nominalDimensions": [
+      8,
+      3,
+      3.5
+    ]
+  },
+  "reception": {
+    "file": "reception.glb",
+    "bytes": 56016,
+    "nominalDimensions": [
+      4.2,
+      1.8,
+      2.2
+    ]
+  },
+  "identity-camera": {
+    "file": "identity-camera.glb",
+    "bytes": 29172,
+    "nominalDimensions": [
+      2.6,
+      3.8,
+      2.4
+    ]
+  },
+  "mantrap-trim": {
+    "file": "mantrap-trim.glb",
+    "bytes": 55296,
+    "nominalDimensions": [
+      4,
+      3,
+      4
+    ]
+  },
+  "parking-detail": {
+    "file": "parking-detail.glb",
+    "bytes": 56008,
+    "nominalDimensions": [
+      12,
+      3.6,
+      8
+    ]
+  }
+}

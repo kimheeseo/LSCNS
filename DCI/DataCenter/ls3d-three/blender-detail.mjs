@@ -23,7 +23,13 @@ const grayParts={
   cdu: /^equipment-part:cdu-case$/,
   busway: /^equipment-part:busway-aluminium-enclosure$/
 };
+const hallParts={
+ 'rack-frame': /^rack-shape:(upright-|right-side$|left-side$|top-plate$|bottom-plate$)/,
+ 'air-handler': /^equipment-part:crac-chassis$/,
+ 'cable-tray': /$^/
+};
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='hall' && hallParts[kind])return 'hall/'+kind;
   if(asset.zone==='gray' && grayParts[kind])return 'gray/'+kind;
   if(asset.zone==='cooling' && coolingParts[kind])return 'cooling/'+kind;
   if(asset.zone==='utility' && utilityParts[kind])return 'utility/'+kind;
@@ -33,10 +39,10 @@ export function createBlenderDetail(THREE, {load = async url => {
   const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
   return new GLTFLoader().loadAsync(url);
 }} = {}) {
-  const models=new Map();
+  const models=new Map(),deferred=new Set();
   let disposed = false;
   const diagnostic = {status:'idle', attached:0, error:null};
-  function attach(parent, asset, kind, {isAlive=()=>true} = {}) {
+  function attach(parent, asset, kind, {isAlive=()=>true,canAttach=()=>true,part=null} = {}) {
     const model=blenderModelFor(asset,kind);
     if (!model || disposed) return;
     if (!models.has(model)) {
@@ -52,12 +58,15 @@ export function createBlenderDetail(THREE, {load = async url => {
     // Capture the LOD so a removed/rebuilt asset cannot receive a stale result.
     const owner=parent.parent;
     pending.then(source=>{
-      if (!source || disposed || !isAlive() || parent.parent!==owner || !owner?.parent) return;
+      const apply=()=>{
+      if (!source || disposed || !isAlive() || parent.parent!==owner || !owner?.parent) return true;
+      if(!canAttach())return false;
       const detail=source.clone(true);
       detail.name='blender-detail:'+asset.id;
       detail.scale.set(asset.w,asset.h,asset.d);
       detail.traverse(object=>{
         object.userData={...object.userData,assetId:asset.id};
+        if(part){object.userData.partId=part.id;object.userData.rackPart=part;}
         if(object.isMesh){
           // The host owns and disposes each asset independently.
           object.geometry=object.geometry.clone();
@@ -65,20 +74,23 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:null;
+      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:null;
       if(replaced)parent.traverse(object=>{
         if(replaced.test(object.name))object.visible=false;
       });
-      parent.add(detail);diagnostic.attached++;
+      parent.add(detail);diagnostic.attached++;return true;
+      };
+      if(!apply())deferred.add(apply);
     });
   }
   function dispose(){
-    disposed=true;
+    disposed=true;deferred.clear();
     for(const pending of models.values())pending.then(template=>template?.traverse(object=>{
       object.geometry?.dispose();
       const mats=Array.isArray(object.material)?object.material:[object.material];
       for(const mat of mats)mat?.dispose();
     }));
   }
-  return {attach,dispose,diagnostic};
+  function flush(){for(const apply of deferred)if(apply())deferred.delete(apply);}
+  return {attach,flush,dispose,diagnostic};
 }

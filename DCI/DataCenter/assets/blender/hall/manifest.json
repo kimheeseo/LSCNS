@@ -1,0 +1,29 @@
+{
+  "rack-frame": {
+    "file": "rack-frame.glb",
+    "bytes": 460824,
+    "nominalDimensions": [
+      3,
+      6,
+      3
+    ]
+  },
+  "air-handler": {
+    "file": "air-handler.glb",
+    "bytes": 365604,
+    "nominalDimensions": [
+      4.5,
+      4,
+      3.5
+    ]
+  },
+  "cable-tray": {
+    "file": "cable-tray.glb",
+    "bytes": 155236,
+    "nominalDimensions": [
+      7,
+      4.9,
+      2
+    ]
+  }
+}

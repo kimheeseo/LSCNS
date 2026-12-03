@@ -93,3 +93,17 @@ Publish this zone immediately to `main` and verify the live release marker. View
 - References: user-supplied fourth image and https://www.youtube.com/watch?v=7nvyda7sYSQ . Direct video playback was unavailable. LS Cable official Data-way video index was opened at https://news.lscns.com/?p=3181 . Geometry is illustrative, not manufacturer CAD or a claim of a particular current/voltage rating.
 - Validation: 38 related Node tests passed, including actual factory-generated high/medium LOD face normals, independent front/rear labels, rail proportions, copper layers, tap-off and all 15 GLBs. JavaScript syntax and diff checks passed. Live browser appearance/FPS is not verified in this environment.
 - Release marker: `20261203-busway-label-v5`. Publish immediately to main and verify live HTML and model manifest.
+
+## Zone-by-zone upgrade: Data Hall (2026-12-04 KST)
+
+- Three Blender model families: fixed rack frames, CRAH chassis and tray mounting brackets. GPU, network, storage, compute, ODF/MMR and client racks in Hall share the normalized fixed-frame model. Rounded uprights/side panels/top/base, lower vents and leveling feet replace fixed geometry only. Doors, server sleds, drives, ToR, optical panels, cassettes, cable paths and their IDs remain host-owned.
+- Attach new rack meshes inside the existing `frame` part group, with its existing part ID and descriptor. This preserves selection/highlight ownership and parent visibility. Deferred frame attachment waits until cable-only inspection ends; original visibility is restored before replacing the frame. No additional render loop is created.
+- Hall fiber/UTP/power tray assets now have a dedicated `cable-tray` classification instead of using the busway-shaped fallback. Open rails/rungs, hangers, colored illustrative cable runs and outward-facing bilingual product plaques are shown in near/medium LOD. Gray Zone busway is unaffected. Cable counts are illustrative, not a revised BOM/capacity calculation. Existing architectural suspended trays remain separate.
+- CRAH gets a rounded enclosure, ventilation detail, hinges/handles and two outward-facing product plaques. Original intake/supply parts remain.
+- Sources/GLBs and manifest: `assets/blender/hall/`; regenerate with `scripts/build-data-hall.py`. The three models are illustrative assets, not manufacturer CAD. This stage does not redesign internal GPU boards or optical connectors.
+
+Validation: 57 focused tests plus 2 rack X-ray tests passed (59 total). These cover 18 GLBs, rack frame selection IDs/unchanged moving groups, late-load cable-only isolation, tray classification, prior cooling labels/busway, materials, camera fitting, lifecycle and failure fallback. JS syntax and whitespace checks passed.
+
+Expanded baseline check: `rack-fill.test.mjs` still has four expectation mismatches (network sled count/labels, storage drive count and an expectation of transparent closed doors). Both that test and its only production implementation, `rack-components.mjs`, are byte-for-byte unchanged by this stage, confirming these failures predate this change. Do not report the full repository suite as passing. Actual browser WebGL2 appearance/FPS remain unverified; prior browser CI installation limitations are unchanged.
+
+Release marker `20261204-hall-hq6`; publish immediately to main and verify live HTML/model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-hall-hq6`, choose Data Hall, set High quality and approach/select equipment. Next zone: Network/MMR.

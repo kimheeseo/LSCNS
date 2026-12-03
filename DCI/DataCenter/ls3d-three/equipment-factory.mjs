@@ -9,6 +9,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
   function classify(a) {
     const t = String(a.type || '').toLowerCase(), id=String(a.id||'').toLowerCase();
     const s=t+' '+id;
+    if(a.zone==='hall' && /^(fiber|utp|power)-tray$/.test(a.id))return 'cable-tray';
     if(/visitor-parking|visitor parking|pre-registration parking/.test(s))return 'visitor-parking';
     if(/site-sign|ls data center.*안내/.test(s))return 'visitor-center';
     if(/visitor-lobby|briefing|classroom/.test(s))return 'briefing-room';
@@ -236,6 +237,25 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     for(const side of [-1,1]){
       const sign=statusPanel(root,'busway-product-'+side,'부스덕트 · BUSDUCT','PLUG-IN BUSWAY',0,h*1.12,side*(depth*1.06),w*.63,h*.28,side<0?Math.PI:0);
       if(sign)sign.material.side=THREE.FrontSide;
+    }
+  }
+  function hallCableTray(root,a){
+    const {w,d,h}=a,length=w*.92,depth=d*.72,y=h*.70;
+    const fiber=a.id==='fiber-tray',power=a.id==='power-tray';
+    const color=fiber?'#edc951':power?'#d17b54':'#56a7c1';
+    for(const side of [-1,1]){
+      part(root,'tray-side-rail-'+side,0,y,side*depth*.5,length,.22,.06,'#98aab3',.72,.30);
+      for(const x of [-length*.40,length*.40])part(root,'tray-hanger-'+side+'-'+x,x,y+.25,side*depth*.54,.035,h*.20,.035,'#b7c4ca',.7,.3);
+    }
+    for(let i=0;i<15;i++)part(root,'tray-ladder-rung-'+i,-length*.46+i*length*.92/14,y,0,.065,.055,depth,'#b7c4ca',.7,.3);
+    for(let i=0;i<6;i++){
+      const cable=new THREE.Mesh(new THREE.CylinderGeometry(power?.055:.032,power?.055:.032,length*.94,8),material(color,.05,.55));
+      cable.rotation.z=Math.PI/2;cable.position.set(0,y+.10,-depth*.34+i*depth*.136);cable.name='equipment-part:tray-cable-'+i;root.add(cable);
+    }
+    const name=fiber?'광케이블 트레이':power?'전력 케이블 트레이':'UTP 통신 트레이';
+    for(const side of [-1,1]){
+      const label=statusPanel(root,'tray-product-'+side,name,fiber?'FIBER / MPO · LC':power?'POWER / A · B':'COPPER / UTP',0,y+.60,side*(depth*.56),w*.58,.52,side<0?Math.PI:0);
+      if(label)label.material.side=THREE.FrontSide;
     }
   }
   function nocOperationsPanel(root,name,mode,x,y,z,w,h,rotationY=0){
@@ -572,6 +592,10 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         batch(root,'louver-array',Array.from({length:14},(_,i)=>[
           0,.55+i*(h*.40/14),front-.06]),w*.74,.047,.045,'#a9c5cd');
         part(root,'supply-vent',0,h*.76,front,w*.80,.18,.10,'#4b8395');
+        if(a.zone==='hall')for(const side of [-1,1]){
+          const label=statusPanel(root,'crah-product-'+side,'CRAH · 공기순환 냉각','DATA HALL',0,h*.85,side*(d*.50+.08),w*.67,h*.12,side<0?Math.PI:0);
+          if(label)label.material.side=THREE.FrontSide;
+        }
         break;
       }
       case 'odf':{
@@ -977,6 +1001,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         part(root,'loading-trolley-handle-top',trolleyX,h*.55,trolleyZ+d*.09,w*.22,.035,.035,'#e8f0ed',.34,.25);
         break;
       }
+      case 'cable-tray':hallCableTray(root,a);break;
       case 'busway':electricalBus(root,w,d,h);break;
       default:{
         panel(root,'generic',w,h,d);
@@ -995,7 +1020,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       /transformer|switchgear|generator|ups|battery|pdu|ats/.test(kind)?'#879aa3':'#507589';
     // Tour cameras often show assets at medium LOD: retain the operational
     // identity of switching and cooling equipment instead of a plain cabinet.
-    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','odf','network','loading-bay','staging-room'].includes(kind))detailed(mid,dims,kind);
+    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','cable-tray','odf','network','loading-bay','staging-room'].includes(kind))detailed(mid,dims,kind);
     else {
       part(mid,'mid-shell',0,.08,0,w*.88,h*.84,d*.84,shellColor,.43,.52);
       part(mid,'mid-door',0,h*.24,-d*.44,w*.7,h*.43,.08,'#2e5269');

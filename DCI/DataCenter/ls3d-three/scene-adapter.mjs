@@ -1,4 +1,4 @@
-import {createBlenderDetail} from './blender-detail.mjs?v=20261203-busway-label-v5';
+import {createBlenderDetail} from './blender-detail.mjs?v=20261204-hall-hq6';
 import {mechanicalButtons} from './rack-mechanical-policy.mjs?v=20261115-server-storage-v6';
 import {createRackHardwareDetail} from './rack-hardware-detail.mjs?v=20261118-all-rack-components-v1';
 import {registerRackSurfaceParts} from './rack-universal-picking.mjs?v=20261118-all-rack-components-v2';
@@ -7,7 +7,7 @@ import {isVisiblePickObject,describeEquipment} from './scene-inspection.mjs?v=20
 import { applyRackCamera, rackFocusActive } from './rack-camera-policy.mjs?v=20261115-free-camera-v7';
 import * as THREE from 'three';
 import { createArchitectureKit } from './architecture.mjs?v=20261115-aisle-labels-v8';
-import { createEquipmentFactory } from './equipment-factory.mjs?v=20261203-busway-label-v5';
+import { createEquipmentFactory } from './equipment-factory.mjs?v=20261204-hall-hq6';
 import { createNpcCharacterFactory } from './npc-characters.mjs?v=20261025-visitor-motion';
 import { createVisitorSecurity } from './visitor-security.mjs?v=20261025-visitor-checkin';
 import { createNpcNavigation } from './npc-navigation.mjs?v=20261015-step07';
@@ -23,7 +23,7 @@ import { createRackLcAdapterDesign } from './rack-lc-adapter-design.mjs?v=202611
 import { createOdfSmallFiberBox } from './odf-small-fiber-box.mjs?v=20261101-odf-small-design-v4';
 import { createZoneSpecializations } from './zone-specializations.mjs?v=20261026-black-mesh-cage-v2';
 import { createCampusMEPRoutes } from './campus-mep-routes.mjs?v=20261015-step17';
-import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261203-busway-label-v5';
+import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261204-hall-hq6';
 import { createRackPanelDisclosure } from './rack-panel-disclosure.mjs?v=20261115-server-storage-v6';
 import { createVisualFinish } from './visual-finish.mjs?v=20261126-visual-hq-v1';
 
@@ -1083,6 +1083,8 @@ export function createSceneAdapter(T, canvas) {
     if(T.isMechanicalRack(a)){
       const high=new THREE.Group();high.name='rack-high';g.add(high);
       const built=rackKit.build(high,a);
+      const frame=high.children.find(o=>o.userData.rackPart?.kind==='frame');
+      if(frame)blenderDetail.attach(frame,a,'rack-frame',{isAlive:()=>!!g.parent,canAttach:()=>!cableInspection,part:frame.userData.rackPart});
       serverSession=rackRails.decorate(a,built,high);
       opticsSession=rackOptics.decorate(a,built);
       networkSession=rackNetwork.decorate(a,built,high);
@@ -1403,6 +1405,7 @@ export function createSceneAdapter(T, canvas) {
   function render(dt, view) {
     if (disposed) throw new Error('Three.js adapter was disposed');
     if(cableInspection&&(!T.rackIsolateActive||T.selected?.id!==cableInspection.assetId))clearCableInspection();
+    blenderDetail.flush();
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return;
     // Frame only once on entering an isolated rack or switching rack.

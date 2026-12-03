@@ -50,7 +50,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
   function round(root,name,x,y,z,r,h,color){
     const m=cylinder(root,x,y,z,r,h,color);m.name='equipment-part:'+name;return m;
   }
-  function decal(root,name,text,x,y,z,w,h,background='#153344',foreground='#f2ffff'){
+  function decal(root,name,text,x,y,z,w,h,background='#153344',foreground='#f2ffff',rotationY=0){
     if(typeof document==='undefined')return null;
     // Respect the physical sign aspect ratio; increase raster pixels rather than stretching Hangul.
     // The extra sampling helps labels viewed obliquely or on high-DPI displays.
@@ -85,7 +85,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
     mesh.name='equipment-decal:'+name;
     mesh.userData.ownedTexture=texture;
-    mesh.position.set(x,y,z);root.add(mesh);return mesh;
+    mesh.position.set(x,y,z);mesh.rotation.y=rotationY;root.add(mesh);return mesh;
   }
   function kepcoLogoPanel(root,name,x,y,z,w,h,rotationY=0){
     if(typeof document==='undefined')return null;
@@ -134,6 +134,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     ctx.fillText(value,320,220);
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,transparent:true,depthWrite:false}));
+    mesh.userData.ownedTexture=texture;
     mesh.name='equipment-status:'+name;mesh.position.set(x,y,z);mesh.rotation.y=rotationY;root.add(mesh);return mesh;
   }
   function batteryBrandPanel(root,name,x,y,z,w,h,rotationY=0){
@@ -201,31 +202,41 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       [-w*.33+i*w*.083,h*.28,-d*.512]),w*.055,.045,.04,'#a6cbd7');
   }
   function electricalBus(root,w,d,h){
-    // Compact sandwich busway: a long enclosed aluminium bus duct with bolted
-    // joint packs, a plug-in tap-off breaker and ceiling suspension hardware.
-    const run=d*.91, shellW=Math.min(w*.34,1.34), y=h*.72, face=-shellW*.51;
-    part(root,'busway-aluminium-enclosure',0,y,0,shellW,h*.15,run,'#b7c3c8',.72,.27);
-    part(root,'busway-top-flange',0,y+h*.095,0,shellW*1.13,h*.045,run*.98,'#d9e2e4',.66,.24);
-    part(root,'busway-bottom-flange',0,y-h*.095,0,shellW*1.13,h*.045,run*.98,'#8c9da4',.62,.29);
-    for(let j=-2;j<=2;j++){
-      const z=j*run*.165;
-      part(root,'busway-bolted-joint-'+j,0,y,z,shellW*1.22,h*.22,run*.026,'#687b83',.68,.29);
-      batch(root,'busway-joint-bolts-'+j,[-shellW*.43,shellW*.43].map(x=>[x,y+h*.01,z-run*.021]),.060,.060,.035,'#e5c56a');
+    // Data-way-inspired educational plug-in busduct: horizontal long axis,
+    // tall narrow aluminium housing, insulated stacked conductors and tap-offs.
+    const run=w*.92, depth=d*.17, base=h*.40, height=h*.38;
+    part(root,'busway-aluminium-enclosure',run*.08,base,depth*.45,run*.84,height,depth*.10,'#b7c3c8',.72,.27);
+    for(const y of [base,base+height])
+      part(root,'busway-extruded-flange-'+y,0,y,0,run,.045,depth*1.15,'#d9e2e4',.68,.25);
+    // Front panel leaves an end cutaway; end inspection does not claim a live exposed installation.
+    part(root,'busway-front-cover',run*.08,base,-depth*.45,run*.84,height,depth*.10,'#b7c3c8',.72,.27);
+    for(let layer=0;layer<5;layer++){
+      const y=base+height*(.12+layer*.18);
+      part(root,'busway-insulation-'+layer,0,y,0,run*.98,.055,depth*.80,'#28343e',.05,.77);
+      part(root,'busway-copper-'+layer,-run*.025,y+.016,0,run*1.02,.028,depth*.58,'#b77640',.82,.26);
     }
-    // Inspection stripe conveys the R/S/T conductors without turning the run
-    // into a cable tray. It is recessed within the metal protective housing.
-    for(const [i,color] of ['#c94f4f','#e5c35e','#4b94ba'].entries())
-      part(root,'busway-phase-window-'+i,(-1+i)*shellW*.18,y-h*.103,run*.17,shellW*.11,.026,run*.24,color,.28,.27);
-    const tapZ=-run*.13;
-    part(root,'busway-tapoff-body',0,y-h*.29,tapZ,shellW*.72,h*.31,run*.13,'#526d79',.48,.34);
-    part(root,'busway-tapoff-door',0,y-h*.28,tapZ-run*.071,shellW*.49,h*.19,.028,'#203b4a',.26,.29);
-    part(root,'busway-tapoff-breaker',0,y-h*.24,tapZ-run*.089,shellW*.16,h*.09,.018,'#e4bd56',.23,.23);
-    part(root,'busway-tapoff-feeder',0,y-h*.53,tapZ,shellW*.20,h*.23,run*.075,'#314e5d',.44,.36);
-    for(const x of [-shellW*.42,shellW*.42]){
-      part(root,'busway-hanger-rod-'+x,x,y+h*.13,0,.035,h*.52,.035,'#80929a',.54,.30);
-      part(root,'busway-hanger-bracket-'+x,x,y+h*.40,0,shellW*.16,.055,.15,'#647780',.50,.32);
+    for(const x of [-run*.34,run*.04,run*.40]){
+      part(root,'busway-joint-band-'+x,x,base-.02,0,.065,height+.08,depth*1.20,'#6b7e87',.64,.29);
+      for(const z of [-depth*.40,depth*.40])cylinder(root,x,base+height+.07,z,.035,.04,'#d6bd73');
     }
-    decal(root,'busway-nameplate','BUSWAY · TAP-OFF',0,y+.005,face-.012,shellW*.73,h*.075,'#244656','#edfffc');
+    for(const side of [-1,1])for(const x of [-run*.17,run*.12,run*.35]){
+      const z=side*depth*.53;
+      part(root,'busway-plug-in-port-'+side+'-'+x,x,base+.07,z,run*.045,height*.77,.035,'#182630',.16,.49);
+      for(let hole=0;hole<4;hole++)part(root,'busway-plug-in-contact-'+side+'-'+x+'-'+hole,x,base+.12+hole*height*.16,z+side*.025,run*.018,.040,.015,'#b99558',.76,.28);
+    }
+    const tx=run*.12;
+    part(root,'busway-tapoff-body',tx,base-height*.65,-depth*.76,run*.13,height*.70,depth*.48,'#526d79',.48,.34);
+    part(root,'busway-tapoff-breaker',tx,base-height*.42,-depth*1.03,run*.035,height*.28,.035,'#e4bd56',.23,.23);
+    part(root,'busway-tapoff-feeder',tx,base-height*.95,-depth*.76,.10,height*.33,.11,'#314e5d',.44,.36);
+    for(const x of [-run*.31,run*.31]){
+      part(root,'busway-hanger-rod-'+x,x,base+height+.04,0,.035,h*.35,.035,'#80929a',.54,.30);
+      part(root,'busway-hanger-bracket-'+x,x,base+height+.02,0,.18,.055,depth*1.24,'#647780',.50,.32);
+    }
+    // Independent front/back faces avoid mirrored text through a double-sided plane.
+    for(const side of [-1,1]){
+      const sign=statusPanel(root,'busway-product-'+side,'부스덕트 · BUSDUCT','PLUG-IN BUSWAY',0,h*1.12,side*(depth*1.06),w*.63,h*.28,side<0?Math.PI:0);
+      if(sign)sign.material.side=THREE.FrontSide;
+    }
   }
   function nocOperationsPanel(root,name,mode,x,y,z,w,h,rotationY=0){
     if(typeof document==='undefined')return null;
@@ -491,8 +502,13 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         round(root,'chilled-water-supply',-w*.43,h*.31,d*.15,.10,h*.60,'#48bfe1');
         round(root,'chilled-water-return',w*.43,h*.27,-d*.15,.10,h*.52,'#397eaa');
         part(root,'water-pipe-bridge',0,h*.68,d*.15,w*.72,.075,.12,'#4ab9d8',.47,.28);
-        statusPanel(root,'water-tank-level','CHILLED WATER','LEVEL 78%',0,h*.56,front-.10,w*.43,h*.115,Math.PI);
-        decal(root,'water-tank-label','CHILLED WATER TANK',0,h*.36,front-.115,w*.46,h*.070,'#285a72','#effdff');
+        for(const side of [-1,1]){
+          const rotation=side<0?Math.PI:0, face=side*(radius+.13);
+          const status=statusPanel(root,'water-tank-level-'+side,'CHILLED WATER','LEVEL 78%',0,h*.56,face,w*.50,h*.15,rotation);
+          const label=decal(root,'water-tank-label-'+side,'냉수 저장탱크 · CHILLED WATER',0,h*.36,face+side*.015,w*.61,h*.09,'#285a72','#effdff',rotation);
+          if(status)status.material.side=THREE.FrontSide;
+          if(label)label.material.side=THREE.FrontSide;
+        }
         break;
       }
       case 'cooling-tower':{
@@ -530,10 +546,13 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
           -w*.40+i*w*.062,h*.30,front]),w*.04,h*.34,.065,'#a1d2d7');
         for(const x of [-w*.28,w*.28])
           round(root,'fluid-pipe-'+x,x,h*.61,d*.49,.13,.29,'#d8b677');
-        // Rear-only controller and operating temperature display.
+        // Retain rear controller; duplicate the temperature readout on the visitor-facing front.
         const rear=d*.48;
         part(root,'chiller-operator-hmi-rear',0,h*.42,rear,w*.30,.20,.040,'#061a25',.16,.18);
-        statusPanel(root,'chiller-runtime-rear','CHILLER','7.2C',0,h*.52,rear+.026,w*.25,h*.115,0);
+        const rearStatus=statusPanel(root,'chiller-runtime-rear','CHILLER','7.2C',0,h*.52,rear+.026,w*.25,h*.115,0);
+        if(rearStatus)rearStatus.material.side=THREE.FrontSide;
+        const frontStatus=statusPanel(root,'chiller-runtime-front','칠러 · CHILLER','7.2°C',0,h*.61,front-.16,w*.45,h*.15,Math.PI);
+        if(frontStatus)frontStatus.material.side=THREE.FrontSide;
         batch(root,'chiller-top-fans',[-w*.22,w*.22].map(x=>[x,h*.90,0]),w*.25,.05,d*.25,'#314c5a');
         break;
       }
@@ -976,7 +995,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       /transformer|switchgear|generator|ups|battery|pdu|ats/.test(kind)?'#879aa3':'#507589';
     // Tour cameras often show assets at medium LOD: retain the operational
     // identity of switching and cooling equipment instead of a plain cabinet.
-    if(['transformer','ats','switchgear','cooling-tower','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','odf','network','loading-bay','staging-room'].includes(kind))detailed(mid,dims,kind);
+    if(['transformer','ats','switchgear','cooling-tower','water-tank','generator','chiller','ups','battery-bank','pdu','cdu','air-handler','busway','odf','network','loading-bay','staging-room'].includes(kind))detailed(mid,dims,kind);
     else {
       part(mid,'mid-shell',0,.08,0,w*.88,h*.84,d*.84,shellColor,.43,.52);
       part(mid,'mid-door',0,h*.24,-d*.44,w*.7,h*.43,.08,'#2e5269');

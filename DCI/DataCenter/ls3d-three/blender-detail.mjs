@@ -41,7 +41,9 @@ export function createBlenderDetail(THREE, {load = async url => {
     if (!model || disposed) return;
     if (!models.has(model)) {
       diagnostic.status='loading';
-      const pending=load(new URL('../assets/blender/'+model+'.glb',import.meta.url).href)
+      const url=new URL('../assets/blender/'+model+'.glb',import.meta.url);
+      if(model==='gray/busway')url.searchParams.set('v','20261203-busway-label-v5');
+      const pending=load(url.href)
         .then(gltf=>{diagnostic.status='ready';return gltf.scene;})
         .catch(error=>{diagnostic.status='failed';diagnostic.error=String(error);return null;});
       models.set(model,pending);

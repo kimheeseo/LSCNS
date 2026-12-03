@@ -69,15 +69,11 @@ for kind,w,d,h in [('ups',6,4,5),('battery-bank',7,3,3),('pdu',6,3,4),('cdu',5,4
    for z in [h*.17,h*.42]:ring('Manifold union collar',(x,-d*.48-.06,z),.16,.026,steel)
    box('CDU handle',(x,d*.51,h*.40),(.045,.06,h*.14),steel,.012)
  elif kind=='busway':
-  run=d*.91;sw=min(w*.34,1.34);z=h*.72
-  box('Rounded aluminium bus duct',(0,0,z+h*.075),(sw,run,h*.15),steel,.025)
-  for i in range(-2,3):
-   y=i*run*.165
-   for side in [-1,1]:
-    box('Joint cover edge',(side*sw*.59,y,z+h*.11),(.045,run*.04,h*.20),steel,.008)
-    for x in [-sw*.40,sw*.40]:cyl('Joint top bolt',(x,y,z+h*.23),.028,.025,dark)
-  for side in [-1,1]:
-   for i in range(4):box('Longitudinal extrusion rib',(side*sw*.505,0,z+h*(.018+i*.035)),(.015,run*.96,.012),dark,.004)
+  run=w*.92;depth=d*.17;base=h*.40;height=h*.38
+  # The other procedural components (conductors, ports, flanges, tap-off) stay visible.
+  box('Data-way aluminium rear extrusion',(run*.08,depth*.45,base+height*.5),(run*.84,depth*.10,height),steel,.018)
+  for i in range(5):
+   box('Longitudinal extrusion cooling rib',(run*.08,depth*.52,base+height*(.10+i*.19)),(run*.83,.014,.012),steel,.004)
  # Four or fewer material batches; normalize Blender XYZ to host width/depth/height.
  for material in list(bpy.data.materials):
   objects=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==material]

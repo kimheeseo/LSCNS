@@ -1,0 +1,38 @@
+{
+  "rack-frame": {
+    "file": "rack-frame.glb",
+    "bytes": 478232,
+    "nominalDimensions": [
+      2.7,
+      5,
+      3
+    ]
+  },
+  "ups": {
+    "file": "ups.glb",
+    "bytes": 250156,
+    "nominalDimensions": [
+      2.8,
+      2.8,
+      2.5
+    ]
+  },
+  "pdu": {
+    "file": "pdu.glb",
+    "bytes": 225380,
+    "nominalDimensions": [
+      2.2,
+      2.5,
+      2.2
+    ]
+  },
+  "air-handler": {
+    "file": "air-handler.glb",
+    "bytes": 253116,
+    "nominalDimensions": [
+      3.5,
+      3,
+      3
+    ]
+  }
+}

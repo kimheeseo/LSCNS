@@ -138,3 +138,23 @@ Place stationary maintenance cartons at y=0.73 above the y=0.72 bench surface in
 Validation: 83 focused Node tests passed. Includes all 26 zone GLBs, OPS product sign normals/near-medium identity, unchanged input assets, operators/valves/monitor retention, maintenance carton elevation/animation metadata, NOC screen depth/texture ownership and preceding zone lifecycle/picking/camera/route/material regressions. JS syntax and whitespace checks passed. Actual browser WebGL2 appearance/FPS remain unverified. The four pre-existing rack-fill expectations documented in Data Hall remain outside this pass; a full-repository green suite is not claimed.
 
 Release marker: `20261204-ops-hq8`. Publish immediately to main and verify live HTML and model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-ops-hq8`, select NOC/Safety, set High quality and approach equipment. Next and final planned zone: Campus exterior.
+
+## Company server room: airflow representation and graphics (2026-12-04 KST)
+
+Interpretation: a small server room is not defined by the absence of hot/cold airflow regions. Dedicated aisle layout and physical containment are separate choices. Small rooms can use room-, rack- or row-based cooling depending on layout and heat load. This preset illustrates room cooling without dedicated aisle zoning/containment; rack front intake/rear exhaust and exhaust-recirculation management remain relevant. It is not a statement that small rooms cannot use hot/cold aisles.
+
+References reviewed:
+- Vertiv, IT cooling for network closets/server rooms/edge sites: https://www.vertiv.com/en-us/solutions/server-room-and-it-cooling/ (room, wall/ceiling and row-based choices).
+- Schneider Electric WP288, Practical Guide to Preparing Edge Sites and Installing Micro Data Centers: https://www.se.com/us/en/download/document/SPD_WP288_EN/ .
+- Vertiv CRV single-row server-room guidance also mentions cold-aisle width, confirming that small/single-row installations may use aisle concepts: https://www.vertiv.com/4ad7d8/globalassets/products/thermal-management/in-row-cooling/vertiv-liebert-crv-row-based-cooling-unit/liebert-crv-ts-en-emea-273529.pdf .
+
+Changes:
+- Suppress Data Hall blue/red aisle paths and HOT/COLD floor stencils in `server-room` mode. Keep them in AI Data Center and On-Premises Hall. Use neutral service-access strips, a room-cooling airflow guide and surface joints that do not imply underfloor air supply. Use the existing seven-unit room-height contract for company-room architecture instead of the large Hall height.
+- Guard additional Three.js and legacy visitor-tour aisle overlays against server-room mode. The existing campus visitor tour explicitly switches to AI Data Center; its aisle teaching remains intact.
+- Clarify the company profile note: no dedicated aisle zoning/containment in this example, with front intake/rear exhaust and recirculation management. High-density/special layouts may use aisle separation or rack/row cooling.
+- Four compact company-specific Blender families (`assets/blender/server-room/`): fixed frame, UPS, PDU and precision-cooling shell. Apply only to `company-*` assets in Hall. Keep original positions, capacities, rack parts, door/sled/cassette motions and simulation/BOM. Add company UPS/PDU/cooling plaques and omit the Data Hall CRAH nameplate from the company cooling unit. Rebuild with `scripts/build-server-room.py`.
+- Track ownership of room/aisle canvas textures so repeated mode switches can dispose them in architectural teardown.
+
+Validation: 96 focused tests passed, including server-room architecture with no aisle lanes, unchanged AI/onprem lanes, mode-specific asset routing, outward company equipment plaques, four actual GLBs, existing room-bounds checks, campus-route suppression, and previous-zone regressions. JS syntax and whitespace checks passed. Browser WebGL2 appearance/FPS remain unverified. Four pre-existing rack-fill expectation mismatches remain documented and outside this pass; the full repository suite is not claimed green.
+
+Release marker `20261204-server-room-hq9`; publish immediately to main and verify live HTML and model manifest. Open Three.js and choose 운영 형태 → 회사 서버실, then High quality. Campus exterior remains the next planned zone.

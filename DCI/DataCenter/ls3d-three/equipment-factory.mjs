@@ -593,7 +593,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
         batch(root,'louver-array',Array.from({length:14},(_,i)=>[
           0,.55+i*(h*.40/14),front-.06]),w*.74,.047,.045,'#a9c5cd');
         part(root,'supply-vent',0,h*.76,front,w*.80,.18,.10,'#4b8395');
-        if(a.zone==='hall')for(const side of [-1,1]){
+        if(a.zone==='hall'&&!String(a.id||'').startsWith('company-'))for(const side of [-1,1]){
           const label=statusPanel(root,'crah-product-'+side,'CRAH · 공기순환 냉각','DATA HALL',0,h*.85,side*(d*.50+.08),w*.67,h*.12,side<0?Math.PI:0);
           if(label)label.material.side=THREE.FrontSide;
         }
@@ -1017,6 +1017,14 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     const high=new THREE.Group();high.name='equipment-high:'+kind;
     detailed(high,dims,kind);
     function identity(parent){
+      if(String(a.id||'').startsWith('company-')){
+        const labels={'company-ups':'서버실 UPS','company-pdu':'서버실 전력 분배반','company-crac':'서버실 항온항습기'};
+        if(labels[a.id])for(const side of [-1,1]){
+          const label=statusPanel(parent,'company-product-'+side,labels[a.id],a.type,0,h+.32,side*(d*.53+.10),w*.93,.48,side<0?Math.PI:0);
+          if(label)label.material.side=THREE.FrontSide;
+        }
+        return;
+      }
       if(a.zone==='ops'){
         const labels={noc:['NOC · 통합 관제','BMS / DCIM / CCTV'],security:['보안 관제실','SECURITY / ACCESS'],fire:['가스계 소화 설비','FIRE SUPPRESSION'],spare:['예비품 · 유지보수','SPARES / MAINTENANCE'],desk:['운영자 작업대','OPERATIONS DESK']};
         const text=labels[a.id];

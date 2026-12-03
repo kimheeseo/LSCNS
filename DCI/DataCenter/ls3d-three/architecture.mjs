@@ -12,6 +12,8 @@ export function describeArchitecturePart(kind,name,zoneId){
  return {id:'structure:'+zoneId+':'+group,kind:kind==='tray'?'cable-tray':'structural-beam',label,description,component,zoneId};
 }
 
+export function usesDedicatedAisles(mode,zoneId){return zoneId==='hall' && mode!=='server-room';}
+
 export function createArchitectureKit(THREE, { cube }) {
   const doors = [];
   let counts = {}, lastMode = '', lastZone = '', lastFlags = {};
@@ -108,20 +110,21 @@ export function createArchitectureKit(THREE, { cube }) {
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.85),material);
     mesh.name='arch:detail:'+(cold?'cold':'hot')+'-aisle-floor-label:'+x+':'+z;
     mesh.rotation.set(-Math.PI/2,0,Math.PI/2);mesh.position.set(x,.093,z);
+    mesh.userData.ownedTexture=map;
     mesh.userData.noPick=true;mesh.userData.archKind='detail';mesh.userData.aisleType=cold?'cold':'hot';
     mesh.renderOrder=3;parent.add(mesh);counts.detail=(counts.detail||0)+1;
   }
   function floorAndAisles(g,z,w,d,mode) {
-    const color=z.id==='hall'?'#4f6e7d':z.id==='gray'?'#526578':'#5e7a85';
+    const color=mode==='server-room'?'#61717b':z.id==='hall'?'#4f6e7d':z.id==='gray'?'#526578':'#5e7a85';
     part(g,'floor','slab',0,-.24,0,w,.20,d,'#344d60',.23,.82);
     part(g,'floor','finished-surface',0,-.035,0,w-.35,.065,d-.35,color,.13,.74);
-    // The regular raised-floor joints are meshes (not texture / floating SVG lines).
-    const gridStep = z.id==='hall'?3.2:Math.max(3.4,w/9);
+    // Surface joints are illustrative meshes; they do not imply underfloor air supply.
+    const gridStep = mode==='server-room'?1.3:z.id==='hall'?3.2:Math.max(3.4,w/9);
     for(let x=-w/2+gridStep; x<w/2-.2; x+=gridStep)
       part(g,'detail','tile-seam-x-'+x,x,.031,0,.028,.016,d-.7,'#8ba6b2',.17,.82);
     for(let zz=-d/2+gridStep; zz<d/2-.2; zz+=gridStep)
       part(g,'detail','tile-seam-z-'+zz,0,.031,zz,w-.7,.016,.029,'#8ba6b2',.17,.82);
-    if(z.id==='hall'){
+    if(usesDedicatedAisles(mode,z.id)){
       for(let lane=-1;lane<=1;lane++){
         const xx=lane* Math.min(w*.22,9.8);
         for(const zz of [-d*.25,0,d*.25])aisleStencil(g,xx,zz,lane===0);
@@ -131,6 +134,19 @@ export function createArchitectureKit(THREE, { cube }) {
       }
     }
     if(mode==='server-room') {
+      for(const zz of [-4.7,1.3])part(g,'path','server-room-service-access-'+zz,0,.044,zz,17,.018,1.5,'#8b989c',.05,.92);
+      if(typeof document!=='undefined'){
+        const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=280;
+        const ctx=canvas.getContext('2d');
+        if(ctx){
+          ctx.fillStyle='#102b37';ctx.fillRect(0,0,1400,280);ctx.strokeStyle='#77d8c4';ctx.lineWidth=8;ctx.strokeRect(8,8,1384,264);
+          ctx.fillStyle='#edfffb';ctx.textAlign='center';ctx.font='700 70px "Malgun Gothic",sans-serif';ctx.fillText('회사 서버실 · 실내 공조 예시',700,105,1310);
+          ctx.fillStyle='#bfe9e0';ctx.font='500 46px "Malgun Gothic",sans-serif';ctx.fillText('별도 아일 구획 없음 · 전면 흡입 / 후면 배기',700,218,1310);
+          const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+          const board=new THREE.Mesh(new THREE.PlaneGeometry(10.2,1.4),new THREE.MeshBasicMaterial({map:texture,side:THREE.FrontSide}));
+          board.name='arch:detail:server-room-airflow-guide';board.position.set(0,6.05,-d/2+.20);board.userData.noPick=true;board.userData.ownedTexture=texture;g.add(board);
+        }
+      }
       part(g,'path','server-room-cable-entry',-w*.31,.045,-d*.36,1.8,.038,4.2,'#d2b16f',.27,.68);
     }
   }
@@ -218,7 +234,7 @@ export function createArchitectureKit(THREE, { cube }) {
   }
   function enclosedBuilding(root,z,mode,current,flags) {
     const [cx,cz]=z.pos, dims=mode==='server-room'?[26,24]:z.size;
-    const [w,d]=dims, h=z.id==='hall'?9.5:z.id==='gray'?8.8:8.0;
+    const [w,d]=dims, h=mode==='server-room'?7:z.id==='hall'?9.5:z.id==='gray'?8.8:8.0;
     const local=new THREE.Group();local.name='arch:zone:'+z.id;local.userData.zoneId=z.id;
     local.position.set(cx,0,cz);root.add(local);
     const selected=current===z.id,section=!!flags.showSection,openView=section||selected;

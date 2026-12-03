@@ -107,3 +107,16 @@ Validation: 57 focused tests plus 2 rack X-ray tests passed (59 total). These co
 Expanded baseline check: `rack-fill.test.mjs` still has four expectation mismatches (network sled count/labels, storage drive count and an expectation of transparent closed doors). Both that test and its only production implementation, `rack-components.mjs`, are byte-for-byte unchanged by this stage, confirming these failures predate this change. Do not report the full repository suite as passing. Actual browser WebGL2 appearance/FPS remain unverified; prior browser CI installation limitations are unchanged.
 
 Release marker `20261204-hall-hq6`; publish immediately to main and verify live HTML/model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-hall-hq6`, choose Data Hall, set High quality and approach/select equipment. Next zone: Network/MMR.
+
+## Zone-by-zone upgrade: Network / MMR (2026-12-04 KST)
+
+- Three new Blender model families in `assets/blender/network/`: normalized fixed rack frame (Core/Spine/Leaf/ODF/cross-connect), rounded carrier/MMR network cabinet, and rounded optical-entry backboard with duct supports. Script: `scripts/build-network-mmr.py`. All 10 original network-zone equipment assets are covered through their existing mechanical/nonmechanical scene branches.
+- Frames attach inside the existing selectable `frame` group with the original part ID and keep cable-only deferred-load behavior from Data Hall. Doors, trays, ports, patch cords, optical cassettes, asset positions and simulation/BOM remain unchanged. New models replace only named static shells after successful loading; procedural fallback stays available.
+- Add bilingual, outward-facing front/back equipment plaques to nonmechanical network-zone entry/handoff cabinets, retaining them at medium LOD. Correct the existing negative-Z network equipment decal orientation.
+- Add independent front/back teal-bordered MMR bay nameplates: 통신사업자 인입, 회선 접속·분계, 광분배·크로스커넥트, 코어 라우터, with existing English bay titles. Each sign retains the exact bay selection tag. Original room partitions, doorway hinges, 128 modeled patch ports and four explanatory optical segments are untouched. New sign textures/materials/geometries are released on rebuild/disposal.
+
+Validation: 71 focused Node tests passed. Includes three actual network GLBs (21 across all zones), Core/Spine/Leaf/ODF/MMR-frame part/motion retention, outward sign normals and bay tags, resource disposal on rebuild, cabinet port retention, existing MMR door/route tests and previous-zone geometry/picking/material/camera tests. JS syntax and whitespace checks passed.
+
+Limitations: this stage does not redesign internal switch ASICs, transceivers, fiber polarity or optical loss. Geometry is educational rather than manufacturer CAD. Actual browser WebGL2 appearance/FPS remain unverified. The four pre-existing `rack-fill.test.mjs` expectation mismatches documented in Data Hall remain outside this focused pass; the complete repository suite is not claimed to pass.
+
+Release marker: `20261204-network-hq7`. Publish immediately to main and verify live HTML and model manifest. Open `LS_Datacenter_3D.html?engine=three&v=20261204-network-hq7`, select Network/MMR, set High quality and approach equipment. Next zone: NOC / Safety.

@@ -687,7 +687,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
           part(root,'network-module-handle-'+i,w*.32,y,front-.095,.055,.14,.035,'#a6c8d1',.57,.29);
         }
         part(root,'network-vertical-patch-zone',-w*.41,.25,front-.05,w*.075,h*.66,.10,'#a8c3cd',.48,.41);
-        decal(root,'network-equipment-label',a.name.toUpperCase(),0,h*.87,front-.09,w*.60,h*.075,'#1c4057','#e9fbff');
+        decal(root,'network-equipment-label',a.name.toUpperCase(),0,h*.87,front-.09,w*.60,h*.075,'#1c4057','#e9fbff',Math.PI);
         break;
       }
       case 'xray':{
@@ -1015,6 +1015,15 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
     // High detail for selected/near equipment; repeat subcomponents share instanced draw calls.
     const high=new THREE.Group();high.name='equipment-high:'+kind;
     detailed(high,dims,kind);
+    function identity(parent){
+      if(a.zone!=='network'||!['network','odf'].includes(kind))return;
+      const titles={'carrier-entry':'통신사업자 광 인입','carrier':'캐리어 · DCI 접속',mmr:'MMR · 회선 분계','cross-connect':'광 크로스커넥트'};
+      for(const side of [-1,1]){
+        const label=statusPanel(parent,'network-product-'+side,titles[a.id]||'광 분배 · 네트워크',a.name||a.type,0,h+.34,side*(d*.53+.12),w*.85,.56,side<0?Math.PI:0);
+        if(label)label.material.side=THREE.FrontSide;
+      }
+    }
+    identity(high);
     const mid=new THREE.Group();mid.name='equipment-medium:'+kind;
     const shellColor=kind.includes('cool')||kind==='cdu'||kind==='chiller'?'#679eaf':
       /transformer|switchgear|generator|ups|battery|pdu|ats/.test(kind)?'#879aa3':'#507589';
@@ -1025,6 +1034,7 @@ export function createEquipmentFactory(THREE, { cube, cylinder, material, boxGeo
       part(mid,'mid-shell',0,.08,0,w*.88,h*.84,d*.84,shellColor,.43,.52);
       part(mid,'mid-door',0,h*.24,-d*.44,w*.7,h*.43,.08,'#2e5269');
     }
+    identity(mid);
     const low=new THREE.Group();low.name='equipment-low:'+kind;
     part(low,'low-silhouette',0,.04,0,w*.89,h*.87,d*.85,shellColor,.22,.78);
     lod.addLevel(high,0);

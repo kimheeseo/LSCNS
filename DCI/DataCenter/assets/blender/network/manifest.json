@@ -1,0 +1,29 @@
+{
+  "rack-frame": {
+    "file": "rack-frame.glb",
+    "bytes": 478228,
+    "nominalDimensions": [
+      4,
+      5,
+      3
+    ]
+  },
+  "network": {
+    "file": "network.glb",
+    "bytes": 338804,
+    "nominalDimensions": [
+      4,
+      5,
+      3
+    ]
+  },
+  "odf": {
+    "file": "odf.glb",
+    "bytes": 203596,
+    "nominalDimensions": [
+      6,
+      3,
+      2
+    ]
+  }
+}

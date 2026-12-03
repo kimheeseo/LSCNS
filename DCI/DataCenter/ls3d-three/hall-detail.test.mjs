@@ -20,7 +20,7 @@ for(const type of ['GPU server rack','Storage rack','Top-of-Rack switch','ODF'])
  assert.equal(detail.children[0].userData.partId,frame.userData.partId);
  assert.equal(detail.children[0].userData.rackPart.id,frame.userData.partId);
  assert.deepEqual(built.parts.map(x=>x.id),before);assert.equal(built.moving.hinge,hinge);assert.equal(built.moving.slide,slide);
- assert.ok(hinge.visible);assert.equal(blenderModelFor({zone:'network'},'rack-frame'),null);
+ assert.ok(hinge.visible);assert.equal(blenderModelFor({zone:'network'},'rack-frame'),'network/rack-frame');
  loader.dispose();
 });
 test('three Hall tray assets are open cable trays and Gray busway remains a busway',()=>{

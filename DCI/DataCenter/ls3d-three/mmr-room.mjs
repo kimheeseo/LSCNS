@@ -46,7 +46,23 @@ export function createMMRRoom(THREE,{cube}) {
     }
     stats.localFibers++;links.push({id:name,group:g});return g;
   }
+  const signResources=new Set();
+  const bayTitles={carrier:'통신사업자 인입',handoff:'회선 접속 · 분계','cross-connect':'광분배 · 크로스커넥트',core:'코어 라우터'};
+  function baySign(parent,bay,side,x,y,z){
+    if(typeof document==='undefined'||!THREE.CanvasTexture)return;
+    const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;
+    const ctx=canvas.getContext('2d');if(!ctx)return;
+    ctx.fillStyle='#071b26';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#62e8d9';ctx.lineWidth=8;ctx.strokeRect(8,8,1008,240);
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#e6fcf7';ctx.font='700 64px "Malgun Gothic","Noto Sans KR",sans-serif';ctx.fillText(bayTitles[bay.id],512,90,940);
+    ctx.fillStyle='#67f6c9';ctx.font='600 44px sans-serif';ctx.fillText(bay.label,512,183,940);
+    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+    const geometry=new THREE.PlaneGeometry(3.92,.64),material=new THREE.MeshBasicMaterial({map:texture,side:THREE.FrontSide});
+    const sign=new THREE.Mesh(geometry,material);sign.name='mmr:bay-label:'+bay.id+':'+side;sign.userData.mmrBay=bay.id;
+    sign.position.set(x,y,z);sign.rotation.y=side<0?Math.PI:0;parent.add(sign);signResources.add({geometry,material,texture});
+  }
   function clear(){
+    for(const resource of signResources){resource.geometry.dispose();resource.material.dispose();resource.texture.dispose();}
+    signResources.clear();
     // shared cube/material are owned by Scene Adapter; dispose only generated
     // curve geometries/materials to avoid GPU memory growth on zone changes.
     root.traverse(o=>{
@@ -93,6 +109,7 @@ export function createMMRRoom(THREE,{cube}) {
       }
       const header=part(g,'bay-nameplate-'+tag,x,h-.24,front,3.92,.27,.21,bay.color);
       header.userData.mmrBay=tag;
+      for(const side of [-1,1])baySign(g,bay,side,x,h+.10,front+side*.15);
       // Controlled doorway is a real articulated transparent 3D panel, not a flat sprite.
       const hinge=new THREE.Group();hinge.name='mmr:door-hinge:'+tag;
       hinge.position.set(x-1.04,.08,front+.045);

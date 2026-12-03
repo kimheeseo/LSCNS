@@ -1,5 +1,5 @@
 // STEP 15/16 scene + DOM bridge. No additional animation frame, no BOM mutation.
-import {createMMRRoom} from './mmr-room.mjs?v=20261015-step15-detail-b';
+import {createMMRRoom} from './mmr-room.mjs?v=20261204-network-hq7';
 import {createColocationCages} from './colocation-cages.mjs?v=20261026-black-mesh-cage-v2';
 export function createZoneSpecializations(THREE,T,{cube,world,canvas}){
   const mmr=createMMRRoom(THREE,{cube});

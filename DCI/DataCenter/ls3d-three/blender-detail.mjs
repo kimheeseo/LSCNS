@@ -28,7 +28,13 @@ const hallParts={
  'air-handler': /^equipment-part:crac-chassis$/,
  'cable-tray': /$^/
 };
+const networkParts={
+ 'rack-frame': hallParts['rack-frame'],
+ network: /^equipment-part:network-cabinet$/,
+ odf: /^equipment-part:odf-backboard$/
+};
 export function blenderModelFor(asset,kind){
+  if(asset.zone==='network' && networkParts[kind])return 'network/'+kind;
   if(asset.zone==='hall' && hallParts[kind])return 'hall/'+kind;
   if(asset.zone==='gray' && grayParts[kind])return 'gray/'+kind;
   if(asset.zone==='cooling' && coolingParts[kind])return 'cooling/'+kind;
@@ -74,7 +80,7 @@ export function createBlenderDetail(THREE, {load = async url => {
           object.castShadow=true;object.receiveShadow=true;
         }
       });
-      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:null;
+      const replaced=asset.zone==='utility'?utilityParts[kind]:asset.zone==='cooling'?coolingParts[kind]:asset.zone==='gray'?grayParts[kind]:asset.zone==='hall'?hallParts[kind]:asset.zone==='network'?networkParts[kind]:null;
       if(replaced)parent.traverse(object=>{
         if(replaced.test(object.name))object.visible=false;
       });

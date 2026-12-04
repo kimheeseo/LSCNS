@@ -1463,14 +1463,15 @@ export function createSceneAdapter(T, canvas) {
     camera.far=Math.max(600,view.far||600);
     camera.updateProjectionMatrix();
     if(inspectedScenePart&&((flags.inspect&&!inspectedScenePart.assetId)||sceneInspectionContext!==T.currentZone+'|'+T.facilityMode+'|'+T.selected?.id))clearInspectionSelection();
+    const aisleOnly=!!flags.tourActive&&['cold','hot'].includes(flags.tourFocus);
     peopleRoot.visible=true;routeRoot.visible=true;
     zoneScene(flags, dt);
     refreshAssets(flags,dt);
     updateTourFocus(flags);
-    const rooms=zoneExtras.update(flags,dt);
+    const rooms=zoneExtras.update(aisleOnly?{...flags,inspect:true}:flags,dt);
     diagnostic.mmr=rooms.mmr;
     diagnostic.colocation=rooms.colocation;
-    routeScene(flags);
+    routeScene(aisleOnly?{...flags,inspect:true}:flags);
     syncInspectionCatalog();
     // Hide only those room envelope meshes that actually block the near selected
     // rack/asset; all are restored on zoom-out, zone changes or dispose.
@@ -1490,7 +1491,6 @@ export function createSceneAdapter(T, canvas) {
     security.root.visible=securityState.active&&!flags.inspect&&!flags.coloTour;
     refreshPeople(flags);
     diagnostic.security=security.diagnostic();
-    const aisleOnly=!!flags.tourActive&&['cold','hot'].includes(flags.tourFocus);
     aisleOverview.update(aisleOnly?aisleLayout(T.visibleAssets()):null,aisleOnly);
     assetRoot.visible=!aisleOnly;
     if(aisleOnly){zoneRoot.visible=false;routeRoot.visible=false;peopleRoot.visible=false;security.root.visible=false;tourAisles.visible=false;zoneExtras.mmr.root.visible=false;zoneExtras.colocation.root.visible=false;}

@@ -847,8 +847,14 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
      const cx=x+(m.x-shape.x)*scale,cy=y-(m.y-shape.y)*scale;
      return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+m.a*scale+'" ry="'+m.b*scale+'" transform="rotate('+(-m.deg)+' '+cx+' '+cy+')" fill="none" stroke="#7b858d" stroke-width="0.9" pointer-events="none"/>';
     }
-    if(["union","difference"].includes(m.kind))return "";
-    return '<circle cx="'+(x+(m.x-shape.x)*scale)+'" cy="'+(y-(m.y-shape.y)*scale)+'" r="'+m.r*scale+'" fill="none" stroke="#7b858d" stroke-width="0.9" pointer-events="none"/>';
+    if(["union","difference"].includes(m.kind)){
+     const cx=x+(m.x-shape.x)*scale,cy=y-(m.y-shape.y)*scale;
+     return '<g fill="none" stroke="#41484f" stroke-width="1.35" pointer-events="none">'+drawShape(cx,cy,m.r*scale,m.sector,m.deg,m,scale)+'</g>';
+    }
+    const cx=x+(m.x-shape.x)*scale,cy=y-(m.y-shape.y)*scale;
+    let rings='<circle cx="'+cx+'" cy="'+cy+'" r="'+m.r*scale+'" fill="none" stroke="#41484f" stroke-width="1.35" pointer-events="none"/>';
+    let radius=m.r;for(const thickness of m.layers||[]){radius-=thickness;if(thickness>0&&radius>0)rings+='<circle cx="'+cx+'" cy="'+cy+'" r="'+radius*scale+'" fill="none" stroke="#41484f" stroke-width="1.35" pointer-events="none"/>';}
+    return rings;
    }).join(""):"";
    return '<path fill-rule="evenodd" d="'+path+'"/>'+interior;
   }
@@ -1072,11 +1078,16 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
    return ["rotate","mirror","array","union","deleteEntities"].includes(cur()?.kind)&&selectedInputKeys(cur()).has(shape.entityKey);
   };
   const isSubtractInput=shape=>!adjacentScene&&selectingRotateInputs&&cur()?.kind==="difference"&&(cur().subtractRefs||[]).includes(shape.entityKey);
-   // Draw the highlighted source object last so zero-degree rotated copies do not hide it.
-   const orderedShapes=selectingRotateInputs?[...displayShapes].sort((a,b)=>Number(isSelectedInput(a))-Number(isSelectedInput(b))):displayShapes;
+   // Geometry evaluation order is authoritative; only the SVG paint order changes.
+   // Large containing objects must be painted first so smaller domains remain
+   // visible and clickable even when the enclosing circle was created last.
+   const paintArea=shape=>{const b=boundsOf(shape);return (b.maxX-b.minX)*(b.maxY-b.minY);};
+   const orderedShapes=displayShapes.map((shape,i)=>({shape,i,area:paintArea(shape)}))
+    .sort((a,b)=>b.area-a.area||Number(isSelectedInput(a.shape))-Number(isSelectedInput(b.shape))||a.i-b.i)
+    .map(item=>item.shape);
    const items=orderedShapes.map(shape=>{
    const x=ox+shape.x*scale,y=oy-shape.y*scale,r=shape.r*scale;
-   const stroke=adjacentScene?"#222":shape.derived?"#7a8793":"#41484f";
+   const stroke=adjacentScene?"#222":"#41484f";
    const colors={Blue:"#9cc8ef",Orange:"#efb584",Green:"#a5d7b1"};
    const fill=adjacentScene&&shape.solid?"#ccc":shape.solid?(shape.selection&&colors[shape.color]?colors[shape.color]:"#ced0d1"):"none";
    let layersMarkup="",covered=0,outer=shape.r;
@@ -1100,7 +1111,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
    }
    const details=`${shape.owner} • ${shape.w?"Width "+formatLength(shape.w)+" × Height "+formatLength(shape.h):shape.a?"a "+formatLength(shape.a)+" × b "+formatLength(shape.b):["union","difference"].includes(shape.kind)?"Boolean result":"Radius (outer) "+unit(shape.r*1e6)+" µm"}${interior.length?" • Radius (inner) "+unit(interior.at(-1)*1e6)+" µm":""}`;
    const label=mini||adjacentScene?"":`<text x="${x}" y="${y-r-9}" font-size="11" text-anchor="middle" fill="#536d80">${esc(shape.owner)}${shape.derived?"*":""}</text>`;
-   return `<g class="ls-cad-rendered-shape${isSelectedInput(shape)?" is-input-selected":""}${isSubtractInput(shape)?" is-subtract-input":""}${!mini&&!selectingRotateInputs&&selectedEntityKeys.has(shape.entityKey)?" is-entity-selected":""}${!adjacentScene&&materialEntityLevel!=="Domain"&&materialHighlightKeys.has(shape.entityKey)?" is-material-selected":""}${!adjacentScene&&cumulativeHighlight(shape)?" is-cumulative-selected":""}" data-cad-shape="${esc(shape.owner)}" data-cad-entity="${esc(shape.entityKey)}" data-cad-entity-label="${esc(entityLabel(shape))}" data-cad-source="${esc(shape.source)}" data-outer-radius-m="${shape.r}" data-inner-radius-m="${interior.length?interior.at(-1):shape.r}" data-layer-count="${interior.length}" stroke="${stroke}" stroke-width="${mini?1.2:1.65}" ${shape.derived&&!adjacentScene?'stroke-dasharray="5 3"':""}><title>${esc(details)}</title><g class="ls-cad-rendered-surface" fill="${fill}" fill-opacity="${adjacentScene?"1":shape.derived?".55":".95"}">${drawShape(x,y,r,shape.sector,shape.deg,shape,scale)}</g>${layersMarkup}</g>${label}`;
+   return `<g class="ls-cad-rendered-shape${isSelectedInput(shape)?" is-input-selected":""}${isSubtractInput(shape)?" is-subtract-input":""}${!mini&&!selectingRotateInputs&&selectedEntityKeys.has(shape.entityKey)?" is-entity-selected":""}${!adjacentScene&&materialEntityLevel!=="Domain"&&materialHighlightKeys.has(shape.entityKey)?" is-material-selected":""}${!adjacentScene&&cumulativeHighlight(shape)?" is-cumulative-selected":""}" data-cad-shape="${esc(shape.owner)}" data-cad-entity="${esc(shape.entityKey)}" data-cad-entity-label="${esc(entityLabel(shape))}" data-cad-source="${esc(shape.source)}" data-outer-radius-m="${shape.r}" data-inner-radius-m="${interior.length?interior.at(-1):shape.r}" data-layer-count="${interior.length}" stroke="${stroke}" stroke-width="${mini?1.2:1.65}" ><title>${esc(details)}</title><g class="ls-cad-rendered-surface" fill="${fill}" fill-opacity="1">${drawShape(x,y,r,shape.sector,shape.deg,shape,scale)}</g>${layersMarkup}</g>${label}`;
   }).join("");
   const materialRegions=materialDomainsSVG(ox,oy,scale,mini);
   const adjacentRegions=adjacentEntitiesSVG(ox,oy,scale,mini);
@@ -1231,8 +1242,10 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
      assertArrayInputsThrough(nodes.length-1);
      compute(nodes.length-1); // Validate before committing a Build state.
      checkpoint();limit=null;finishArrayBuild();
-     if(!["array","union","deleteEntities","difference"].includes(n?.kind))lockViewIfNeeded();
-     draw();say("Built All: "+compute().map(shapeSummary).join("; "));
+     selectingRotateInputs=false;differencePickGroup=null;
+     const built=compute();
+     if(built.length)zoomExtents();else {viewExtent=null;zoom=1;panX=0;panY=0;}
+     draw();say("Built All: "+built.length+" object(s). "+built.map(shapeSummary).join("; "));
     }catch(e){say("Build failed: "+e.message,true);}
     return;
    case "build-selected":

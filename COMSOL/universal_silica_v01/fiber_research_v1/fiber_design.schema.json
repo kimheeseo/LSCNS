@@ -198,7 +198,9 @@
             "enum": [
               "pure_silica",
               "air",
-              "constant"
+              "constant",
+              "ge_doped_sellmeier",
+              "f_doped_sellmeier"
             ]
           },
           "n": {
@@ -213,6 +215,89 @@
           },
           "source_url": {
             "type": "string"
+          },
+          "dataset": {
+            "enum": [
+              "fleming1983_F_1percent",
+              "fleming1983_F_2percent"
+            ]
+          },
+          "sellmeier": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "B",
+              "resonance_um",
+              "wavelength_range_nm",
+              "source_url",
+              "composition",
+              "verification_status"
+            ],
+            "properties": {
+              "B": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "resonance_um": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "wavelength_range_nm": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 250,
+                  "maximum": 3500
+                }
+              },
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://",
+                "maxLength": 2000
+              },
+              "verification_status": {
+                "const": "user_supplied_unverified"
+              },
+              "composition": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dopant",
+                  "value",
+                  "unit"
+                ],
+                "properties": {
+                  "dopant": {
+                    "enum": [
+                      "F",
+                      "GeO2"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 100
+                  },
+                  "unit": {
+                    "enum": [
+                      "mol%",
+                      "wt%"
+                    ]
+                  }
+                }
+              }
+            }
           }
         },
         "allOf": [
@@ -227,6 +312,42 @@
             "then": {
               "required": [
                 "n"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "model": {
+                  "enum": [
+                    "ge_doped_sellmeier",
+                    "f_doped_sellmeier"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "oneOf": [
+                {
+                  "required": [
+                    "dataset"
+                  ],
+                  "not": {
+                    "required": [
+                      "sellmeier"
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "sellmeier"
+                  ],
+                  "not": {
+                    "required": [
+                      "dataset"
+                    ]
+                  }
+                }
               ]
             }
           }

@@ -13,6 +13,7 @@ function save(text,name){
   const a=document.createElement('a'); const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),8000);
 }
+import {validateDopedMaterial} from './research_materials_v0811.mjs';
 function validate(d){
   if(d?.schema_version!=='1.0.0')throw Error('schema_version 1.0.0 파일이 필요합니다');
   if(!d.family||!d.variant||!d.name)throw Error('family/variant/name 누락');
@@ -23,7 +24,7 @@ function validate(d){
   if(!['pec','sbc','pml'].includes(d.boundary.type))throw Error('PEC/SBC/PML 중 선택');
   for(const [k,v]of Object.entries(d.parameters))if(typeof v==='number'&&!Number.isFinite(v))throw Error(k+'가 유한수가 아님');
   for(const [k,m]of Object.entries(d.materials)){
-    if(m.model==='ge_doped_sellmeier'||m.model==='f_doped_sellmeier')throw Error(k+' Ge/F 도핑 Sellmeier 계수 미검증(TODO)');
+    validateDopedMaterial(m,d.wavelength_nm);
   }
   return d;
 }
@@ -153,8 +154,10 @@ function mount(){
     '<h3 style="margin:0">PCF Endlessly Single-Mode · 문헌 근사 구역</h3><canvas id="rf-esm-canvas" width="620" height="285" style="width:100%;max-width:620px;height:auto;display:block"></canvas>'+
     '<p id="rf-esm-interpretation"></p><p class="rf-muted">일반적인 triangular-lattice 단일 결함 PCF에서의 참고 기준 d/Λ ≲ 0.406. 유한 링, 다중 결함, 타원 구멍, 고비선형 구조에는 직접 적용되지 않습니다. <a href="https://arxiv.org/abs/physics/0307009" target="_blank" rel="noopener">Folkenberg et al. (2003)</a></p></div>'+
     '<textarea id="rf-json" spellcheck="false" aria-label="설계 JSON 수정"></textarea>'+
+    '<div class="rf-line"><button id="rf-doped-example">F 도핑 재료 예시 · 미검증</button><a href="'+ROOT+'MATERIALS_FOLLOWUP_20261204.md" target="_blank" rel="noopener">도핑 계수·입력 방법·검증 한계</a></div>'+
+    '<p class="rf-muted">2026-12-04 재료 확장: F 문헌 계수는 원문 표의 측정값 재현 검사에서 미통과입니다. Ge/F 사용자 계수는 조성·농도 단위·적용 파장·출처를 함께 입력해야 하며, 검증된 물성으로 자동 인증하지 않습니다.</p>'+
     '<p id="rf-status" role="status" aria-live="polite">프리셋 로드 대기</p>'+
-    '<p><a href="https://github.com/kimheeseo/LSCNS/tree/main/COMSOL/universal_silica_v01/fiber_research_v1" target="_blank" rel="noopener">Python 설치/실행 가이드 및 코드</a> · <a href="'+ROOT+'fiber_design.schema.json" target="_blank" rel="noopener">JSON Schema</a></p>'+
+    '<p><a href="https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/COMSOL/universal_silica_v01/fiber_research_v1/Fiber_Vector_FEM_Colab.ipynb" target="_blank" rel="noopener">Python 벡터 FEM Colab 실행</a> · <a href="https://github.com/kimheeseo/LSCNS/tree/main/COMSOL/universal_silica_v01/fiber_research_v1" target="_blank" rel="noopener">Python 설치/실행 가이드 및 코드</a> · <a href="'+ROOT+'fiber_design.schema.json" target="_blank" rel="noopener">JSON Schema</a></p>'+
     '<hr><h3>풀벡터 Python 결과 JSON</h3>'+
     '<div class="rf-line"><label for="rf-result-open" class="rf-file">mode_result.json 가져오기</label><input id="rf-result-open" type="file" accept=".json" hidden><button id="rf-example">결과 내보내기</button></div>'+
     '<p id="rf-verdict" class="rf-muted">결과가 아직 없습니다. Python에서 계산한 JSON을 선택하세요.</p>'+
@@ -176,6 +179,7 @@ function mount(){
   $('rf-json').addEventListener('input',()=>{if(output)clearResult();});
   $('rf-mode-select').addEventListener('change',renderSelectedMode);
   $('rf-use').addEventListener('click',()=>{try{updateConfig(presets[$('rf-preset').value]);}catch(e){status('로드 실패: '+e.message);}});
+  $('rf-doped-example').addEventListener('click',async()=>{try{const r=await fetch(ROOT+'benchmarks/materials_20261204/f_doped_input.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);updateConfig(await r.json());status('F 도핑 예시 적용 · 문헌 표 재현 검사 FAIL · Python 연구용 입력이며 정확도 인증 아님');}catch(e){status('도핑 예시 실패: '+e.message);}});
   $('rf-check').addEventListener('click',()=>{try{const d=validate(JSON.parse($('rf-json').value));drawESM(d);status('브라우저 기본 검사 통과. Python schema.py 상세 검증이 별도로 필요합니다.');}catch(e){status('검사 실패: '+e.message);}});
   $('rf-save').addEventListener('click',()=>{try{const d=validate(JSON.parse($('rf-json').value));save(JSON.stringify(d,null,2)+'\n',jsonName(d.name)+'.json');status('설계 JSON 다운로드 요청');}catch(e){status('저장 실패: '+e.message);}});
   $('rf-open').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>300000)throw Error('300 KB 제한');updateConfig(JSON.parse(await f.text()));}catch(err){status('파일 읽기 실패: '+err.message);}});

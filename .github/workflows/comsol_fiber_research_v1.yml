@@ -78,6 +78,8 @@ jobs:
           PY
       - name: Static web module syntax
         run: |
+          node --test COMSOL/universal_silica_v01/web/tests/test_research_materials_v0811.mjs
+          node --check COMSOL/universal_silica_v01/web/research_materials_v0811.mjs
           node --test COMSOL/universal_silica_v01/web/tests/test_result_contract_v0810.mjs
           node --check COMSOL/universal_silica_v01/web/research_architecture_v0810.mjs
           node --check COMSOL/universal_silica_v01/web/tests/browser_architecture_v0810.cjs

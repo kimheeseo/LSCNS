@@ -1,0 +1,16 @@
+✔ mesh import accepts a linear triangle but rejects nonfinite or absent boundaries (2.372494ms)
+✔ matching ignores JSON key order and detects changed geometry or mesh (1.185263ms)
+✔ web and Python dataset catalog agree and old materials remain accepted (2.970294ms)
+✔ Ge/F checks reject made-up sources, conversions, versions and extrapolation (0.667982ms)
+✔ retains independent or degenerate mode records for selector (1.673176ms)
+✔ rejects nonfinite H field in any returned mode (0.700013ms)
+✔ rejects sample coordinate and field size mismatches (0.371149ms)
+✔ result must carry the exact design; key order and integral formatting are irrelevant (1.115709ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.999663

@@ -1,3 +1,10 @@
+## 2026-12-04 — STEP 1–3 continuation: sourced doped-material input
+
+- Add named published F sample fits and explicitly sourced composition-specific user Ge/F fits; no concentration interpolation or percent-basis inference.
+- Preserve observed original-table reproduction failures at the unchanged 2e-5 tolerance; report unverified coefficient provenance.
+- Add web design validation/example, schema contract and actual mixed-FEM vs same-index constant check; preserve all 25 presets and solver assembly.
+- Keep C6v, exact special CAD and general PCF/HCF accuracy limitations visible.
+
 ## v0.8.10 — 2026-11-20 — STEP8 stable namespace and result provenance
 
 - Add lswave geometry/mesh/materials/solver/postprocess/benchmarks/reports/web API without moving or shadowing legacy files and Colab paths.

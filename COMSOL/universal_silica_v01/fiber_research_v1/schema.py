@@ -72,8 +72,10 @@ def validate_design(d):
             raise ValueError(f"{mid}: material object required")
         model=m.get("model")
         if model in ("ge_doped_sellmeier","f_doped_sellmeier"):
-            raise NotImplementedError(f"{mid}: TODO verified composition-specific Sellmeier source")
-        if model not in ("pure_silica","air","constant"):
+            try:from .materials import validate_material
+            except ImportError:from materials import validate_material
+            validate_material(m,d["wavelength_nm"])
+        elif model not in ("pure_silica","air","constant"):
             raise ValueError(f"{mid}: unknown material")
         if model=="constant":
             number(m,"n",.5,3.5)

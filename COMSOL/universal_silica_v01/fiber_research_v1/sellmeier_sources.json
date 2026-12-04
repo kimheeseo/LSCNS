@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-04",
+  "formula": "n^2-1=sum(B_i*lambda_um^2/(lambda_um^2-resonance_um_i^2))",
+  "datasets": {
+    "fleming1983_F_1percent": {
+      "model": "f_doped_sellmeier",
+      "source_url": "https://doi.org/10.1364/AO.22.003102",
+      "source_title": "Refractive index dispersion and related properties in fluorine doped silica",
+      "source_table": "Table II",
+      "wavelength_range_nm": [
+        400,
+        1700
+      ],
+      "coefficient_status": "PUBLISHED_COEFFICIENTS_FIT_CHECK_FAILED",
+      "note": "Original Table II row label retained. Percent basis was not independently verified from accessible text: no mol%/wt% conversion, no intermediate-composition interpolation. 400–1700 nm is a conservative software interval, not a claimed full fit range. Observed Table I/II mismatch exceeds the declared 2e-5 check; not a calibrated material model. TODO reconcile against authoritative full text/measurement.",
+      "B": [
+        0.69325,
+        0.3972,
+        0.86008
+      ],
+      "resonance_um": [
+        0.06724,
+        0.11714,
+        9.7761
+      ],
+      "composition": {
+        "source_row_label": "1% F",
+        "percent_basis": "TODO — do not infer mol% or wt%"
+      },
+      "table_I_check": {
+        "status": "FAIL",
+        "absolute_tolerance": 2e-05,
+        "rows": [
+          {
+            "wavelength_nm": 404.656,
+            "table_I_n": 1.46458,
+            "table_II_fit_n": 1.4645777775202011,
+            "absolute_error": 2.222479798863475e-06
+          },
+          {
+            "wavelength_nm": 1529.52,
+            "table_I_n": 1.43973,
+            "table_II_fit_n": 1.4396369022610431,
+            "absolute_error": 9.30977389568266e-05
+          }
+        ],
+        "maximum_absolute_error": 9.30977389568266e-05,
+        "scope": "Selected original Table I points; tolerance is a software check, not a publication accuracy claim."
+      }
+    },
+    "fleming1983_F_2percent": {
+      "model": "f_doped_sellmeier",
+      "source_url": "https://doi.org/10.1364/AO.22.003102",
+      "source_title": "Refractive index dispersion and related properties in fluorine doped silica",
+      "source_table": "Table II",
+      "wavelength_range_nm": [
+        400,
+        1700
+      ],
+      "coefficient_status": "PUBLISHED_COEFFICIENTS_FIT_CHECK_FAILED",
+      "note": "Original Table II row label retained. Percent basis was not independently verified from accessible text: no mol%/wt% conversion, no intermediate-composition interpolation. 400–1700 nm is a conservative software interval, not a claimed full fit range. Observed Table I/II mismatch exceeds the declared 2e-5 check; not a calibrated material model. TODO reconcile against authoritative full text/measurement.",
+      "B": [
+        0.67744,
+        0.40101,
+        0.87193
+      ],
+      "resonance_um": [
+        0.06135,
+        0.1203,
+        9.8563
+      ],
+      "composition": {
+        "source_row_label": "2% F",
+        "percent_basis": "TODO — do not infer mol% or wt%"
+      },
+      "table_I_check": {
+        "status": "FAIL",
+        "absolute_tolerance": 2e-05,
+        "rows": [
+          {
+            "wavelength_nm": 404.656,
+            "table_I_n": 1.46009,
+            "table_II_fit_n": 1.4600662086720122,
+            "absolute_error": 2.3791327987909838e-05
+          },
+          {
+            "wavelength_nm": 1693.2,
+            "table_I_n": 1.43344,
+            "table_II_fit_n": 1.4334785691796517,
+            "absolute_error": 3.8569179651615215e-05
+          }
+        ],
+        "maximum_absolute_error": 3.8569179651615215e-05,
+        "scope": "Selected original Table I points; tolerance is a software check, not a publication accuracy claim."
+      }
+    }
+  },
+  "not_substituted": {
+    "GeO2_endpoint": {
+      "source_url": "https://doi.org/10.1364/AO.23.004486",
+      "table": "II",
+      "note": "Pure GeO2 endpoint is not a composition-specific fit of Ge-doped silica; no concentration interpolation was inferred."
+    }
+  }
+}

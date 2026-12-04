@@ -6,6 +6,8 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:1500,height:1050},acceptDownloads:true});
+ // Historical-engine reproducibility only; production default-off is tested by STEP3.
+ await page.addInitScript(()=>{globalThis.LSWaveFeatures={...globalThis.LSWaveFeatures,legacyBrowserVector:true}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.TEST_BASE_URL??'http://127.0.0.1:8765/COMSOL/universal_silica_v01/web/#vwb');
  await page.locator('[data-wizard="cancel"]').click();

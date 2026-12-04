@@ -9,6 +9,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  const circle=(id,label,radius)=>({id,kind:"circle",label,enabled:true,type:"Solid",radius,sector:"360",base:"Center",x:"0[um]",y:"0[um]",rotation:"0",layer:"0[um]",layerExtra:[],selection:false,color:"None"});
  const defaults=()=>[circle("c1","Circle 1","rb"),circle("c2","Circle 2","d/2")];
  let nodes=defaults(),selected="c2",limit=null,zoom=1,gridOn=true,clipboard=null,rootLabel="Geometry 1",lengthUnit="um",panX=0,panY=0,viewExtent=null;
+ let zoomBoxMode=false,boxDrag=null,suppressBoxClick=false;
  let selectedEntityKeys=new Set(); // Individually picked Array outputs.
  let differencePickGroup=null; // null | "add" | "subtract" while selecting Difference inputs in Graphics.
  let formUnion={enabled:false,mode:"union",keepInterior:true,repair:"Automatic"};
@@ -176,7 +177,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  side.append(pane);
  const graphics=document.createElement("section");
  graphics.id="ls-cad-graphics";graphics.hidden=true;
- graphics.innerHTML=`<div class="ls-cad-graphics-bar"><b>Graphics · Geometry 1</b><span id="ls-cad-build-label">Build All</span><div><button id="ls-cad-plus" type="button" title="Zoom in">＋</button><button id="ls-cad-minus" type="button" title="Zoom out">－</button><button id="ls-cad-fit" type="button" title="Zoom Extents — fit all visible Geometry objects" aria-label="Zoom Extents">⛶</button><button id="ls-cad-grid" type="button" title="Toggle grid">▦</button></div></div><div class="ls-cad-graphics-select"><label for="ls-cad-object-select">Graphics selection</label><select id="ls-cad-object-select" aria-label="Select Geometry feature in Graphics"></select><span>빈 영역 드래그: 이동 · 휠: 확대/축소</span><span id="ls-cad-selected-entities" role="status" aria-live="polite">Selected objects: none</span></div><svg id="ls-cad-view" viewBox="0 0 640 500" aria-label="Geometry 2D graphics"></svg><p id="ls-cad-legend">2D Geometry preview · not a FEM field plot</p>`;
+ graphics.innerHTML=`<div class="ls-cad-graphics-bar"><b>Graphics · Geometry 1</b><span id="ls-cad-build-label">Build All</span><div><button id="ls-cad-plus" type="button" title="Zoom in">＋</button><button id="ls-cad-minus" type="button" title="Zoom out">－</button><button id="ls-cad-zoom-box" type="button" title="Zoom Box — drag a rectangle to zoom" aria-label="Zoom Box" aria-pressed="false">▧</button><button id="ls-cad-fit" type="button" title="Zoom Extents — fit all visible Geometry objects" aria-label="Zoom Extents">⛶</button><button id="ls-cad-grid" type="button" title="Toggle grid">▦</button></div></div><div class="ls-cad-graphics-select"><label for="ls-cad-object-select">Graphics selection</label><select id="ls-cad-object-select" aria-label="Select Geometry feature in Graphics"></select><span>빈 영역 드래그: 이동 · 휠: 확대/축소</span><span id="ls-cad-selected-entities" role="status" aria-live="polite">Selected objects: none</span></div><svg id="ls-cad-view" viewBox="0 0 640 500" aria-label="Geometry 2D graphics"></svg><p id="ls-cad-legend">2D Geometry preview · not a FEM field plot</p>`;
  main.prepend(graphics);
  const context=document.createElement("div");
  context.id="ls-cad-menu";context.className="ls-cad-menu";context.hidden=true;context.setAttribute("role","menu");
@@ -287,7 +288,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  // arrays. Changing the camera must not change shape geometry.
  function zoomExtents(){
   // Input-selection mode renders the preceding source objects instead.
-  const shapes=selectingRotateInputs&&["array","union","deleteEntities","difference"].includes(cur()?.kind)?availableInputs(cur()):compute();
+  const shapes=graphicsShapes();
   if(!shapes.length)throw Error("No visible Geometry objects to fit.");
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
   for(const shape of shapes){
@@ -459,7 +460,8 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
     $("ls-cad-selection-hint").textContent=n.kind==="deleteEntities"
      ?(selectingRotateInputs?"Select individual Geometry outputs (e.g. rot1(3)) in Graphics.":"Activate Selection to choose objects to delete.")
      :["array","union"].includes(n.kind)?(selectingRotateInputs?"Active · click input objects in Graphics. Build Selected to show the result.":"Activate Selection to edit input objects.")
-     :selectingRotateInputs?"Graphics selection active. Click an existing circle to add or remove it.":"Activate Selection to highlight/select c2 in Graphics.";
+     :n.kind==="mirror"?(selectingRotateInputs?"Click a source object to add it to Input objects; click again to remove it. Build Selected to show reflections.":"Activate Selection to edit Mirror input objects.")
+     :selectingRotateInputs?"Graphics selection active. Click an existing circle to add or remove it.":"Activate Selection to edit input objects.";
    $("ls-cad-rotate-angle-section").hidden=n.kind!=="rotate";
    $("ls-cad-rotate-center-section").hidden=n.kind!=="rotate";
    $("ls-cad-mirror-point-section").hidden=n.kind!=="mirror";
@@ -1029,8 +1031,9 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
   }
   return chosen;
  }
+ function graphicsShapes(){return selectingRotateInputs&&["mirror","array","union","deleteEntities","difference"].includes(cur()?.kind)?availableInputs(cur()):compute();}
  function svg(w,h,mini=false){
-  const shapes=!mini&&selectingRotateInputs&&["array","union","deleteEntities","difference"].includes(cur()?.kind)?availableInputs(cur()):compute();
+  const shapes=mini?compute():graphicsShapes();
   const finalMerge=formUnion.enabled&&(formUnion.mode||"union")==="union"&&!selectingRotateInputs&&shapes.length>=2&&shapes.length<=200&&shapes.every(sh=>sh.solid&&(sh.sector??360)>=359.999);
   const displayShapes=finalMerge?[buildUnionShape(shapes,{id:"root",selection:false,color:"None",keepInterior:formUnion.keepInterior})]:shapes;
   const adjacentScene=adjacentView&&!mini,showGrid=adjacentScene?adjacentGridOn:gridOn;
@@ -1147,6 +1150,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
   activeCumulativeId=null;
   if(id&&id!==selected){selectingRotateInputs=false;differencePickGroup=null;selectedEntityKeys.clear();}
   if(id==="root"||id==="fin")selected=id;else if(id&&nodes.some(n=>n.id===id))selected=id;
+  if(cur()?.kind==="mirror")selectingRotateInputs=true;
   if(selected!=="root"&&selected!=="fin"&&!cur())selected=nodes.at(-1)?.id;
   $("ls-config-pane").hidden=true;
   pane.hidden=false;graphics.hidden=false;
@@ -1163,12 +1167,12 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  }
  function hideContext(){context.hidden=true;}
  function close(){
-  selectingRotateInputs=false;differencePickGroup=null;activeCumulativeId=null;
+  setZoomBox(false);selectingRotateInputs=false;differencePickGroup=null;activeCumulativeId=null;
   if(rangeDialog.open)rangeDialog.close("cancel");
   pane.hidden=true;graphics.hidden=true;side.classList.remove("ls-config-active");document.body.classList.remove("ls-configuration-open","ls-cad-active");hideContext();
  }
  function add(kind,pos=nodes.length){
-  selectingRotateInputs=["array","union","deleteEntities"].includes(kind);differencePickGroup=null;
+  selectingRotateInputs=["mirror","array","union","deleteEntities"].includes(kind);differencePickGroup=null;
   checkpoint();const n=fresh(kind,pos);nodes.splice(pos,0,n);selected=n.id;limit=null;
   // Auto-pick only when exactly one preceding object exists.
   if(kind==="array"){
@@ -1207,7 +1211,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
   }
  }
  function finishArrayBuild(){
-  if(!["array","union","deleteEntities","difference"].includes(cur()?.kind))return;
+  if(!["mirror","array","union","deleteEntities","difference"].includes(cur()?.kind))return;
   // Fit generated Geometry outputs instead of its source-object picking view.
   selectingRotateInputs=false;differencePickGroup=null;
   if(cur()?.kind==="difference")renderDifferenceInputs(cur());
@@ -1683,12 +1687,13 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  $("ls-cad-selection").addEventListener("change",e=>{checkpoint();cur().selection=e.target.checked;$("ls-cad-physics").disabled=!e.target.checked;draw();});
  $("ls-cad-color").addEventListener("change",e=>{checkpoint();cur().color=e.target.value;draw();});
  // Scale about the current viewport center, preserving the viewed world point.
- function changeViewZoom(factor){const next=Math.max(.25,Math.min(8,zoom*factor));const ratio=next/zoom;panX*=ratio;panY*=ratio;zoom=next;draw();}
+ function changeViewZoom(factor){if(zoomBoxMode)setZoomBox(false);const next=Math.max(.25,Math.min(8,zoom*factor));const ratio=next/zoom;panX*=ratio;panY*=ratio;zoom=next;draw();}
  $("ls-cad-plus").addEventListener("click",()=>changeViewZoom(1.25));
  $("ls-cad-minus").addEventListener("click",()=>changeViewZoom(1/1.25));
- $("ls-cad-fit").addEventListener("click",()=>{try{const result=zoomExtents();draw();say("Zoom Extents: "+result.count+" Geometry object(s) fitted and centered.");}catch(e){say("Zoom Extents failed: "+e.message,true);}});
+ $("ls-cad-fit").addEventListener("click",()=>{if(zoomBoxMode)setZoomBox(false);try{const result=zoomExtents();draw();say("Zoom Extents: "+result.count+" Geometry object(s) fitted and centered.");}catch(e){say("Zoom Extents failed: "+e.message,true);}});
  $("ls-cad-grid").addEventListener("click",()=>{if(adjacentView)adjacentGridOn=!adjacentGridOn;else gridOn=!gridOn;draw();});
  $("ls-cad-view").addEventListener("click",e=>{
+  if(zoomBoxMode||suppressBoxClick){suppressBoxClick=false;return;}
   if(pmlView){
    if(pmlPickMode){
     const domain=materialDomainAtScreen(e);
@@ -1766,6 +1771,12 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  });
  $("ls-cad-object-select").addEventListener("change",e=>open(e.target.value));
  const viewport=$("ls-cad-view");let gesture=null,hovered=null;
+ const boxPlot={left:55,top:31,right:618,bottom:452};
+ function boxPoint(e){const matrix=viewport.getScreenCTM();if(!matrix)return null;const p=viewport.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(matrix.inverse());return {x:Math.max(boxPlot.left,Math.min(boxPlot.right,q.x)),y:Math.max(boxPlot.top,Math.min(boxPlot.bottom,q.y))};}
+ function setZoomBox(enabled){zoomBoxMode=enabled;boxDrag=null;viewport.querySelector("#ls-cad-zoom-rectangle")?.remove();viewport.classList.toggle("is-zoom-box",enabled);for(const btn of document.querySelectorAll("#ls-cad-zoom-box,[data-action=graphicsZoomBox]"))btn.setAttribute("aria-pressed",String(enabled));if(enabled)say("Zoom Box: drag a rectangle in Graphics; Esc cancels.");}
+ function drawBox(a,b){let rect=viewport.querySelector("#ls-cad-zoom-rectangle");if(!rect){rect=document.createElementNS("http://www.w3.org/2000/svg","rect");rect.id="ls-cad-zoom-rectangle";rect.setAttribute("pointer-events","none");rect.setAttribute("fill","#5b9ed2");rect.setAttribute("fill-opacity",".18");rect.setAttribute("stroke","#2568a2");rect.setAttribute("stroke-dasharray","5 3");viewport.append(rect);}for(const [k,v] of Object.entries({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.abs(a.x-b.x),height:Math.abs(a.y-b.y)}))rect.setAttribute(k,String(v));}
+ function applyZoomBox(a,b){const w=Math.abs(b.x-a.x),h=Math.abs(b.y-a.y);if(w<5||h<5)return false;const pw=boxPlot.right-boxPlot.left,ph=boxPlot.bottom-boxPlot.top,cx=(boxPlot.left+boxPlot.right)/2,cy=(boxPlot.top+boxPlot.bottom)/2;const extent=viewExtent??Math.max(1e-12,...graphicsShapes().map(s=>s.r+Math.hypot(s.x,s.y)));const next=Math.max(.25,Math.min(8,zoom*Math.min(pw/w,ph/h)));const ratio=next/zoom;viewExtent=extent;panX=(cx+panX-(a.x+b.x)/2)*ratio;panY=(cy+panY-(a.y+b.y)/2)*ratio;zoom=next;draw();return true;}
+ $("ls-cad-zoom-box").addEventListener("click",()=>setZoomBox(!zoomBoxMode));
  viewport.addEventListener("pointermove",e=>{
   let next=null;
   if(adjacentView){
@@ -1781,12 +1792,15 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  });
  viewport.addEventListener("pointerleave",()=>{hovered?.classList.remove("is-hovered");hovered=null;});
  viewport.addEventListener("pointerdown",e=>{
+  suppressBoxClick=false;
+  if(zoomBoxMode&&e.button===0){const start=boxPoint(e);if(!start)return;e.preventDefault();boxDrag={id:e.pointerId,start};viewport.setPointerCapture(e.pointerId);drawBox(start,start);return;}
   if(e.button!==0||selectingRotateInputs||materialPickMode||pmlPickMode||e.target.closest("[data-cad-shape]"))return;
   if(adjacentView&&adjacentPickMode&&(adjacentLevel==="Domain"?materialDomainAtScreen(e):nearestAdjacentAtScreen(e)))return;
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY};
   viewport.setPointerCapture(e.pointerId);viewport.classList.add("is-panning");
  });
  viewport.addEventListener("pointermove",e=>{
+  if(boxDrag?.id===e.pointerId){const point=boxPoint(e);if(point)drawBox(boxDrag.start,point);return;}
   if(!gesture||e.pointerId!==gesture.id)return;
   const b=viewport.getBoundingClientRect();
   if(!b.width||!b.height)return;
@@ -1795,12 +1809,13 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
   draw();
  });
  const stop=e=>{if(gesture?.id===e.pointerId){gesture=null;viewport.classList.remove("is-panning");}};
- viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);
+ viewport.addEventListener("pointerup",e=>{if(boxDrag?.id===e.pointerId){const a=boxDrag.start,b=boxPoint(e);suppressBoxClick=true;setZoomBox(false);if(b&&applyZoomBox(a,b))say("Zoom Box applied.");else say("Zoom Box cancelled: drag a larger rectangle.");return;}stop(e);});
+ viewport.addEventListener("pointercancel",e=>{if(boxDrag?.id===e.pointerId)setZoomBox(false);stop(e);});
  viewport.addEventListener("wheel",e=>{e.preventDefault();changeViewZoom(e.deltaY<0?1.15:1/1.15);},{passive:false});
  $("ls-cad-view").addEventListener("contextmenu",e=>{const s=e.target.closest("[data-cad-shape]");if(s)showMenu(e,"node",s.dataset.cadShape);});
  document.addEventListener("keydown",e=>{
   if(rangeDialog.open)return;
-   if(e.key==="Escape"){if(!context.hidden){context.hidden=true;e.stopImmediatePropagation();}else if(!pane.hidden)close();}
+   if(e.key==="Escape"){if(zoomBoxMode){setZoomBox(false);e.stopImmediatePropagation();return;}if(!context.hidden){context.hidden=true;e.stopImmediatePropagation();}else if(!pane.hidden)close();}
   if(pane.hidden||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();modify(e.shiftKey?"redo":"undo");return;}
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();modify("redo");return;}

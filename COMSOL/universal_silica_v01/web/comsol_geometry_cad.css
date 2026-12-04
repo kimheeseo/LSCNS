@@ -268,3 +268,7 @@ body.ls-comsol-shell .ls-cad-pane .ls-config-heading{position:relative}
  font-size:11px;
  padding:9px 0 5px;
 }
+
+/* One-shot rectangle zoom must override object-picking cursors. */
+#ls-cad-view.is-zoom-box,#ls-cad-view.is-zoom-box *{cursor:crosshair!important;touch-action:none}
+#ls-cad-zoom-box[aria-pressed=true]{background:#c9e2f6;border-color:#6a9cc1}

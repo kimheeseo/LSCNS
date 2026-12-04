@@ -8,6 +8,9 @@ try{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(process.env.TEST_BASE_URL||"http://127.0.0.1:8765/COMSOL/universal_silica_v01/web/",{waitUntil:"load",timeout:90000});
  await page.locator('[data-wizard="cancel"]').click();
+ // Fresh Parameters is empty; load the reference values explicitly for this sample.
+ await page.locator('.ls-model-tree [data-action="settings"]').click();
+ await page.locator('#ls-params-reset').click();
  // The legacy sample starts with two circles. Put c2 off-axis for six visible rotated copies.
  await page.locator('[data-cad-node="c2"]').click();
  await page.locator("#ls-cad-radius").fill("2.5[um]");
@@ -47,13 +50,16 @@ try{
  await page.locator('#ls-cad-menu li.has-children > ul [data-cmd="mirror"]').click();
  assert.equal(await page.locator("#ls-cad-subtitle").textContent(),"Mirror");
  assert.equal(await page.locator('#ls-cad-view [data-cad-shape="mir1"]').count(),0);
- await page.locator("#ls-cad-activate-selection").click();
  assert.equal(await page.locator("#ls-cad-activate-selection").getAttribute("aria-pressed"),"true");
  const one='rot1/c2/1',two='rot1/c2/2';
  await page.locator('#ls-cad-view [data-cad-entity="'+one+'"] .ls-cad-rendered-surface circle').dispatchEvent("click");
  await page.locator('#ls-cad-view [data-cad-entity="'+two+'"] .ls-cad-rendered-surface circle').dispatchEvent("click");
  assert.ok(await page.locator('#ls-cad-inputs [data-cad-input-ref="'+one+'"]').isChecked());
  assert.ok(await page.locator('#ls-cad-inputs [data-cad-input-ref="'+two+'"]').isChecked());
+ await page.locator('#ls-cad-view [data-cad-entity="'+one+'"] .ls-cad-rendered-surface circle').dispatchEvent("click");
+ assert.equal(await page.locator('#ls-cad-inputs [data-cad-input-ref="'+one+'"]').isChecked(),false);
+ await page.locator('#ls-cad-view [data-cad-entity="'+one+'"] .ls-cad-rendered-surface circle').dispatchEvent("click");
+ await page.locator("#ls-cad-build-selected").click();
  assert.equal(await page.locator('#ls-cad-view [data-cad-shape="mir1"]').count(),2);
  const all=await page.locator('#ls-cad-view [data-cad-shape="mir1"]').evaluateAll(els=>els.map(el=>({entity:el.getAttribute("data-cad-entity"),key:el.dataset.cadSource})));
  assert.equal(new Set(all.map(e=>e.entity)).size,2,"Mirror results must have distinct entity IDs");

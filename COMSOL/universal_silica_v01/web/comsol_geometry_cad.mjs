@@ -1433,7 +1433,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  });
  document.addEventListener("ls-open-cad",e=>open(e.detail?.id));
  document.addEventListener("ls-cad-add",e=>add(["circle","ellipse","rectangle","rotate","mirror","array","union","difference","deleteEntities"].includes(e.detail?.kind)?e.detail.kind:"circle"));
- document.addEventListener("ls-open-settings",e=>{if(e.detail?.kind==="parameters"&&!pane.hidden)close();},true);
+ document.addEventListener("ls-open-settings",e=>{if(["parameters","variables"].includes(e.detail?.kind)&&!pane.hidden)close();},true);
  $("ls-cad-close").addEventListener("click",close);
  $("ls-cad-form-enable").addEventListener("change",e=>{checkpoint();formUnion.enabled=e.target.checked;draw();});
  $("ls-cad-form-action").addEventListener("change",e=>{checkpoint();formUnion.mode=e.target.value;draw();});

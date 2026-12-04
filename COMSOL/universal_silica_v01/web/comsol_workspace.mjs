@@ -87,6 +87,7 @@ function runAction(action){
  }
  case 'openDesign':findTarget('#importDesign')?.click();return;
  case 'saveDesign':findTarget('#designBtn')?.click();return;
+ case 'variables':document.dispatchEvent(new CustomEvent('ls-open-settings',{detail:{kind:'variables'}}));return;
  case 'settings':document.dispatchEvent(new CustomEvent('ls-open-settings',{detail:{kind:'parameters'}}));return;
  case 'definitionsAdjacent':document.dispatchEvent(new CustomEvent('ls-open-adjacent-editor',{detail:{create:true}}));return;
  case 'definitionsPML':document.dispatchEvent(new CustomEvent('ls-open-pml-editor',{detail:{create:true}}));return;
@@ -138,7 +139,7 @@ function ribbonHtml(){
 const HOME_GROUPS=[
  {label:'Application',columns:[[['Application Builder',null,'application']]]},
  {label:'Model',columns:[[['Component 1','component1','component',true]],[['Add Component',null,'diamond',true]]]},
- {label:'Definitions',columns:[[['Parameters','settings','parameters',true]],[['Variables',null,'variables',true],['Functions',null,'function',true],['Parameter Case',null,'parameters',false,true]]]},
+ {label:'Definitions',columns:[[['Parameters','settings','parameters',true]],[['Variables','variables','variables',true],['Functions',null,'function',true],['Parameter Case',null,'parameters',false,true]]]},
  {label:'Geometry',columns:[[['Build All','cadBuildAll','build']],[['Import',null,'import'],['LiveLink',null,'link',true,true]]]},
  {label:'Materials',columns:[[['Add Material','waveMaterials','addMaterial',false,false,true]]]},
  {label:'Physics',columns:[[['Electromagnetic Waves, Frequency Domain','wavePhysics','physics',true]],[['Add Physics',null,'addPhysics',false,false,true]]]},
@@ -148,7 +149,7 @@ const HOME_GROUPS=[
  {label:'Layout',columns:[[['Windows',null,'windows',true]],[['Reset Desktop','resetDesktop','reset',true]]]}
 ];
 const DEFINITION_GROUPS=[
- {label:'Variables',columns:[[['Local Variables',null,'variables']]]},
+ {label:'Variables',columns:[[['Local Variables','variables','variables']]]},
  {label:'Functions',columns:[[['Analytic',null,'analytic'],['Interpolation',null,'interpolation'],['Piecewise',null,'piecewise']],[['More Functions',null,'function',true]]]},
  {label:'Selections',columns:[[['Explicit',null,'explicit'],['Complement',null,'complement'],['Adjacent','definitionsAdjacent','adjacent']],[['Ball/Disk',null,'disk'],['Box',null,'box'],['Cylinder',null,'cylinder',false,true]],[['Union',null,'union'],['Intersection',null,'intersection'],['Difference',null,'difference']],[['Colors',null,'palette',true]]]},
  {label:'Probes',columns:[[['Update Probes',null,'updateProbe']],[['Probes',null,'probe',true]]]},
@@ -221,7 +222,7 @@ function modelTreeHtml(){
    <div class="ls-tree-root">${icon('model')} LS Wave Optics (Model)</div>
    <details class="ls-tree-group" open><summary>Global Definitions</summary><div class="ls-tree-children"><button class="ls-tree-leaf" data-action="settings">${icon('settings')} Parameters 1</button><button class="ls-tree-leaf" data-action="waveMaterials">${icon('material')} Material Properties</button></div></details>
    <details class="ls-tree-group" open><summary>Component 1 (comp1)</summary><div class="ls-tree-children">
-    <details id="ls-component-definitions" class="ls-tree-group" open><summary>Definitions</summary><div class="ls-tree-children"><details id="ls-definitions-selections-group" class="ls-tree-group" hidden open><summary>Selections</summary><div class="ls-tree-children" id="ls-definitions-selections-list"></div></details><details id="ls-definitions-artificial-group" class="ls-tree-group" hidden open><summary>Artificial Domains</summary><div class="ls-tree-children" id="ls-definitions-artificial-list"></div></details><span class="ls-tree-leaf">Component Definitions (2D)</span></div></details>
+    <details id="ls-component-definitions" class="ls-tree-group" open><summary>Definitions</summary><div class="ls-tree-children"><details id="ls-definitions-selections-group" class="ls-tree-group" hidden open><summary>Selections</summary><div class="ls-tree-children" id="ls-definitions-selections-list"></div></details><details id="ls-definitions-artificial-group" class="ls-tree-group" hidden open><summary>Artificial Domains</summary><div class="ls-tree-children" id="ls-definitions-artificial-list"></div></details><button class="ls-tree-leaf" data-action="variables">a≔ Variables 1</button><span class="ls-tree-leaf">Component Definitions (2D)</span></div></details>
     <details class="ls-tree-group" open><summary data-action="geometry"><span id="ls-cad-root-name">Geometry 1</span></summary><div class="ls-tree-children"><div id="ls-geometry-node-list" aria-label="Geometry feature sequence"></div><span class="ls-tree-leaf ls-cad-union-reference">▦ Form Union (fin) · preview only</span><details id="ls-cad-cumulative-group" class="ls-tree-group" hidden open><summary>Cumulative Selections</summary><div class="ls-tree-children" id="ls-cad-cumulative-list"></div></details><div class="ls-tree-preset-group"><small>Design examples</small>${options}</div></div></details>
     <details class="ls-tree-group" open><summary data-action="waveMaterials">Materials</summary><div class="ls-tree-children"><div id="ls-cad-material-list" aria-label="Component material nodes"></div><button class="ls-tree-leaf" data-action="waveCore">${icon('material')} Core (n₁)</button><button class="ls-tree-leaf" data-action="waveCladding">${icon('material')} Cladding (n₂)</button></div></details>
     <details class="ls-tree-group" open><summary data-action="wavePhysics">Electromagnetic Waves, Frequency Domain (ewfd)</summary><div class="ls-tree-children"><button class="ls-tree-leaf" data-action="waveEquation">${icon('wave')} Wave Equation, Electric 1</button><button class="ls-tree-leaf" data-action="wavePEC">${icon('physics')} Perfect Electric Conductor 1</button><button class="ls-tree-leaf" data-action="waveInitial">${icon('settings')} Initial Values 1</button></div></details>

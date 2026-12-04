@@ -11,7 +11,7 @@
   {label:"Circle 1",type:"Solid",radius:"rb",sector:"360",base:"Center",x:"0[um]",y:"0[um]",rotation:"0",layer:"0[um]"},
   {label:"Circle 2",type:"Solid",radius:"d/2",sector:"360",base:"Center",x:"0[um]",y:"0[um]",rotation:"0",layer:"0[um]"}
  ];
- let circles=baseCircle(),selected=1,params=[],view=null;
+ let circles=baseCircle(),selected=1,params=[],variables=[],variableRow=-1,view=null;
  const fromInput=(id,other)=>{const n=Number(get(id)?.value);return Number.isFinite(n)&&n>0?n:other;};
  const precision=x=>Number(x.toPrecision(9)).toString();
  // Reference values transcribed from the user's COMSOL Parameters 1 screenshot.
@@ -50,11 +50,12 @@
  // Keep the initial parameter table empty until the user adds or imports rows.
  // Public read-only parameter service for the independent geometry editor.
  window.LSWaveParameterService={
-  snapshot:()=>({params:structuredClone(params),circles:structuredClone(circles),selected}),
-  loadProject:state=>{if(!Array.isArray(state?.params)||state.params.length>256)throw Error("Invalid Parameters project state");params=structuredClone(state.params);circles=structuredClone(state.circles||baseCircle());selected=state.selected??1;renderParameters();},
+  snapshot:()=>({params:structuredClone(params),variables:structuredClone(variables),circles:structuredClone(circles),selected}),
+  loadProject:state=>{if(!Array.isArray(state?.params)||state.params.length>256)throw Error("Invalid Parameters project state");params=structuredClone(state.params);variables=structuredClone(state.variables||[]);variableRow=-1;circles=structuredClone(state.circles||baseCircle());selected=state.selected??1;renderParameters();renderVariables();},
   evaluate:()=>evaluateAll(),
   rows:()=>params.map(p=>({...p})),
-  calculate:(value)=>{const state=evaluateAll();if(state.errors.size)throw Error([...state.errors.values()][0]);return expression(value,name=>{if(!state.values.has(name))throw Error(`Unknown parameter ${name}`);return state.values.get(name);});}
+  calculate:(value)=>{const state=evaluateAll();if(state.errors.size)throw Error([...state.errors.values()][0]);const result=expression(value,variableResolver(state),true);if(typeof result!=="number")throw Error("A real scalar is required; use real() or imag().");return result;},
+  variableRows:()=>structuredClone(variables),calculateComplex:value=>expression(value,variableResolver(evaluateAll()),true)
  };
  function tokenize(input){
   const tokens=[],re=/\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))?|([a-zA-Z_]\w*)|(\[[a-zA-Zµμ]+\])|([()+\-*/^]))/gy;
@@ -71,38 +72,73 @@
   }
   return tokens;
  }
- function expression(input,resolve){
+ // Complex scalars are represented as {re,im}; real-only expressions retain
+ // the original Number arithmetic and real-valued parameter contract.
+ function pair(v){return typeof v==="number"?{re:v,im:0}:v;}
+ function scalar(re,im){return im===0?re:{re,im};}
+ function plus(a,b){if(typeof a==="number"&&typeof b==="number")return a+b;a=pair(a);b=pair(b);return scalar(a.re+b.re,a.im+b.im);}
+ function neg(a){return typeof a==="number"?-a:scalar(-a.re,-a.im);}
+ function mul(a,b){if(typeof a==="number"&&typeof b==="number")return a*b;a=pair(a);b=pair(b);return scalar(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);}
+ function div(a,b){if(typeof a==="number"&&typeof b==="number"){if(b===0)throw Error("Division by zero");return a/b;}a=pair(a);b=pair(b);const d=b.re*b.re+b.im*b.im;if(!d)throw Error("Division by zero");return scalar((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d);}
+ function root(v,allowComplex){if(typeof v==="number"&&v>=0)return Math.sqrt(v);if(!allowComplex)throw Error("sqrt of negative value");const z=pair(v),r=Math.hypot(z.re,z.im);return scalar(Math.sqrt(Math.max(0,(r+z.re)/2)),(z.im<0?-1:1)*Math.sqrt(Math.max(0,(r-z.re)/2)));}
+ function pow(a,b){if(typeof a==="number"&&typeof b==="number")return Math.pow(a,b);if(typeof b!=="number"||!Number.isInteger(b)||Math.abs(b)>1024)throw Error("Complex powers require an integer exponent");let out=1;for(let k=0;k<Math.abs(b);k++)out=mul(out,a);return b<0?div(1,out):out;}
+ function expression(input,resolve,allowComplex=false){
   const t=tokenize(String(input)),state={i:0};
   const peek=()=>t[state.i]?.value;
   const accept=val=>{if(peek()===val){state.i++;return true;}return false;};
   function atom(){
-   const tok=t[state.i++];
-   if(!tok)throw Error("Missing operand");
+   const tok=t[state.i++];if(!tok)throw Error("Missing operand");
    if(tok.kind==="number")return tok.value;
    if(tok.value==="("){const v=add();if(!accept(")"))throw Error("Missing closing parenthesis");return v;}
    if(tok.kind==="name"){
     if(accept("(")){
      const x=add();if(!accept(")"))throw Error("Missing closing parenthesis");
-     if(tok.value==="sqrt"){if(x<0)throw Error("sqrt of negative value");return Math.sqrt(x);}
-     if(tok.value==="abs")return Math.abs(x);
-     throw Error(`Unsupported function ${tok.value}`);
+     if(tok.value==="sqrt")return root(x,allowComplex);
+     if(tok.value==="abs"){const z=pair(x);return Math.hypot(z.re,z.im);}
+     if(tok.value==="real")return pair(x).re;
+     if(tok.value==="imag")return pair(x).im;
+     throw Error("Unsupported function "+tok.value);
     }
-    return tok.value==="pi"?Math.PI:resolve(tok.value);
+    if(tok.value==="pi")return Math.PI;
+    if(tok.value==="c_const")return 299792458;
+    if(tok.value==="i"&&allowComplex)return {re:0,im:1};
+    return resolve(tok.value);
    }
-   throw Error(`Unexpected token ${tok.value}`);
+   throw Error("Unexpected token "+tok.value);
   }
-  // COMSOL-style postfix unit applies to numbers, constants, parameters,
-  // function results and parenthesized expressions alike (e.g. pi[THz]).
-  function quantity(){let v=atom();if(t[state.i]?.kind==="unit"){const u=t[state.i++].value;if(!Object.hasOwn(UNIT_SCALE,u))throw Error(`Unsupported unit [${u}]`);v*=UNIT_SCALE[u];}return v;}
-  function power(){let v=quantity();if(accept("^"))v=Math.pow(v,unary());return v;}
-  function unary(){if(accept("+"))return unary();if(accept("-"))return -unary();return power();}
-  function multiply(){let v=unary();while(peek()==="*"||peek()==="/"){const op=t[state.i++].value;const rhs=unary();if(op==="/"&&rhs===0)throw Error("Division by zero");v=op==="*"?v*rhs:v/rhs;}return v;}
-  function add(){let v=multiply();while(peek()==="+"||peek()==="-"){const op=t[state.i++].value;v+= (op==="+"?1:-1)*multiply();}return v;}
-  const result=add();
-  if(state.i!==t.length)throw Error(`Unexpected token ${peek()}`);
-  if(!Number.isFinite(result)||Math.abs(result)>1e100)throw Error("Non-finite result");
+  function quantity(){let v=atom();if(t[state.i]?.kind==="unit"){const u=t[state.i++].value;if(!Object.hasOwn(UNIT_SCALE,u))throw Error("Unsupported unit ["+u+"]");v=mul(v,UNIT_SCALE[u]);}return v;}
+  function power(){let v=quantity();if(accept("^"))v=pow(v,unary());return v;}
+  function unary(){if(accept("+"))return unary();if(accept("-"))return neg(unary());return power();}
+  function multiply(){let v=unary();while(peek()==="*"||peek()==="/"){const op=t[state.i++].value,rhs=unary();v=op==="*"?mul(v,rhs):div(v,rhs);}return v;}
+  function add(){let v=multiply();while(peek()==="+"||peek()==="-"){const op=t[state.i++].value,rhs=multiply();v=plus(v,op==="+"?rhs:neg(rhs));}return v;}
+  const result=add(),z=pair(result);
+  if(state.i!==t.length)throw Error("Unexpected token "+peek());
+  if(!Number.isFinite(z.re)||!Number.isFinite(z.im)||Math.hypot(z.re,z.im)>1e100)throw Error("Non-finite result");
+  if(!allowComplex&&typeof result!=="number")throw Error("Parameter must be real");
   return result;
  }
+ function variableResolver(state){
+  const cache=new Map(),busy=new Set();
+  function resolve(name){
+   const rows=variables.filter(v=>v.name===name);
+   if(rows.length>1||(rows.length&&state.values.has(name)))throw Error("Duplicate symbol "+name);
+   if(!rows.length){if(state.values.has(name))return state.values.get(name);throw Error("Unknown parameter or variable "+name);}
+   if(cache.has(name))return cache.get(name);
+   if(busy.has(name))throw Error("Circular variable dependency "+name);
+   busy.add(name);try{const v=expression(rows[0].expression,resolve,true);cache.set(name,v);return v;}finally{busy.delete(name);}
+  }
+  return resolve;
+ }
+ function opticalExamples(){return [
+  {name:"w",expression:"(2*pi*c_const)/l",unit:"1/s",description:"Angular frequency; define l in Parameters."},
+  {name:"eau",expression:"a-b^2/(w*(w+c*i))-gold_correction",unit:"",description:"Screenshot truncated: replace gold_correction with the missing term from the original formula."},
+  {name:"ns",expression:"sqrt(1+(B1*l^2)/(l^2-C1)+(B2*l^2)/(l^2-C2)+(B3*l^2)/(l^2-C3))",unit:"1",description:"Sellmeier formula; final term reconstructed. Define B1–B3, C1–C3 and l with consistent units."},
+  {name:"es",expression:"ns^2",unit:"1",description:"Silica relative permittivity"},
+  {name:"e1",expression:"real(eau)",unit:"1",description:"Real part of gold permittivity"},
+  {name:"e2",expression:"imag(eau)",unit:"1",description:"Imaginary part of gold permittivity"},
+  {name:"nau",expression:"sqrt(e1/2+0.5*sqrt(e1^2+e2^2))",unit:"1",description:"Standard complex-index relation; reconstructed from truncated screenshot."},
+  {name:"kau",expression:"e2/(2*nau)",unit:"1",description:"Imaginary index under the screenshot sign convention"}
+ ];}
  function evaluateAll(){
   const lookup=new Map(),values=new Map(),errors=new Map(),busy=new Set();
   params.forEach((p,i)=>{
@@ -156,6 +192,14 @@
    <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Load example parameters</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
    <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), abs(), pi, named parameters and postfix units [m], [mm], [um], [nm], [pm], [Hz], [kHz], [MHz], [GHz], [THz]. Example: 4227.2*pi[THz]. Values use SI scales internally; full dimensional analysis is not implemented. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
   </section>
+  <section id="ls-variables-view" class="ls-config-body" hidden>
+   <div class="ls-setting-line"><label>Label</label><input readonly value="Variables 1"/></div>
+   <div class="ls-config-section-title">▾ Variables</div>
+   <div class="ls-params-scroll"><table class="ls-params-table" aria-label="Component Variables"><thead><tr><th>Name</th><th>Expression</th><th>Unit</th><th>Description</th><th></th></tr></thead><tbody id="ls-variable-rows"></tbody></table></div>
+   <div class="ls-config-actions"><button id="ls-var-add" type="button">＋ Add variable</button><button id="ls-var-examples" type="button">Load optical examples</button></div>
+   <div id="ls-variable-details" hidden><label>Name:<input id="ls-var-name"/></label><label>Expression:<textarea id="ls-var-expression" rows="3" style="width:100%"></textarea></label><label>Unit:<input id="ls-var-unit"/></label><label>Description:<input id="ls-var-description"/></label><p id="ls-var-value" role="status"></p></div>
+   <p class="ls-config-help">Expressions can refer to Parameters 1 and other Variables. Supports c_const, i, real(), imag(), sqrt(), abs(). Unit column is descriptive; full dimensional analysis is not implemented. Optical examples are optional. The gold expression is incomplete in the reference image and remains unresolved until corrected.</p>
+  </section>
   <section id="ls-geometry-view" class="ls-config-body" hidden>
    <div class="ls-config-actions ls-circle-choices"><button data-ls-circle="0" type="button">◯ Circle 1 (c1)</button><button data-ls-circle="1" type="button">◉ Circle 2 (c2)</button></div>
    <div class="ls-setting-line"><label for="ls-geo-label">Label</label><input id="ls-geo-label" /></div>
@@ -181,6 +225,24 @@
   <p id="ls-config-status" class="ls-config-status" role="status" aria-live="polite"></p>`;
  sidebar.append(pane);
  const status=(txt,err=false)=>{const e=get("ls-config-status");e.textContent=txt;e.classList.toggle("error",err);};
+ function formatVariable(v){const z=pair(v);return typeof v==="number"?precision(v):precision(z.re)+(z.im<0?" - ":" + ")+precision(Math.abs(z.im))+"i";}
+ function refreshVariables(){
+  const resolve=variableResolver(evaluateAll());let chosen="";
+  variables.forEach((v,i)=>{let msg="",invalid=false;try{if(!/^[a-zA-Z_]\w*$/.test(v.name)||["pi","i","c_const"].includes(v.name))throw Error("Invalid or reserved variable name");msg=formatVariable(resolve(v.name));}catch(e){msg=e.message;invalid=true;}const tr=get("ls-variable-rows").querySelector('[data-var-row="'+i+'"]');if(tr){tr.classList.toggle("ls-param-invalid",invalid);tr.title=msg;}if(i===variableRow)chosen=msg;});
+  get("ls-var-value").textContent=chosen;
+ }
+ function selectVariable(i){variableRow=i;const v=variables[i];get("ls-variable-details").hidden=!v;if(v)for(const field of ["name","expression","unit","description"])get("ls-var-"+field).value=v[field]??"";refreshVariables();}
+ function renderVariables(){
+  const body=get("ls-variable-rows");body.replaceChildren();
+  variables.forEach((v,i)=>{const tr=newEl("tr",{"data-var-row":i});for(const field of ["name","expression","unit","description"]){const td=newEl("td"),input=newEl("input",{"data-var-field":field,"aria-label":"Variable "+field+" "+(i+1)});input.value=v[field]??"";td.append(input);tr.append(td);}const td=newEl("td"),btn=newEl("button",{"type":"button","data-var-remove":i,"aria-label":"Remove variable "+(i+1)},"×");td.append(btn);tr.append(td);body.append(tr);});
+  selectVariable(variableRow);
+ }
+ function variableChanged(){refreshVariables();document.dispatchEvent(new CustomEvent("ls-global-parameters-changed",{detail:{valid:!evaluateAll().errors.size}}));}
+ get("ls-var-add").addEventListener("click",()=>{variables.push({name:"",expression:"",unit:"",description:""});variableRow=variables.length-1;renderVariables();get("ls-var-name").focus();});
+ get("ls-var-examples").addEventListener("click",()=>{const existing=new Set(variables.map(v=>v.name));variables.push(...opticalExamples().filter(v=>!existing.has(v.name)));variableRow=Math.max(0,variables.findIndex(v=>v.name==="ns"));renderVariables();variableChanged();});
+ get("ls-variable-rows").addEventListener("click",e=>{const remove=e.target.closest("[data-var-remove]");if(remove){variables.splice(Number(remove.dataset.varRemove),1);variableRow=-1;renderVariables();variableChanged();return;}const tr=e.target.closest("[data-var-row]");if(tr)selectVariable(Number(tr.dataset.varRow));});
+ get("ls-variable-rows").addEventListener("input",e=>{const field=e.target.dataset.varField,tr=e.target.closest("[data-var-row]");if(!field||!tr)return;variableRow=Number(tr.dataset.varRow);variables[variableRow][field]=e.target.value;selectVariable(variableRow);variableChanged();});
+ for(const field of ["name","expression","unit","description"])get("ls-var-"+field).addEventListener("input",e=>{if(!variables[variableRow])return;variables[variableRow][field]=e.target.value;const input=get("ls-variable-rows").querySelector('[data-var-row="'+variableRow+'"] [data-var-field="'+field+'"]');if(input)input.value=e.target.value;variableChanged();});
  function renderParameters(){
   const body=get("ls-parameter-rows");body.replaceChildren();
   params.forEach((p,i)=>{
@@ -205,7 +267,7 @@
    value.closest("tr")?.classList.toggle("ls-param-invalid",!!err);
    value.title=err||"SI value";
   });
-  document.dispatchEvent(new CustomEvent("ls-global-parameters-changed",{detail:{valid:!calc.errors.size}}));
+  refreshVariables();document.dispatchEvent(new CustomEvent("ls-global-parameters-changed",{detail:{valid:!calc.errors.size}}));
   return calc;
  }
  function renderCircle(){
@@ -250,10 +312,11 @@
  }
  function open(kind,circle){
   view=kind;sidebar.classList.add("ls-config-active");document.body.classList.add("ls-configuration-open");pane.hidden=false;
-  get("ls-parameters-view").hidden=kind!=="parameters";get("ls-geometry-view").hidden=kind!=="geometry";
-  get("ls-config-subtitle").textContent=kind==="parameters"?"Parameters":"Circle";
+  get("ls-parameters-view").hidden=kind!=="parameters";get("ls-variables-view").hidden=kind!=="variables";get("ls-geometry-view").hidden=kind!=="geometry";
+  get("ls-config-subtitle").textContent=kind==="variables"?"Variables":kind==="parameters"?"Parameters":"Circle";
   status(kind==="parameters"?(params.length?"Edit parameter expressions, then use Geometry → Apply to run the FEM.":"No parameters defined. Add parameter or Load from File to begin."):"Editing geometry; FEM remains unchanged until Apply.");
   if(kind==="parameters")renderParameters();
+  else if(kind==="variables"){renderVariables();status("Define variables or load the optical reference examples.");}
   else{if(circle==="c1")selected=0;else if(circle==="c2")selected=1;renderCircle();}
   pane.scrollIntoView({block:"start"});
  }
@@ -377,15 +440,15 @@
  get("ls-geo-all").addEventListener("click",()=>{drawGeometry();status("Both circles refreshed in 2D preview. Radial FEM changes only after Apply.");});
  get("ls-geo-apply").addEventListener("click",apply);
  get("preset")?.addEventListener("change",()=>{params=legacyDefaults();circles=baseCircle();if(view==="parameters")renderParameters();else if(view==="geometry")renderCircle();});
- get("resetBtn")?.addEventListener("click",()=>{queueMicrotask(()=>{params=[];circles=baseCircle();get("ls-param-label").value="Parameters 1";if(view==="parameters"){renderParameters();status("No parameters defined. Add parameter or Load from File to begin.");}else if(view==="geometry")renderCircle();});});
+ get("resetBtn")?.addEventListener("click",()=>{queueMicrotask(()=>{params=[];variables=[];variableRow=-1;renderVariables();circles=baseCircle();get("ls-param-label").value="Parameters 1";if(view==="parameters"){renderParameters();status("No parameters defined. Add parameter or Load from File to begin.");}else if(view==="geometry")renderCircle();});});
  document.addEventListener("ls-open-wave-optics",()=>{if(view)close();},true);
  document.addEventListener("ls-wizard-finished",e=>{
   if(e.detail?.physics!=="ewfd"||e.detail?.study!=="mode")return;
-  params=[];circles=baseCircle();
+  params=[];variables=[];variableRow=-1;renderVariables();circles=baseCircle();
   get("ls-param-label").value="Parameters 1";
   renderParameters();
   status("New 2D model: no parameters defined. Add parameter or Load from File to begin.");
  });
- document.addEventListener("ls-open-settings",e=>open(e.detail?.kind==="geometry"?"geometry":"parameters",e.detail?.circle));
+ document.addEventListener("ls-open-settings",e=>open(e.detail?.kind==="variables"?"variables":e.detail?.kind==="geometry"?"geometry":"parameters",e.detail?.circle));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&view)close();});
 })();

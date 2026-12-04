@@ -34,9 +34,9 @@
  menu.innerHTML=groups.map(group=>'<div class="ls-def-context-group">'+group.map(item=>{
   const hasChildren=!!item.children,identifier="ls-def-context-"+count++;
   if(!hasChildren){
-   const isPML=item.label==="Perfectly Matched Layer";
+   const isPML=item.label==="Perfectly Matched Layer",isVariables=item.label==="Variables";
    return '<div class="ls-def-context-item">'+
-    '<button type="button" role="menuitem"'+(isPML?' data-definitions-command="pml" title="Add Perfectly Matched Layer"':' disabled aria-disabled="true" title="'+safe(item.label)+' — not implemented"')+'>'+
+    '<button type="button" role="menuitem"'+(isVariables?' data-definitions-command="variables" title="Add Variables"':isPML?' data-definitions-command="pml" title="Add Perfectly Matched Layer"':' disabled aria-disabled="true" title="'+safe(item.label)+' — not implemented"')+'>'+
     '<span class="ls-def-context-glyph">'+safe(item.icon||"▧")+'</span><span>'+safe(item.label)+'</span>'+
     (item.hint?'<kbd>'+safe(item.hint)+'</kbd>':'')+'</button></div>';
   }
@@ -88,6 +88,7 @@
   const button=event.target.closest("button");
   if(!button)return;
   const command=button.dataset.definitionsCommand;
+  if(command==="variables"){hide();document.dispatchEvent(new CustomEvent("ls-open-settings",{detail:{kind:"variables"}}));return;}
   if(command==="adjacent"||command==="pml"){
    hide();
    document.dispatchEvent(new CustomEvent(command==="pml"?"ls-open-pml-editor":"ls-open-adjacent-editor",{detail:{create:true}}));

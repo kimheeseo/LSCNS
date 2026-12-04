@@ -12,6 +12,10 @@ const fs=require('node:fs/promises');
   await page.waitForFunction(()=>document.querySelectorAll('#rf-preset option').length===25);
   const wizard=page.locator('#ls-startup-wizard');
   if(await wizard.isVisible()){await wizard.locator('[data-wizard="cancel"]').click();await wizard.waitFor({state:'hidden'});}
+  for(const id of ['m3-run','m3v7-run','vb-run']){
+    await page.waitForFunction(i=>document.getElementById(i)?.dataset.pythonOnly==='true',id);
+    if(!await page.locator('#'+id).isDisabled())throw Error('browser vector execution was not gated: '+id);
+  }
   await page.waitForFunction(()=>document.querySelectorAll('#rf-step3-table tr').length===3);
   for(const mode of ['hcf-selection','vector-selection']){
     await page.evaluate(m=>document.body.classList.add(m),mode);

@@ -3,6 +3,7 @@
  * Feature flag: window.LSWaveFeatures.fullVectorStudyV07=false.
  * Existing Colab JSON viewer and old M3 panel are untouched.
  */
+import {requireBrowserVectorOptIn} from './vector_execution_policy.mjs';
 import {M3_STUDY_VERSION,M3_PYTHON_REF,validateM3Study,
  estimatedTypedArrayMiB,normalizeColabJSON,referenceRunMatch} from "./m3_study_metrics_v07.mjs";
 const ENABLED=globalThis.LSWaveFeatures?.fullVectorStudyV07!==false;
@@ -193,6 +194,7 @@ function init(){
  $("m3v7-overlay-key").addEventListener("change",displayMode);
  $("m3v7-opacity").addEventListener("input",displayMode);
  $("m3v7-run").addEventListener("click",async()=>{
+  try{requireBrowserVectorOptIn();}catch(error){$('m3v7-status').textContent=error.message;return;}
   if(busy)return;
   let cfg,grids;
   try{cfg=config();grids=checkedGrids();validateM3Study(cfg,grids)}

@@ -3,6 +3,7 @@
  * Feature flag: window.LSWaveFeatures.vectorM3=false before module import.
  * Worker is static-GitHub-Pages-compatible; no server/API/WASM dependency.
  */
+import {requireBrowserVectorOptIn} from './vector_execution_policy.mjs';
 const ENABLED=globalThis.LSWaveFeatures?.vectorM3!==false && globalThis.LSWaveFeatures?.fullVectorWeb!==false;
 let worker=null,latest=null,busy=false,sequence=0;
 const $=id=>document.getElementById(id);
@@ -46,6 +47,7 @@ function init(){
  parent.querySelector(".fv-actions")?.after(section);
  const run=$("m3-run"),state=$("m3-state"),save=$("m3-json");
  run.addEventListener("click",()=>{
+  try{requireBrowserVectorOptIn();}catch(error){state.textContent=error.message;return;}
   if(busy)return;
   try{
    const input={

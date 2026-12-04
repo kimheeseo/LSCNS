@@ -51,3 +51,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python cli.py solve benchmarks/material
 웹의 **광섬유 연구 → F 도핑 재료 예시 · 미검증**을 누르면 해당 입력을 적용하고 이전 결과를 무효화한다. 웹은 벡터 고유계를 계산하지 않는다. 새 입력과 일치하는 Python 결과만 가져올 수 있다.
 
 [실제 선택 시료 6성분 FEM 결과](benchmarks/materials_20261204/mode_result.json) · [수치·시간·메모리 원자료](../../validation_report/continuation_20261204/material_validation.json) · [재개 점검표](../../validation_report/STEP1_3_CONTINUATION_20261204.md).
+
+## 브라우저 실행 정책
+
+기본 UI에서는 기존 세 실험용 JS 벡터 실행 버튼과 호출부를 차단한다. Scalar/radial 즉시 계산과 Python 결과 가져오기는 유지한다. 기존 JS 솔버 파일은 재현용으로 보존하며, 개발자가 모듈 로드 전에 `window.LSWaveFeatures.legacyBrowserVector=true`를 설정한 별도 실험 환경에서만 과거 UI 실행을 허용한다. 기본 지원 범위나 물리 검증 수준을 높이는 플래그가 아니다.

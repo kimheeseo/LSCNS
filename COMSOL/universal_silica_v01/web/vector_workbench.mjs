@@ -2,6 +2,7 @@ import {BASE,config,buildYeeGrid,sampler} from './vector_geometry.mjs?v=20261112
 import {normalizeReference,compareReference,twoCoreMetrics,nCoreMetrics,jobsFor,rowsCSV,migrateProject,SCHEMA} from './vector_study.mjs?v=20261112-m3m6-v2';
 import {DEFAULT as HCF_DEFAULT} from './hcf_designer.mjs';
 import {silicaIndex} from './solver.mjs';
+import {requireBrowserVectorOptIn} from './vector_execution_policy.mjs';
 import {evaluateM2Material} from './m2_preview_engine_v06.mjs?v=20261112-m3m6-v1';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=9)=>Number.isFinite(n)?Number(n).toPrecision(d):'미검증',exp=n=>Number.isFinite(n)?n.toExponential(3):'미검증';
@@ -108,6 +109,7 @@ function estimate(){
  }catch{}
 }
 function run(axes=[],explicitJobs=null){
+ try{requireBrowserVectorOptIn();}catch(error){$('vb-status').textContent=error.message;return;}
  if(busy)return;
  let input,jobs;try{input=readConfig();sampler(input);jobs=jobsFor(input,axes);if(explicitJobs)jobs=explicitJobs;}
  catch(error){$('vb-status').textContent='입력 오류: '+error.message;return;}

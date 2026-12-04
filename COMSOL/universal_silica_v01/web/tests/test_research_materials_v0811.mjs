@@ -1,6 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {validateDopedMaterial,DOPED_DATASETS} from '../research_materials_v0811.mjs';
+import {legacyBrowserVectorEnabled,requireBrowserVectorOptIn} from '../vector_execution_policy.mjs';
 const catalog=JSON.parse(fs.readFileSync(new URL('../../fiber_research_v1/sellmeier_sources.json',import.meta.url)));
+test('legacy browser vector UI requires explicit pre-load opt-in',()=>{
+ assert.equal(legacyBrowserVectorEnabled(),false);assert.throws(()=>requireBrowserVectorOptIn(),/Python/);
+ globalThis.LSWaveFeatures={legacyBrowserVector:true};assert.equal(legacyBrowserVectorEnabled(),true);assert.doesNotThrow(requireBrowserVectorOptIn);delete globalThis.LSWaveFeatures;
+});
 test('web and Python dataset catalog agree and old materials remain accepted',()=>{
  assert.deepEqual(Object.keys(DOPED_DATASETS).sort(),Object.keys(catalog.datasets).sort());
  for(const [key,s] of Object.entries(catalog.datasets)){assert.deepEqual(DOPED_DATASETS[key].range,s.wavelength_range_nm);assert.equal(validateDopedMaterial({model:s.model,dataset:key},1550).dataset,key)}

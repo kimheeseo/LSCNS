@@ -19,7 +19,7 @@
 | C6v | 설정 자리와 거절 안내 | 벡터 sector 경계는 현행 TODO, full domain 사용 |
 | 벡터 코어 | Nédélec/H1 1·2차, 복소 β² shift-invert, companion 비교, PML/SBC, 6성분·잔차·유한성 | SBC는 국소 근사; 일반 PCF/HCF 초저손실은 별도 수렴/외부 검증 필요 |
 | 도핑 재료 (이번 보완) | F 문헌 시료 또는 Ge/F 조성별 사용자 Sellmeier 계수; 출처·범위·단위·미검증 상태 보존 | F 문헌 fit의 선택 측정점 재현 FAIL. Ge 농도별 계수 자동 추정 없음 |
-| 웹 실행 범위 | 기존 scalar/radial 즉시 계산, Python vector 결과 가져오기·6성분 보기 | 기존 실험용 브라우저 벡터 자산은 이력으로 보존; Python 코어와 구분 |
+| 웹 실행 범위 | 기존 scalar/radial 즉시 계산, Python vector 결과 가져오기·6성분 보기 | 기존 JS 벡터 실행은 기본 비활성·호출부 차단; 비교 소스는 보존 |
 
 이 표는 **STEP 1–3 전체 완료 선언이 아니다**. 미완료/미검증 항목을 이름이나 CI 성공으로 가리지 않는다. 상세 과거 검증: [STEP 1·2](STEP1_2_V084_VERIFICATION_20261119.md), [STEP 3](STEP3_V085_VERIFICATION_20261119.md). 그 표의 V1/V4/V5 PASS_SCOPED는 명시된 합성 원형 시험에만 적용된다.
 
@@ -29,6 +29,7 @@
 - `sellmeier_sources.json`: 원문 F 계수와 표 재현 실패, 농도 기준 TODO를 함께 기록.
 - Python validator·JSON Schema·웹 validator: 동일 설계 계약. 출처/농도 단위/파장 범위 누락·잘못된 dataset·외삽 거절.
 - 웹 **F 도핑 재료 예시 · 미검증**: 실제 Python 실행 입력 적용, 이전 필드 무효화. 새 입력과 불일치하는 결과는 기존 보호 규칙으로 거절.
+- 기존 세 브라우저 벡터 UI의 실행부를 기본 차단하고 Python 안내를 연결했다. scalar 실행은 유지하며 재현용 선행 feature flag만 별도로 보존한다.
 - [실행 방법·공식·자료 출처](../universal_silica_v01/fiber_research_v1/MATERIALS_FOLLOWUP_20261204.md).
 
 ## 이번 환경에서 수행한 검증
@@ -36,7 +37,7 @@
 | 검사 | 결과 | 해석 |
 | --- | --- | --- |
 | Python 전체 unittest | **169개 통과** | 기존 회귀 + 도핑 계약/실 FEM 경로 검사 |
-| JS 단위 검사 | **8개 통과** | STEP3 결과 계약, 설계·메시 비교, 도핑 입력 계약 |
+| JS 단위 검사 | **9개 통과** | STEP3 결과 계약, 설계·메시 비교, 도핑 입력 계약 |
 | 기존 scalar M1 | **28/28 통과** | scalar 기준값/프리셋 경로 유지 |
 | F fit vs 원문 Table I | **FAIL (절대 n 기준 2e-5)** | 1% F 최대 9.30977e-5, 2% F 최대 3.85692e-5; 허용오차 완화 없음 |
 | F fit 경로 vs 같은 n의 constant FEM | 아래 두 모드 모두 차이 0 | 재료 n이 기존 FEM에 동일하게 연결됨을 확인; 물성 정확도 인증 아님 |

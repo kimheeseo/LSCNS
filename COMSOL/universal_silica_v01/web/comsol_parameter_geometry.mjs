@@ -27,9 +27,8 @@
    {name:"wlr",expression:"wl/sqrt(nbg^2-neffMax^2)",description:"Wavelength in the radial direction"}
   ];
  }
- // Preserve established solver presets on Cancel / legacy model switch.
- // A newly completed ewfd wizard (or Restore defaults) uses the nine-row
- // screenshot-based default Parameters 1 table above.
+ // Explicit legacy preset selections may populate their own parameters.
+ // Fresh models start empty; the nine reference rows are opt-in examples only.
  function legacyDefaults(){
   const wl=fromInput("wavelength_nm",1550),rc=fromInput("core_radius_um",8),rb=fromInput("outer_radius_um",40);
   const dn=Number(get("delta_n_core")?.value)||0.005;
@@ -46,7 +45,7 @@
    {name:"wlr",expression:"wl/sqrt(nbg^2-neffMax^2)",description:"Derived radial wavelength (reference only)"}
   ];
  }
- params=legacyDefaults();
+ // Keep the initial parameter table empty until the user adds or imports rows.
  // Public read-only parameter service for the independent geometry editor.
  window.LSWaveParameterService={
   snapshot:()=>({params:structuredClone(params),circles:structuredClone(circles),selected}),
@@ -148,8 +147,8 @@
    <div class="ls-setting-line"><label for="ls-param-label">Label</label><input id="ls-param-label" value="Parameters 1" /></div>
    <div class="ls-config-section-title">▾ Parameters</div>
    <div class="ls-params-scroll"><table class="ls-params-table" aria-label="Global Definitions Parameters"><thead><tr><th>Name</th><th>Expression</th><th>Value</th><th>Description</th><th></th></tr></thead><tbody id="ls-parameter-rows"></tbody></table></div>
-   <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Restore defaults</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
-   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), named parameters and [m], [mm], [um], [nm]. Values use SI units internally. All nine reference rows can be edited, removed, or supplemented. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
+   <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Load example parameters</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
+   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), named parameters and [m], [mm], [um], [nm]. Values use SI units internally. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
   </section>
   <section id="ls-geometry-view" class="ls-config-body" hidden>
    <div class="ls-config-actions ls-circle-choices"><button data-ls-circle="0" type="button">◯ Circle 1 (c1)</button><button data-ls-circle="1" type="button">◉ Circle 2 (c2)</button></div>
@@ -247,7 +246,7 @@
   view=kind;sidebar.classList.add("ls-config-active");document.body.classList.add("ls-configuration-open");pane.hidden=false;
   get("ls-parameters-view").hidden=kind!=="parameters";get("ls-geometry-view").hidden=kind!=="geometry";
   get("ls-config-subtitle").textContent=kind==="parameters"?"Parameters":"Circle";
-  status(kind==="parameters"?"Edit parameter expressions, then use Geometry → Apply to run the FEM.":"Editing geometry; FEM remains unchanged until Apply.");
+  status(kind==="parameters"?(params.length?"Edit parameter expressions, then use Geometry → Apply to run the FEM.":"No parameters defined. Add parameter or Load from File to begin."):"Editing geometry; FEM remains unchanged until Apply.");
   if(kind==="parameters")renderParameters();
   else{if(circle==="c1")selected=0;else if(circle==="c2")selected=1;renderCircle();}
   pane.scrollIntoView({block:"start"});
@@ -288,7 +287,7 @@
   const el=event.target.closest("[data-remove]");if(!el)return;params.splice(Number(el.dataset.remove),1);renderParameters();
  });
  get("ls-params-add").addEventListener("click",()=>{let i=1;while(params.some(p=>p.name==="p"+i))i++;params.push({name:"p"+i,expression:"1",description:"Custom parameter"});renderParameters();});
- get("ls-params-reset").addEventListener("click",()=>{params=defaults();renderParameters();status("Parameters 1 restored to the nine reference defaults. All values remain editable.");});
+ get("ls-params-reset").addEventListener("click",()=>{params=defaults();renderParameters();status("Nine reference example parameters loaded. All values remain editable.");});
 
  // COMSOL-style parameter imports, without changing the physical solver on upload.
  function csvCells(line,delimiter=","){
@@ -372,14 +371,14 @@
  get("ls-geo-all").addEventListener("click",()=>{drawGeometry();status("Both circles refreshed in 2D preview. Radial FEM changes only after Apply.");});
  get("ls-geo-apply").addEventListener("click",apply);
  get("preset")?.addEventListener("change",()=>{params=legacyDefaults();circles=baseCircle();if(view==="parameters")renderParameters();else if(view==="geometry")renderCircle();});
- get("resetBtn")?.addEventListener("click",()=>{queueMicrotask(()=>{params=legacyDefaults();circles=baseCircle();if(view==="parameters")renderParameters();else if(view==="geometry")renderCircle();});});
+ get("resetBtn")?.addEventListener("click",()=>{queueMicrotask(()=>{params=[];circles=baseCircle();get("ls-param-label").value="Parameters 1";if(view==="parameters"){renderParameters();status("No parameters defined. Add parameter or Load from File to begin.");}else if(view==="geometry")renderCircle();});});
  document.addEventListener("ls-open-wave-optics",()=>{if(view)close();},true);
  document.addEventListener("ls-wizard-finished",e=>{
   if(e.detail?.physics!=="ewfd"||e.detail?.study!=="mode")return;
-  params=defaults();circles=baseCircle();
+  params=[];circles=baseCircle();
   get("ls-param-label").value="Parameters 1";
   renderParameters();
-  status("New 2D model: nine COMSOL reference parameters loaded. Edit any row or use Load from File.");
+  status("New 2D model: no parameters defined. Add parameter or Load from File to begin.");
  });
  document.addEventListener("ls-open-settings",e=>open(e.detail?.kind==="geometry"?"geometry":"parameters",e.detail?.circle));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&view)close();});

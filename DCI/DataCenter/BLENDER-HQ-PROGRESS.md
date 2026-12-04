@@ -180,3 +180,15 @@ Release: `20261204-tour-fix11`.
 - White Zone entry (stage 5, index 4) retains all campus building zones and equipment context around the mantrap, including the Hall entrance. Other stages retain their existing visibility policy. Gate animation and entry alignment remain unchanged.
 
 Validation: 121 focused Node tests passed. Ten new regression cases execute the actual visitor positioning/movement wrappers at 390/1200 pixel widths, check left/right drag and keyboard displacement without recenter/collision, retain stage-5 Hall/Gray building meshes, and assert one named front plaque per Network rack. Previous zone, GLB, rack motion and gate policy tests passed. Inline JS parsing, module syntax and diff whitespace passed. No full-suite or browser/FPS success is claimed: three previously documented unrelated baseline failures remain excluded, and the local Chromium launcher could not start because its `/usr/lib/chromium/chromium` executable is absent.
+
+
+## Visitor stages 6/8: single-rack entry and responsive controls — 2026-12-04
+
+Release: `20261204-rack-visit12`.
+
+- Stage 6/8 scene clicks on mechanical racks enter the existing rack-only view, open the door and pause automatic visitor progression. MMR/Carrier handoff now use the existing inspectable network rack component model; original asset IDs, layout and quantities remain. MMR bay/cage scene selections delegate to their associated real rack. Colocation cage itself remains a room/enclosure, not an invented rack.
+- Return/Escape from a stage-8 rack restores the same checklist location and stage, instead of sending it to the Hall/first task. The sidebar internal-view button also supports the selected stage-8 rack.
+- Root cause of blocked controls: visitor capture guard allowed obsolete `#ls3dRackControls` while the active panel is `#ls3dRackMotionControls`. Both direct and sidebar-dispatched synthetic button clicks are now allowed, while unrelated visitor navigation remains guarded. Retained legacy/fallback rack controls are also allowed.
+- Network pinned controls now include switch/connection-module pull/reinstall, next module and optical cassette. MMR/ODF/Carrier are identified as network module racks, rather than compute servers. Simulation pause remains unchanged; manual mechanical interpolation continues on the existing frame loop.
+
+Validation: all 130 focused Node tests passed. Nine added cases execute the actual capture guard, action listener and sidebar runRackAction dispatch; they verify GPU/MMR/Carrier/ODF/Colocation module extraction/reinstallation with paused simulation, a single moving module, door/cassette response and stage-preserving rack entry/exit. Existing navigation, geometry, rack and prior-zone regressions passed. Updated the old network pin expectation to require both switch slide and cassette controls. Inline script parse/module syntax/diff checks passed. Full repository suite and actual browser WebGL/FPS remain unverified; prior unrelated baseline failures are outside this focused suite.

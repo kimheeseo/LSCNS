@@ -160,7 +160,7 @@ export function createRackComponentKit(THREE,{cube}){
     ...(networkRack?[{kind:'lc-adapter-panel',label:'LC duplex 어댑터 패널 · 12포트 예시',top:count-6,units:1,color:'#337ba3'}]:[]),
     {kind:'odf',label:'ODF 및 광 카세트',top:count-3,units:2,color:'#537e94'}
   ];
-  const network=/core|spine|leaf|odf|mmr|switch/i.test(a.type);
+  const network=/core|spine|leaf|odf|mmr|switch|carrier handoff/i.test(a.type);
   const storage=/storage/i.test(a.type);
   const isGpu=/gpu/i.test(a.type);
   const serverType=network?'network-switch':storage?'storage':'server';

@@ -49,5 +49,7 @@ test('Storage rack controls its shelf and drive; server racks control server tra
  const storage=mechanicalButtons('Storage rack',{targetSlide:1},{driveTarget:1});
  assert.deepEqual(storage.map(a=>a.code),['front-door','server-slide','drive-toggle','next-drive']);
  assert.equal(storage[1].label,'스토리지 쉘프 넣기');assert.equal(storage[2].label,'드라이브 넣기');
- assert.equal(mechanicalButtons('Top-of-Rack switch')[1].code,'cassette-slide');
+ const network=mechanicalButtons('Top-of-Rack switch');
+ assert.equal(network[1].code,'server-slide');assert.match(network[1].label,/스위치/);
+ assert.ok(network.some(b=>b.code==='cassette-slide'));
 });

@@ -7,6 +7,7 @@ export function mechanicalButtons(type,m={},rails={}){
   {code:'next-drive',label:'다음 드라이브 선택'}];
  if(/gpu|compute|server|co-location/i.test(type))return [door,slide('서버 트레이'),
   {code:'previous-server',label:'이전 서버 선택'},{code:'next-server',label:'다음 서버 선택'}];
+ if(/switch|core|spine|leaf|mmr|carrier|odf/i.test(type))return [door,slide(/mmr|carrier|odf/i.test(type)?'접속 모듈':'스위치'),{code:'next-server',label:'다음 모듈 선택'},{code:'cassette-slide',label:m.targetCassette?'광 카세트 넣기':'광 카세트 빼기',pressed:!!m.targetCassette}];
  return [door,{code:'cassette-slide',label:m.targetCassette?'광 카세트 넣기':'광 카세트 빼기',pressed:!!m.targetCassette}];
 }
 export function pinnedMechanicalHeight(rows=1){return Number(rows)>1?'184px':'132px';}

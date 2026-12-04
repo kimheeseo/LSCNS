@@ -192,3 +192,14 @@ Release: `20261204-rack-visit12`.
 - Network pinned controls now include switch/connection-module pull/reinstall, next module and optical cassette. MMR/ODF/Carrier are identified as network module racks, rather than compute servers. Simulation pause remains unchanged; manual mechanical interpolation continues on the existing frame loop.
 
 Validation: all 130 focused Node tests passed. Nine added cases execute the actual capture guard, action listener and sidebar runRackAction dispatch; they verify GPU/MMR/Carrier/ODF/Colocation module extraction/reinstallation with paused simulation, a single moving module, door/cassette response and stage-preserving rack entry/exit. Existing navigation, geometry, rack and prior-zone regressions passed. Updated the old network pin expectation to require both switch slide and cassette controls. Inline script parse/module syntax/diff checks passed. Full repository suite and actual browser WebGL/FPS remain unverified; prior unrelated baseline failures are outside this focused suite.
+
+
+## Hot/cold aisle ceiling overview — 2026-12-04
+
+Release: `20261204-aisle-top13`.
+
+The two existing Hot/Cold Aisle checklist entries (currently server-hall stage 6) now open the same ceiling overview of both lanes and three rack rows. Other scene geometry, buildings, routes and people are hidden while this educational view is active; normal visibility resumes on leaving the aisle entries. The isolated rack views and stage-8 controls remain unchanged.
+
+The overview derives its 15 simplified rack footprints and aisle gaps from existing GPU/storage asset coordinates: row centers -2/7/16, cold lane 2.5 and hot lane 11.5 in world Z. No asset positions, quantities or BOM calculations change. Blue/red fronts and exhaust edges illustrate opposed fronts around the cold aisle and opposed exhausts around the hot aisle; the UI labels this as a concept layout, not a CFD/thermal result. Floor labels identify cold supply/front-to-front and hot return/rear-to-rear. The legacy renderer receives the same footprint-only diagram.
+
+Validation: all 135 focused Node tests passed. Five new checks cover actual rack/aisle gaps, no footprint overlap, phone/desktop ceiling-camera fitting, top-facing lane text, label disposal/rebuild, and execution of both real checklist positioning branches. Previous rack buttons, visitor navigation and zone regressions passed. Inline scripts/module syntax and whitespace passed. Actual browser graphics/FPS remain unverified; the focused suite does not claim full repository CI success.

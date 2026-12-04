@@ -1,18 +1,19 @@
-import {createBlenderDetail} from './blender-detail.mjs?v=20261204-rack-visit12';
-import {mechanicalButtons} from './rack-mechanical-policy.mjs?v=20261204-rack-visit12';
+import {createAisleOverview,aisleLayout} from './aisle-overview.mjs?v=20261204-aisle-top13';
+import {createBlenderDetail} from './blender-detail.mjs?v=20261204-aisle-top13';
+import {mechanicalButtons} from './rack-mechanical-policy.mjs?v=20261204-aisle-top13';
 import {createRackHardwareDetail} from './rack-hardware-detail.mjs?v=20261118-all-rack-components-v1';
-import {registerRackSurfaceParts} from './rack-universal-picking.mjs?v=20261204-rack-visit12';
+import {registerRackSurfaceParts} from './rack-universal-picking.mjs?v=20261204-aisle-top13';
 import {createRackXray} from './rack-xray.mjs?v=20261107-workspace';
 import {isVisiblePickObject,describeEquipment} from './scene-inspection.mjs?v=20261024-product-click';
 import { applyRackCamera, rackFocusActive } from './rack-camera-policy.mjs?v=20261115-free-camera-v7';
 import * as THREE from 'three';
-import { createArchitectureKit, usesDedicatedAisles } from './architecture.mjs?v=20261204-rack-visit12';
-import { createEquipmentFactory } from './equipment-factory.mjs?v=20261204-rack-visit12';
+import { createArchitectureKit, usesDedicatedAisles } from './architecture.mjs?v=20261204-aisle-top13';
+import { createEquipmentFactory } from './equipment-factory.mjs?v=20261204-aisle-top13';
 import { createNpcCharacterFactory } from './npc-characters.mjs?v=20261025-visitor-motion';
 import { createVisitorSecurity } from './visitor-security.mjs?v=20261025-visitor-checkin';
 import { createNpcNavigation } from './npc-navigation.mjs?v=20261015-step07';
 import { createInspectionFSM } from './inspection-fsm.mjs?v=20261015-step08c';
-import { createRackComponentKit } from './rack-components.mjs?v=20261204-rack-visit12';
+import { createRackComponentKit } from './rack-components.mjs?v=20261204-aisle-top13';
 import { createRackDoorControls } from './rack-door-controls.mjs?v=20261015-step11';
 import { createRackServerRails } from './rack-server-rails.mjs?v=20261027-rack-roles-v1';
 import { createRackOpticalCassette } from './rack-optical-cassette.mjs?v=20261118-whole-cable-picking-v2';
@@ -21,9 +22,9 @@ import { createRackPatchCord } from './rack-patch-cord.mjs?v=20261118-all-rack-c
 import { createRackOpticalPatchDesign } from './rack-optical-patch-design.mjs?v=20261102-patch-component-guide-v1';
 import { createRackLcAdapterDesign } from './rack-lc-adapter-design.mjs?v=20261101-lc-odf-design-v1';
 import { createOdfSmallFiberBox } from './odf-small-fiber-box.mjs?v=20261101-odf-small-design-v4';
-import { createZoneSpecializations } from './zone-specializations.mjs?v=20261204-rack-visit12';
+import { createZoneSpecializations } from './zone-specializations.mjs?v=20261204-aisle-top13';
 import { createCampusMEPRoutes } from './campus-mep-routes.mjs?v=20261015-step17';
-import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261204-rack-visit12';
+import { createViewportPolicy, createCameraOcclusion, layoutSceneOverlays } from './scene-viewport-policy.mjs?v=20261204-aisle-top13';
 import { createRackPanelDisclosure } from './rack-panel-disclosure.mjs?v=20261115-server-storage-v6';
 import { createVisualFinish } from './visual-finish.mjs?v=20261126-visual-hq-v1';
 
@@ -141,6 +142,7 @@ export function createSceneAdapter(T, canvas) {
     diagnostic.architecture=architecture.summary;
   }
   const blenderDetail=createBlenderDetail(THREE);
+  const aisleOverview=createAisleOverview(THREE,{cube});world.add(aisleOverview.root);
   const equipmentFactory=createEquipmentFactory(THREE,{cube,cylinder,material,boxGeometry});
   function disposeAsset(item) {
     if(!item)return;
@@ -1461,6 +1463,7 @@ export function createSceneAdapter(T, canvas) {
     camera.far=Math.max(600,view.far||600);
     camera.updateProjectionMatrix();
     if(inspectedScenePart&&((flags.inspect&&!inspectedScenePart.assetId)||sceneInspectionContext!==T.currentZone+'|'+T.facilityMode+'|'+T.selected?.id))clearInspectionSelection();
+    peopleRoot.visible=true;routeRoot.visible=true;
     zoneScene(flags, dt);
     refreshAssets(flags,dt);
     updateTourFocus(flags);
@@ -1487,6 +1490,10 @@ export function createSceneAdapter(T, canvas) {
     security.root.visible=securityState.active&&!flags.inspect&&!flags.coloTour;
     refreshPeople(flags);
     diagnostic.security=security.diagnostic();
+    const aisleOnly=!!flags.tourActive&&['cold','hot'].includes(flags.tourFocus);
+    aisleOverview.update(aisleOnly?aisleLayout(T.visibleAssets()):null,aisleOnly);
+    assetRoot.visible=!aisleOnly;
+    if(aisleOnly){zoneRoot.visible=false;routeRoot.visible=false;peopleRoot.visible=false;security.root.visible=false;tourAisles.visible=false;zoneExtras.mmr.root.visible=false;zoneExtras.colocation.root.visible=false;}
     renderer.render(scene,camera);
     diagnostic.frames = ++frames;
     fpsFrames++;const now=performance.now(),elapsed=now-fpsStart;
@@ -1565,6 +1572,7 @@ export function createSceneAdapter(T, canvas) {
     clearSceneInspection();
     navigation.reset();inspection.reset();
     cameraOcclusion.dispose();
+    aisleOverview.dispose();
     zoneExtras.dispose();
     mepRoutes.dispose();
     if(rackHud){rackHud.remove();rackHud=null;}selectedRackPart=null;

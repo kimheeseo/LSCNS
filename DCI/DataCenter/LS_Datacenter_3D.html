@@ -1010,7 +1010,7 @@ addLog('INFO','캠퍼스 시뮬레이션 세션 시작 · 모든 값은 교육·
 updateNote();compare();updateMarkers();
 Object.assign(window.__LS3D_TEST__,{scenarioDefs:configs,compareValue:compareValue,addEventLog:addLog,scenarioElapsed:function(){return Math.max(0,simTime-scenarioStart)},get redundancy(){return redundancy},set redundancy(v){redundancy=v},get samples(){return samples},get logs(){return logs},get currentStage(){return currentStage()},get currentMetrics(){return metrics()},refreshTimeAxisCompare:compare});Object.defineProperty(window.__LS3D_TEST__,'scenario',{configurable:true,get:function(){return scenario}});
 })();
-</script><script src="./visitor-tour-policy.js?v=20261204-rack-visit12"></script><script src="./server-room-geometry.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Extensions.js?v=20261202-no-start-guide-v1"></script><script src="./LS_Datacenter_3D_Phase2A.js?v=20261031-navigation-v1"></script><script src="./LS_Datacenter_3D_Phase2B.js?v=20261011-462-phase4"></script><script src="./phase7-bom-engine.js?v=20261011-phase7-hardening"></script><script src="./phase7-compatibility.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Phase6.js?v=20261026-hall-ui"></script><script src="./LS_Datacenter_3D_Phase7.js?v=20261026-hall-ui"></script><script>
+</script><script src="./visitor-tour-policy.js?v=20261204-aisle-top13"></script><script src="./server-room-geometry.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Extensions.js?v=20261202-no-start-guide-v1"></script><script src="./LS_Datacenter_3D_Phase2A.js?v=20261031-navigation-v1"></script><script src="./LS_Datacenter_3D_Phase2B.js?v=20261011-462-phase4"></script><script src="./phase7-bom-engine.js?v=20261011-phase7-hardening"></script><script src="./phase7-compatibility.js?v=20261011-phase7-hardening"></script><script src="./LS_Datacenter_3D_Phase6.js?v=20261026-hall-ui"></script><script src="./LS_Datacenter_3D_Phase7.js?v=20261026-hall-ui"></script><script>
 /* Visitor tour: educational simulation; no identity/biometric collection. */
 (function(){
 'use strict';
@@ -1044,7 +1044,7 @@ const steps=[
 ['visitor-mantrap','내문 열림 · 안내자 동행','이중 인증 완료 후 내문이 열리고, 안내자와 서버홀로 이동하는 장면입니다.']]],
 ['White Zone · 서버홀','컨테인먼트 → 랙 내부 → 전원 분배 순서로 관찰합니다.',[
 ['tor-a','콜드 아일 관찰','랙 전면에 찬 공기를 공급합니다. 전면 흡입·후면 배기와 통로 분리를 확인합니다.'],
-['tor-b','핫 아일·컨테인먼트 관찰','랙 후면의 뜨거운 공기를 분리해 냉각 계통으로 되돌립니다. 바닥의 청색/주황색 통로를 비교하세요.'],
+['tor-b','핫 아일·컨테인먼트 관찰','랙 후면의 뜨거운 공기를 분리해 냉각 계통으로 되돌립니다. 천장 시점에서 파란 냉기 통로와 빨간 배기 통로를 비교하세요.'],
 ['tor-a','랙 내부 관찰 · 내부 보기','서버·상단 ToR 스위치·광/구리 케이블·A/B 전원·레일을 살펴봅니다. 「랙 내부 보기」로 기존 상세 해석 화면을 열 수 있습니다.'],
 ['visitor-rpp','RPP · Rack Power Panel 관찰','RPP는 상위 분전반 전원을 A/B 랙 회로로 분기합니다. 차단기 열과 빨강·파랑 이중화 케이블을 확인합니다.'],
 ['tor-a','랙 PDU 관찰','랙 PDU가 서버 PSU로 전원을 분배합니다. RPP와 랙 PDU를 구분합니다.']]],
@@ -1184,7 +1184,14 @@ updateWalk=function(dt){
 };
 function visitorTaskAction(){return index===0&&task===0?'write':avatarWalking?'walk':'idle';}
 function visualTaskIndex(){const rows=steps[index]?.[2]||[];if(!active||!rows.length)return task;if(focusedTask!==null)return focusedTask;return Math.min(rows.length-1,Math.floor(((stageDuration()-remainingMs)/stageDuration())*rows.length));}
-drawScene=function(){if(active&&tourFocus==='pdu'){tri=[];wire=[];transparent=[];for(const side of [-1,1]){const x=selected.x+side*.62,z=selected.z;box(x,.3,z,.26,selected.h*.79,.25,side<0?'#f6c86a':'#67c8e6');for(let k=0;k<12;k++)box(x,.5+k*selected.h*.058,z+.15,.16,.14,.05,'#203d4e');}return;}if(active&&tourFocus==='rack'&&rackIsolateActive){tri=[];wire=[];transparent=[];drawRack(selected,selected.type==='Top-of-Rack switch');return;}if(active&&tourFocus==='ups'){tri=[];wire=[];transparent=[];drawUPS(selected);return;}baseDraw();if(!active||el('detailModal').classList.contains('show')||tourFocus==='cold'||tourFocus==='hot'){if(active&&facilityMode!=='server-room'&&(tourFocus==='cold'||tourFocus==='hot')){box(-6,.16,aisleZ.cold,20,.05,3.2,'#168dff');box(-6,.16,aisleZ.hot,20,.05,3.2,'#f03940');}return;}if(eye&&Math.hypot(eye[0]-walkPos[0],eye[2]-walkPos[2])>.8)drawVisitorAvatar(visitorTaskAction());const vtask=visualTaskIndex(),a=assetMap.get(steps[index][2][vtask][0]);if(!a)return;
+drawScene=function(){if(active&&(tourFocus==='cold'||tourFocus==='hot')){
+ tri=[];wire=[];transparent=[];
+ const racks=baseAssets().filter(a=>a.zone==='hall'&&/^(gpu-\d+-\d+|storage(?:-\d+)?)$/.test(a.id));
+ const rows=[...new Set(racks.map(a=>a.z))].sort((a,b)=>a-b);
+ const lo=Math.min(...racks.map(a=>a.x-a.w/2)),hi=Math.max(...racks.map(a=>a.x+a.w/2));
+ for(let i=0;i<2;i++){const near=racks.filter(a=>a.z===rows[i]),far=racks.filter(a=>a.z===rows[i+1]);const z1=Math.max(...near.map(a=>a.z+a.d/2)),z2=Math.min(...far.map(a=>a.z-a.d/2));box((lo+hi)/2,.015,(z1+z2)/2,hi-lo,.04,z2-z1,i?'#ed3e48':'#168dff');}
+ for(const a of racks){box(a.x,.08,a.z,a.w,.18,a.d,'#788d99');const front=rows.indexOf(a.z)===1?-1:1;box(a.x,.275,a.z+front*(a.d/2-.12),a.w*.91,.025,.2,'#57c7ff');box(a.x,.275,a.z-front*(a.d/2-.12),a.w*.91,.025,.2,'#ff7a7f');}return;
+}if(active&&tourFocus==='pdu'){tri=[];wire=[];transparent=[];for(const side of [-1,1]){const x=selected.x+side*.62,z=selected.z;box(x,.3,z,.26,selected.h*.79,.25,side<0?'#f6c86a':'#67c8e6');for(let k=0;k<12;k++)box(x,.5+k*selected.h*.058,z+.15,.16,.14,.05,'#203d4e');}return;}if(active&&tourFocus==='rack'&&rackIsolateActive){tri=[];wire=[];transparent=[];drawRack(selected,selected.type==='Top-of-Rack switch');return;}if(active&&tourFocus==='ups'){tri=[];wire=[];transparent=[];drawUPS(selected);return;}baseDraw();if(!active||el('detailModal').classList.contains('show')||tourFocus==='cold'||tourFocus==='hot'){if(active&&facilityMode!=='server-room'&&(tourFocus==='cold'||tourFocus==='hot')){box(-6,.16,aisleZ.cold,20,.05,3.2,'#168dff');box(-6,.16,aisleZ.hot,20,.05,3.2,'#f03940');}return;}if(eye&&Math.hypot(eye[0]-walkPos[0],eye[2]-walkPos[2])>.8)drawVisitorAvatar(visitorTaskAction());const vtask=visualTaskIndex(),a=assetMap.get(steps[index][2][vtask][0]);if(!a)return;
 if(facilityMode!=='server-room'&&currentZone==='hall'&&!rackIsolateActive){box(-6,.16,aisleZ.cold,20,.05,3.2,'#168dff');box(-6,.16,aisleZ.hot,20,.05,3.2,'#f03940');}
 if(a.id==='visitor-mantrap')drawVisitorMantrap(a,vtask);
 line([a.x-1,.2,a.z+a.d/2+1],[a.x+1,.2,a.z+a.d/2+1],'#68f1c7');};
@@ -1193,7 +1200,18 @@ function position(target=task){el('sceneName').style.color='';tourFocus=null;if(
 // The briefing room is open on its negative-Z side; frame its board, desks and instructor from the entrance.
 const briefingView=index===2&&a.id==='visitor-lobby';
 if(briefingView){x=a.x;z=a.z-a.d/2-.2;walkPitch=.11;}
-if(index===5&&(target===0||target===1)){const cold=target===0;tourFocus=cold?'cold':'hot';tourOrbit(a,Math.PI*.5,.43,15,[-4,0.65,aisleZ[tourFocus]]);el('sceneName').textContent=cold?'COLD AISLE · 냉기 통로':'HOT AISLE · 열기 통로';el('sceneName').style.color=cold?'#59baff':'#ff777b';el('sceneInfo').textContent=cold?'파란색 · 랙 흡입 냉기':'빨간색 · 랙 배기 열기';return;}
+if(index===5&&(target===0||target===1)){
+ const cold=target===0;tourFocus=cold?'cold':'hot';
+ const racks=baseAssets().filter(a=>a.zone==='hall'&&/^(gpu-\d+-\d+|storage(?:-\d+)?)$/.test(a.id));
+ const minX=Math.min(...racks.map(a=>a.x-a.w/2)),maxX=Math.max(...racks.map(a=>a.x+a.w/2));
+ const minZ=Math.min(...racks.map(a=>a.z-a.d/2)),maxZ=Math.max(...racks.map(a=>a.z+a.d/2));
+ const rect=el('viewport').getBoundingClientRect(),aspect=Math.max(.35,rect.width/Math.max(1,rect.height));
+ const distance=Math.max(maxZ-minZ+4,(maxX-minX+4)/aspect)/(2*Math.tan(Math.PI/8))*1.24;
+ tourOrbit(a,0,Math.PI/2-.001,distance,[(minX+maxX)/2,.1,(minZ+maxZ)/2]);
+ el('sceneName').textContent='천장 시점 · HOT / COLD AISLE';el('sceneName').style.color=cold?'#59baff':'#ff777b';
+ el('sceneInfo').textContent='파랑: 전면 ↔ 전면 · 냉기 공급 / 빨강: 후면 ↔ 후면 · 배기 회수 · 개념 배치';
+ el('visitorViewLabel').textContent='아일 배치 전체 보기 · 천장에서 내려다보기';return;
+}
  if(index===5&&(target===2||target===4)){showTourRack(target===4);return;}
 const parkingView=index===0&&a.id==='visitor-parking';
  // Stand just outside the parking bays, offset from the center so the writing
@@ -1360,7 +1378,7 @@ if(new URLSearchParams(location.search).get('visitor')==='1'){start();if(new URL
 
 })();
 
-</script><script type="module" src="./ls3d-three/bootstrap.mjs?v=20261204-rack-visit12"></script><script>
+</script><script type="module" src="./ls3d-three/bootstrap.mjs?v=20261204-aisle-top13"></script><script>
 (()=>{'use strict';
 const FIRST_KEY='ls3d-first-guide-v481';
 const css=document.createElement('style');

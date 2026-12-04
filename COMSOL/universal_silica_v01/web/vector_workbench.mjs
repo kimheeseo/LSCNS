@@ -341,7 +341,7 @@ function setLayout(legacy,persist=true){
  if(persist)try{localStorage.setItem('LSWave.workflow.legacy',String(legacy));}catch{}
 }
 function mountTree(){
- const tree=document.querySelector('.ls-model-tree'),root=document.createElement('div');root.id='vb-tree';root.innerHTML='<strong>M3–M6 · Model workflow</strong>'+[['geometry','1 · Geometry'],['materials','2 · Materials'],['physics','3 · Physics · Mode analysis'],['mesh','4 · Mesh'],['study','5 · Study'],['results','6 · Results']].map(([id,label])=>`<button data-vb-node="${id}">${label}</button>`).join('');tree?.prepend(root);
+ const tree=document.querySelector('.ls-model-tree'),root=document.createElement('details');root.id='vb-tree';root.innerHTML='<summary><strong>M3–M6 · Model workflow</strong></summary>'+[['geometry','1 · Geometry'],['materials','2 · Materials'],['physics','3 · Physics · Mode analysis'],['mesh','4 · Mesh'],['study','5 · Study'],['results','6 · Results']].map(([id,label])=>`<button data-vb-node="${id}">${label}</button>`).join('');tree?.prepend(root);
  root.addEventListener('click',e=>{
   const id=e.target.closest('[data-vb-node]')?.dataset.vbNode;if(!id)return;
   if(id==='geometry'){document.dispatchEvent(new CustomEvent('ls-open-cad',{detail:{id:'root'}}));show('m5');}

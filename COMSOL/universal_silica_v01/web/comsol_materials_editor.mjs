@@ -11,6 +11,7 @@
  if(!sidebar||!tree||$("ls-materials-editor"))return;
  const safe=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const materials=[];
+ const PRESETS={air:{label:"Air",real:"1",imag:"0",properties:["refractive-index","relative-permeability","relative-permittivity"],basicPropertyValues:{"relative-permeability":"1","relative-permittivity":"1"}},silica:{label:"Fused Silica",real:"ns",imag:"0",properties:["refractive-index","electrical-conductivity","relative-permeability"],basicPropertyValues:{"electrical-conductivity":"0","relative-permeability":"1"}}};
  let activeId=null,manualPick=false,warning="",menuOpen=false,lastDomainSignature="",contextMaterialId=null,propertyContextName="",refractiveDetailsExpanded=false,activeRefractiveRow=null;
  const expandedPropertyGroups=new Set(["Basic Properties","Electromagnetic Models"]);
  const pane=document.createElement("section");
@@ -18,8 +19,11 @@
  sidebar.append(pane);
  const menu=document.createElement("div");
  menu.id="ls-materials-context";menu.hidden=true;menu.setAttribute("role","menu");
- menu.innerHTML='<button type="button" data-material-command="library">Add Material from Library <small>planned</small></button><button type="button" data-material-command="browse">Browse Materials <small>planned</small></button><button type="button" data-material-command="blank">Blank Material</button><button type="button" data-material-command="layers">Layers <small>planned</small></button><button type="button" data-material-command="more">More Materials <small>planned</small></button><button type="button" data-material-command="help">Help</button>';
+ menu.innerHTML='<button type="button" data-material-command="library">Add Material from Library <small>2 presets</small></button><button type="button" data-material-command="browse">Browse Materials <small>2 presets</small></button><button type="button" data-material-command="blank">Blank Material</button><button type="button" data-material-command="layers">Layers <small>planned</small></button><button type="button" data-material-command="more">More Materials <small>planned</small></button><button type="button" data-material-command="help">Help</button>';
  document.body.append(menu);
+ const library=document.createElement("dialog");library.id="ls-material-library";library.innerHTML='<form method="dialog"><h3>Material Library · Optical presets</h3><p>Choose a material, then select its Geometry domains manually.</p><div class="ls-material-controls"><button type="submit" value="air">Air</button><button type="submit" value="silica">Fused Silica</button><button type="submit" value="cancel">Cancel</button></div><p>Fused Silica uses ns from Parameters 1.</p></form>';document.body.append(library);
+ library.addEventListener("close",()=>{if(Object.hasOwn(PRESETS,library.returnValue))addPreset(library.returnValue);});
+ function openLibrary(){library.returnValue="cancel";library.showModal();}
  const propertyMenu=document.createElement("div");
  propertyMenu.id="ls-material-property-context";propertyMenu.hidden=true;propertyMenu.setAttribute("role","menu");
  propertyMenu.innerHTML='<button type="button" id="ls-material-property-add">＋ Add to Material</button>';
@@ -126,7 +130,7 @@
    '<table class="ls-material-overview"><thead><tr><th>Material</th><th>Selection</th></tr></thead><tbody>'+missingRow+rows+emptyRow+'</tbody></table>'+
    (overlaps.size?'<p class="ls-material-help">Overlapping selections: '+safe(formatEntityRanges("Domain",[...overlaps]))+'. Later materials take priority in this preview; hover over a selection for requested and overridden IDs.</p>':"")+
    '<p class="ls-material-explainer">Geometry preview: '+domains.length+' selectable region(s). Displayed IDs are not validated COMSOL FEM domains.</p>'+
-   '<button class="ls-material-primary" type="button" data-material-command="blank">＋ Blank Material</button></div></details>';
+   '<div class="ls-material-controls"><button class="ls-material-primary" type="button" data-material-command="library">＋ Add Material from Library</button><button class="ls-material-primary" type="button" data-material-command="blank">＋ Blank Material</button></div></div></details>';
  }
 
  // A refractive-index property is a value-bearing Geometry material property.
@@ -167,6 +171,7 @@
   return out;
  }
  const BASIC_EM_PROPERTIES=[
+  {id:"electrical-conductivity",name:"Electrical conductivity",variable:"sigma",unit:"S/m"},
   {id:"relative-permeability",name:"Relative permeability",variable:"mur_iso"},
   {id:"relative-permittivity",name:"Relative permittivity",variable:"epsilonr_iso"}
  ];
@@ -176,11 +181,12 @@
   try{
    const value=window.LSWaveParameterService?.calculate?.(expression);
    if(!Number.isFinite(value))throw Error("Expression must evaluate to a finite real scalar.");
+   if(property.id==="electrical-conductivity"&&value<0)throw Error("Electrical conductivity must be nonnegative.");
    return {valid:true,value,expression};
   }catch(error){return {valid:false,error:error.message,expression};}
  }
  const MATERIAL_PROPERTY_GROUPS=[
-  {name:"Basic Properties",items:["Density","Heat capacity at constant pressure","Thermal conductivity","Relative permeability","Relative permittivity"]},
+  {name:"Basic Properties",items:["Density","Heat capacity at constant pressure","Thermal conductivity","Electrical conductivity","Relative permeability","Relative permittivity"]},
   {name:"Acoustics",items:[]},
   {name:"Electrochemistry",items:[]},
   {name:"Electromagnetic Models",items:[
@@ -215,7 +221,7 @@
       return '<button type="button" role="treeitem" class="ls-material-property-entry" data-ls-property="'+safe(name)+'" title="Right-click → Add to Material">◇ '+safe(name)+'</button>';
      return '<button type="button" role="treeitem" class="ls-material-property-entry" data-ls-property="'+safe(name)+'" disabled title="Property editor not implemented yet">◇ '+safe(name)+'</button>';
     }).join(""):'<span class="ls-material-empty-property">No editable properties in this prototype.</span>')+'</div></details>').join("")+
-   '</div><p class="ls-material-help">Right-click <b>Relative permeability</b>, <b>Relative permittivity</b>, or <b>Refractive index</b> → Add to Material. Enter values or Parameters expressions in Material Contents to receive valid Status checks.</p>';
+   '</div><p class="ls-material-help">Right-click <b>Electrical conductivity</b>, <b>Relative permeability</b>, <b>Relative permittivity</b>, or <b>Refractive index</b> → Add to Material. Enter values or Parameters expressions in Material Contents to receive valid Status checks.</p>';
  }
  function materialContents(material){
   const indexAdded=material.properties?.includes("refractive-index");
@@ -229,18 +235,18 @@
   const num=value=>Number.isFinite(value)?Number(value.toPrecision(9)).toString():"—";
   let rows="";
   if(indexAdded){
-   rows+='<tr data-ls-material-index-row="real" class="'+(activeRefractiveRow==="real"?"is-active":"")+'" aria-selected="'+(activeRefractiveRow==="real")+'"><td data-ls-real-state>'+statusIcon(state.realValid)+'</td><td><button type="button" class="ls-material-index-label" data-ls-material-label="real">Refractive index, real part</button></td><td>n_iso</td>'+
+   rows+='<tr data-ls-material-index-row="real" class="'+(activeRefractiveRow==="real"?"is-active":"")+'" aria-selected="'+(activeRefractiveRow==="real")+'"><td data-ls-real-state>'+statusIcon(state.realValid)+'</td><td><button type="button" class="ls-material-index-label" data-ls-material-label="real">Refractive index, real part</button></td><td>'+(material.preset?"n":"n_iso")+'</td>'+
     '<td><input id="ls-material-real" aria-label="Refractive index real part" value="'+safe(material.real??"")+'" placeholder="e.g. nbg or 1.45" /></td><td>1</td><td>Refractive index</td></tr>';
-   rows+='<tr data-ls-material-index-row="imag" class="'+(activeRefractiveRow==="imag"?"is-active":"")+'" aria-selected="'+(activeRefractiveRow==="imag")+'"><td data-ls-imag-state>'+statusIcon(state.imagValid)+'</td><td><button type="button" class="ls-material-index-label" data-ls-material-label="imag">Refractive index, imaginary part</button></td><td>ki_iso</td>'+
+   rows+='<tr data-ls-material-index-row="imag" class="'+(activeRefractiveRow==="imag"?"is-active":"")+'" aria-selected="'+(activeRefractiveRow==="imag")+'"><td data-ls-imag-state>'+statusIcon(state.imagValid)+'</td><td><button type="button" class="ls-material-index-label" data-ls-material-label="imag">Refractive index, imaginary part</button></td><td>'+(material.preset?"ki":"ki_iso")+'</td>'+
     '<td><input id="ls-material-imag" aria-label="Refractive index imaginary part" value="'+safe(material.imag??"")+'" placeholder="0" /></td><td>1</td><td>Refractive index</td></tr>';
   }
   for(const property of basicAdded){
    const result=basicEMState(material,property),id=property.id;
    rows+='<tr data-ls-material-basic-row="'+safe(id)+'"><td data-ls-basic-state="'+safe(id)+'">'+statusIcon(result.valid)+'</td>'+
     '<td><button type="button" class="ls-material-index-label" data-ls-basic-label="'+safe(id)+'">'+safe(property.name)+'</button></td>'+
-    '<td>'+safe(property.variable)+'</td>'+
+    '<td>'+safe(material.preset?property.variable.replace(/_iso$/,''):property.variable)+'</td>'+
     '<td><input type="text" data-ls-basic-value="'+safe(id)+'" aria-label="'+safe(property.name)+' value" value="'+safe(result.expression)+'" aria-invalid="'+(!result.valid)+'" placeholder="Enter expression" /></td>'+
-    '<td>1</td><td>Basic Properties</td></tr>';
+    '<td>'+safe(property.unit||'1')+'</td><td>Basic Properties</td></tr>';
   }
   let html='<table class="ls-material-values"><thead><tr><th>Status</th><th>Property</th><th>Variable</th><th>Value / Expression</th><th>Unit</th><th>Property group</th></tr></thead><tbody>'+rows+'</tbody></table>';
   if(indexAdded){
@@ -248,7 +254,7 @@
     (state.valid?'Applied to assigned Geometry domains: <b>n_iso = '+num(state.real)+'</b>, <b>ki_iso = '+num(state.imag)+'</b>.':
      'Not applied: '+safe(state.error))+'</div>';
   }
-  if(basicAdded.length)html+='<p class="ls-material-help">Relative permeability (mur_iso) and relative permittivity (epsilonr_iso) are dimensionless. Status updates when each scalar expression is valid. Values are saved in the material preview but are not yet passed to the FEM solver.</p>';
+  if(basicAdded.length)html+='<p class="ls-material-help">Relative permeability and relative permittivity are dimensionless; electrical conductivity is in S/m. Status updates when each scalar expression is valid. Values are saved in the material preview but are not yet passed to the FEM solver.</p>';
   if(indexAdded)html+='<p class="ls-material-help">Parameters 1 expressions (e.g. nbg, nair, nbg+0.005) are evaluated numerically for the Geometry preview domains, not for the current radial FEM or full-vector EWFD solver.</p>';
   return html;
  }
@@ -345,7 +351,7 @@
    (level!=="Domain"?'<p class="ls-material-help">Boundary and Point are selectable geometric entities only; they are not material-filled FEM domains.</p>':"")+
    '</div></details>'+
    '<details class="ls-material-section"><summary>Override</summary><p class="ls-material-help">Not linked to the FEM material model.</p></details>'+
-   '<div class="ls-material-controls"><button type="button" data-material-command="blank">＋ Add Material</button>'+
+   '<div class="ls-material-controls"><button type="button" data-material-command="library">＋ Add Material from Library</button><button type="button" data-material-command="blank">＋ Add Material</button>'+
    '<button type="button" data-material-command="duplicate">Duplicate</button>'+
    '<button type="button" data-material-command="delete">Delete Material</button></div>'+
    '<details class="ls-material-section" id="ls-material-properties-section"><summary>Material Properties</summary><div class="ls-material-section-inner">'+propertiesBrowser()+'</div></details>'+
@@ -420,6 +426,14 @@
   sidebar.classList.remove("ls-config-active");
   const cadGraphics=$("ls-cad-graphics");if(cadGraphics)cadGraphics.hidden=true;
   treeRender();
+ }
+ function addPreset(key){
+  const preset=PRESETS[key];if(!preset)return;
+  let i=1;while(materials.some(m=>m.id==="mat"+i))i++;
+  const material={id:"mat"+i,preset:key,mode:"manual",level:"Domain",cumulativeId:null,domainIds:[],selectedIdsByLevel:{Boundary:[],Point:[]},...structuredClone(preset)};
+  materials.push(material);contextMaterialId=null;
+  warning=key==="silica"?"Fused Silica added. Define ns in Parameters 1, then select the intended domains.":"Air added. Select the intended domains in Graphics.";
+  open(material.id);
  }
  function blank(){
   let i=1;while(materials.some(m=>m.id==="mat"+i))i++;
@@ -506,6 +520,7 @@
   const cmd=e.target.closest("[data-material-command]")?.dataset.materialCommand;
   if(!cmd)return;
   menu.hidden=true;
+  if(cmd==="library"||cmd==="browse"){openLibrary();return;}
   if(cmd==="blank"){contextMaterialId=null;blank();return;}
   if(cmd==="duplicate"){duplicate();return;}
   if(cmd==="delete"){showDelete();return;}
@@ -545,6 +560,7 @@
    return;
   }
   if(e.target.closest("#ls-material-close")){close();return;}
+  if(e.target.closest('[data-material-command="library"]')){openLibrary();return;}
   if(e.target.closest('[data-material-command="blank"]')){contextMaterialId=null;blank();return;}
   if(e.target.closest('[data-material-command="duplicate"]')){contextMaterialId=activeId;duplicate();return;}
   if(e.target.closest('[data-material-command="delete"]')){contextMaterialId=activeId;showDelete();return;}

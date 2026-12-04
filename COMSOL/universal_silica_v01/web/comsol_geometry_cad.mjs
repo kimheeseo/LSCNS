@@ -1682,8 +1682,10 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  });
  $("ls-cad-selection").addEventListener("change",e=>{checkpoint();cur().selection=e.target.checked;$("ls-cad-physics").disabled=!e.target.checked;draw();});
  $("ls-cad-color").addEventListener("change",e=>{checkpoint();cur().color=e.target.value;draw();});
- $("ls-cad-plus").addEventListener("click",()=>{zoom=Math.min(zoom*1.25,8);draw();});
- $("ls-cad-minus").addEventListener("click",()=>{zoom=Math.max(zoom/1.25,.25);draw();});
+ // Scale about the current viewport center, preserving the viewed world point.
+ function changeViewZoom(factor){const next=Math.max(.25,Math.min(8,zoom*factor));const ratio=next/zoom;panX*=ratio;panY*=ratio;zoom=next;draw();}
+ $("ls-cad-plus").addEventListener("click",()=>changeViewZoom(1.25));
+ $("ls-cad-minus").addEventListener("click",()=>changeViewZoom(1/1.25));
  $("ls-cad-fit").addEventListener("click",()=>{try{const result=zoomExtents();draw();say("Zoom Extents: "+result.count+" Geometry object(s) fitted and centered.");}catch(e){say("Zoom Extents failed: "+e.message,true);}});
  $("ls-cad-grid").addEventListener("click",()=>{if(adjacentView)adjacentGridOn=!adjacentGridOn;else gridOn=!gridOn;draw();});
  $("ls-cad-view").addEventListener("click",e=>{
@@ -1794,7 +1796,7 @@ import {rectangleCorners,boundsOf,unionContours,differenceContours} from "./geom
  });
  const stop=e=>{if(gesture?.id===e.pointerId){gesture=null;viewport.classList.remove("is-panning");}};
  viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);
- viewport.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.25,Math.min(8,zoom*(e.deltaY<0?1.15:1/1.15)));draw();},{passive:false});
+ viewport.addEventListener("wheel",e=>{e.preventDefault();changeViewZoom(e.deltaY<0?1.15:1/1.15);},{passive:false});
  $("ls-cad-view").addEventListener("contextmenu",e=>{const s=e.target.closest("[data-cad-shape]");if(s)showMenu(e,"node",s.dataset.cadShape);});
  document.addEventListener("keydown",e=>{
   if(rangeDialog.open)return;

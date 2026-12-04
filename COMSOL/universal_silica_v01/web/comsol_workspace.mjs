@@ -31,6 +31,8 @@ const ICONS={
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  check:'<path d="m4 12 5 5L20 6"/>',
  fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ zoomIn:'<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5.5 5.5M7 10h6M10 7v6"/>',
+ zoomOut:'<circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5.5 5.5M7 10h6"/>',
  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
  plus:'<path d="M12 4v16M4 12h16"/>',
  wave:'<path d="M2 12c3 0 3-6 6-6s3 12 6 12 3-6 8-6"/>',
@@ -91,6 +93,14 @@ function runAction(action){
   case 'geometryInner':document.dispatchEvent(new CustomEvent('ls-open-cad',{detail:{id:'c2'}}));return;
   case 'cadAddCircle':document.dispatchEvent(new CustomEvent('ls-cad-add',{detail:{kind:'circle'}}));return;
   case 'cadAddRotate':document.dispatchEvent(new CustomEvent('ls-cad-add',{detail:{kind:'rotate'}}));return;
+ case 'graphicsZoomIn':case 'graphicsZoomOut':case 'graphicsZoomFit':{
+  const graphics=findTarget('#ls-cad-graphics');
+  if(graphics&&!graphics.hidden&&graphics.getClientRects().length){
+   const id={graphicsZoomIn:'#ls-cad-plus',graphicsZoomOut:'#ls-cad-minus',graphicsZoomFit:'#ls-cad-fit'}[action];
+   findTarget(id)?.click();
+  }
+  return;
+ }
  case 'geometry':document.dispatchEvent(new CustomEvent('ls-open-cad',{detail:{id:'root'}}));return;
   case 'cadBuildAll':document.dispatchEvent(new CustomEvent('ls-open-cad',{detail:{id:'root'}}));document.dispatchEvent(new CustomEvent('ls-cad-command',{detail:{command:'build-all'}}));return;
   case 'cadUndo':document.dispatchEvent(new CustomEvent('ls-cad-command',{detail:{command:'undo'}}));return;
@@ -242,7 +252,7 @@ function studyHtml(){
  </aside>`;
 }
 function graphicsHeaderHtml(){
- return `<div class="ls-graphics-head"><div class="ls-graphics-heading">${icon('geometry')} <span>Graphics</span> <small id="ls-graphics-mode">Geometry / Mode Results</small></div><div class="ls-graphics-toolbar"><button title="단면 보기" data-action="geometry" type="button">${icon('geometry')}</button><button title="계산 결과" data-action="results" type="button">${icon('chart')}</button><button title="3D 전파 도구" data-action="fiber3d" type="button">${icon('eye')}</button><button title="파장 스윕" data-action="sweep" type="button">${icon('wave')}</button></div></div>`;
+ return `<div class="ls-graphics-head"><div class="ls-graphics-heading">${icon('geometry')} <span>Graphics</span> <small id="ls-graphics-mode">Geometry / Mode Results</small></div><div class="ls-graphics-toolbar"><button title="Zoom In (+) · Geometry" aria-label="Zoom In" data-action="graphicsZoomIn" data-graphics-zoom type="button" disabled>${icon('zoomIn')}</button><button title="Zoom Out (-) · Geometry" aria-label="Zoom Out" data-action="graphicsZoomOut" data-graphics-zoom type="button" disabled>${icon('zoomOut')}</button><button title="Zoom Extents · Geometry" aria-label="Zoom Extents" data-action="graphicsZoomFit" data-graphics-zoom type="button" disabled>${icon('fit')}</button><button title="단면 보기" data-action="geometry" type="button">${icon('geometry')}</button><button title="계산 결과" data-action="results" type="button">${icon('chart')}</button><button title="3D 전파 도구" data-action="fiber3d" type="button">${icon('eye')}</button><button title="파장 스윕" data-action="sweep" type="button">${icon('wave')}</button></div></div>`;
 }
 function consoleHtml(){
  return `<section class="ls-output-console" aria-label="계산 메시지"><div class="ls-console-tabs"><button class="active" data-console-tab="messages" aria-pressed="true">Messages</button><button data-console-tab="progress" aria-pressed="false">Progress</button><button data-console-tab="log" aria-pressed="false">Log</button><span class="ls-console-spacer"></span><button id="ls-console-collapse" title="메시지 패널 접기" type="button">▾</button></div><div class="ls-console-text" id="ls-console-text" role="status" aria-live="polite">수치해석 엔진 준비 · 결과를 계산하면 메시지가 표시됩니다.</div></section>`;
@@ -266,6 +276,12 @@ function init(){
  layout.insertAdjacentHTML('afterbegin',modelTreeHtml());
  layout.insertAdjacentHTML('beforeend',studyHtml()+consoleHtml());
  main.insertAdjacentHTML('afterbegin',graphicsHeaderHtml());
+ // Enable camera tools only while the shared CAD Graphics viewport is visible.
+ const updateZoomTools=()=>{const graphics=findTarget('#ls-cad-graphics');const enabled=!!(graphics&&!graphics.hidden&&graphics.getClientRects().length);for(const button of main.querySelectorAll('[data-graphics-zoom]'))button.disabled=!enabled;};
+ const zoomObserver=new MutationObserver(updateZoomTools);
+ zoomObserver.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ zoomObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',updateZoomTools);updateZoomTools();
  const ribbon=findTarget('.ls-ribbon'),tools=findTarget('#ls-ribbon-tools');
  function renderTab(tab){
   tools.innerHTML=toolHtml(tab);

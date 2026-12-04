@@ -107,13 +107,15 @@ body.ls-comsol-shell main.workspace>#comsol-reference{order:6}
 body.ls-comsol-shell main.workspace>.slope-panel{order:7}
 body.ls-comsol-shell main.workspace>.lower-grid{order:25}
 body.ls-comsol-shell main.workspace>.disclaimer{order:30}
-.ls-graphics-head{position:sticky;top:0;z-index:5;height:35px;display:flex;align-items:center;justify-content:space-between;gap:7px;background:#f1f5fa;border-bottom:1px solid #cfdae5;margin:0 -15px 12px;padding:0 12px;min-width:0}
+.ls-graphics-head{position:sticky;top:0;z-index:5;height:auto;min-height:60px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:#f1f5fa;border-bottom:1px solid #cfdae5;margin:0 -15px 12px;padding:0 12px;min-width:0}
 .ls-graphics-heading{display:flex;align-items:center;gap:7px;font-size:15px;color:#336e9c;white-space:nowrap}
 .ls-graphics-heading .ls-icon{width:18px;height:18px;color:#277db8}
 .ls-graphics-heading small{font-size:10px;color:#7890a7;font-weight:400;margin-left:4px;overflow:hidden;text-overflow:ellipsis}
 .ls-graphics-toolbar{display:flex;align-items:center;gap:4px;flex:none}
 .ls-graphics-toolbar button{display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:3px;color:#5386b4;width:27px;height:26px;padding:3px}
-.ls-graphics-toolbar button:hover{background:#e0edf8;border-color:#aecde9}
+.ls-graphics-toolbar button:not(:disabled):hover{background:#e0edf8;border-color:#aecde9}
+.ls-graphics-toolbar button:disabled{opacity:.4;cursor:default}
+.ls-graphics-toolbar button:focus-visible{outline:2px solid #277db8;outline-offset:1px}
 .ls-graphics-toolbar .ls-icon{width:17px;height:17px}
 body.ls-comsol-shell main.workspace .page-intro{align-items:center;margin:0 0 10px;gap:8px}
 body.ls-comsol-shell main.workspace .page-intro h1{font-size:19px;margin:2px 0 3px;color:#2c445e;letter-spacing:-.4px}

@@ -5,7 +5,7 @@
  if(!sidebar||get("ls-config-pane"))return;
  const LENGTHS={m:1,mm:1e-3,um:1e-6,nm:1e-9,pm:1e-12};
  const FREQUENCIES={Hz:1,kHz:1e3,MHz:1e6,GHz:1e9,THz:1e12};
- const UNIT_SCALE={...LENGTHS,...FREQUENCIES};
+ const UNIT_SCALE={...LENGTHS,...FREQUENCIES,...Object.fromEntries(Object.entries(LENGTHS).map(([u,s])=>[u+"^2",s*s]))};
  const K="LS optical settings: screenshot-inspired parameter and circle editors";
  const baseCircle=()=>[
   {label:"Circle 1",type:"Solid",radius:"rb",sector:"360",base:"Center",x:"0[um]",y:"0[um]",rotation:"0",layer:"0[um]"},
@@ -58,7 +58,7 @@
   variableRows:()=>structuredClone(variables),calculateComplex:value=>expression(value,variableResolver(evaluateAll()),true)
  };
  function tokenize(input){
-  const tokens=[],re=/\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))?|([a-zA-Z_]\w*)|(\[[a-zA-Zµμ]+\])|([()+\-*/^]))/gy;
+  const tokens=[],re=/\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))?|([a-zA-Z_]\w*)|(\[[a-zA-Zµμ]+(?:\^2)?\])|([()+\-*/^]))/gy;
   let i=0;
   while(i<input.length){
    if(/^\s*$/.test(input.slice(i)))break;
@@ -129,6 +129,7 @@
   }
   return resolve;
  }
+ function opticalParameters(){return [["l",".6[um]"],["B1","0.6961663"],["B2","0.4079426"],["B3","0.8974794"],["C1","0.00467914826[um^2]"],["C2","0.0135120631[um^2]"],["C3","97.9340025[um^2]"],["a","5.9673"],["b","4227.2*pi[THz]"],["c","31.84*pi[THz]"],["d","1.09"],["e","209.72*pi[THz]"],["f","1300.14*pi[THz]"],["p","2[um]"],["d1","400[nm]"],["d2",".8[um]"],["d3","1.6[um]"],["tg","40[nm]"]].map(([name,expression])=>({name,expression,description:""}));}
  function opticalExamples(){return [
   {name:"w",expression:"(2*pi*c_const)/l",unit:"1/s",description:"Angular frequency; define l in Parameters."},
   {name:"eau",expression:"a-b^2/(w*(w+c*i))-gold_correction",unit:"",description:"Screenshot truncated: replace gold_correction with the missing term from the original formula."},
@@ -164,14 +165,15 @@
   // Display Hz or m only for a simple dimensionless expression multiplied
   // by a single explicit unit, not for arbitrary compound expressions.
   const input=String(expr).trim();
-  const explicit=/^(.*)\[([a-zA-Zµμ]+)\]$/.exec(input);
+  const explicit=/^(.*)\[([a-zA-Zµμ]+(?:\^2)?)\]$/.exec(input);
   if(explicit&&/^[0-9eEpiPI+*().\s-]+$/.test(explicit[1])&&!explicit[1].includes("[")&&!explicit[1].includes("^")){
    const u=explicit[2].replace(/[µμ]/g,"u");
    if(Object.hasOwn(FREQUENCIES,u))return Number(value.toPrecision(9)).toExponential().replace("e","E")+" Hz";
    if(Object.hasOwn(LENGTHS,u))return Number(value.toPrecision(5)).toExponential().replace("e","E")+" m";
+   if(u.endsWith("^2")&&Object.hasOwn(LENGTHS,u.slice(0,-2)))return Number(value.toPrecision(5)).toExponential().replace("e","E")+" m²";
   }
   // Preserve SI display for existing reference lengths.
-  if(["d","Delta","rb","wl","wlr"].includes(name)){
+  if(name==="wlr"&&input==="wl/sqrt(nbg^2-neffMax^2)"){
    return Number(value.toPrecision(5)).toExponential().replace("e","E")+" m";
   }
   return precision(value);
@@ -189,8 +191,8 @@
    <div class="ls-setting-line"><label for="ls-param-label">Label</label><input id="ls-param-label" value="Parameters 1" /></div>
    <div class="ls-config-section-title">▾ Parameters</div>
    <div class="ls-params-scroll"><table class="ls-params-table" aria-label="Global Definitions Parameters"><thead><tr><th>Name</th><th>Expression</th><th>Value</th><th>Description</th><th></th></tr></thead><tbody id="ls-parameter-rows"></tbody></table></div>
-   <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Load example parameters</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
-   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), abs(), pi, named parameters and postfix units [m], [mm], [um], [nm], [pm], [Hz], [kHz], [MHz], [GHz], [THz]. Example: 4227.2*pi[THz]. Values use SI scales internally; full dimensional analysis is not implemented. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
+   <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Load example parameters</button><button id="ls-params-optical" type="button">Load optical parameters</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
+   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), abs(), pi, named parameters and postfix units [m], [mm], [um], [nm], [pm], [um^2], [Hz], [kHz], [MHz], [GHz], [THz]. Example: 4227.2*pi[THz]. Values use SI scales internally; full dimensional analysis is not implemented. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
   </section>
   <section id="ls-variables-view" class="ls-config-body" hidden>
    <div class="ls-setting-line"><label>Label</label><input readonly value="Variables 1"/></div>
@@ -357,6 +359,7 @@
  });
  get("ls-params-add").addEventListener("click",()=>{let i=1;while(params.some(p=>p.name==="p"+i))i++;params.push({name:"p"+i,expression:"1",description:"Custom parameter"});renderParameters();});
  get("ls-params-reset").addEventListener("click",()=>{params=defaults();renderParameters();status("Nine reference example parameters loaded. All values remain editable.");});
+ get("ls-params-optical").addEventListener("click",()=>{const existing=new Set(params.map(v=>v.name));const reference=opticalParameters();const added=reference.filter(v=>!existing.has(v.name));params.push(...added);renderParameters();status("Optical reference: "+added.length+" parameters added; "+(reference.length-added.length)+" existing names kept unchanged. Review shared names such as d before using the optical example.");});
 
  // COMSOL-style parameter imports, without changing the physical solver on upload.
  function csvCells(line,delimiter=","){

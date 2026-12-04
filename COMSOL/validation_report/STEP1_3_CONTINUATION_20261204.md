@@ -60,3 +60,12 @@
 2. Ge 실리카 조성별 계수 및 PM 물성은 근거 있는 데이터가 필요하다. 현재 사용자 데이터 경로는 이 입력을 지원하되 인증하지 않는다.
 3. F 원문 표 I/II 차이를 권위 있는 원문/측정으로 해소해야 한다. 문헌 계수 선택은 실험용이며 기본 25개 프리셋에 적용하지 않는다.
 4. PCF/HCF 초저 누설손실, 실제 PM/MCF 정량 성능과 COMSOL 비교의 미완료 판정은 기존 검증 정책을 유지한다.
+
+## GitHub 실제 실행 증거
+
+- 재료/기본 Python 실행 정책: 구현 `bb615c1db4c87a6aade4174631f1e8128a57ad6d`, 기본 UI 차단 `337904590d47cd203dbfb999680d0c0669fdedb4`.
+- [STEP3 실제 브라우저 검사 47291029683](https://github.com/kimheeseo/LSCNS/actions/runs/47291029683): **success**. 세 기존 JS 벡터 실행 버튼 기본 비활성, 실제 6성분 결과 선택, 도핑 입력 적용·stale 결과 제거, 불일치 결과 거절, 390 px 검사 포함.
+- [과거 Yee 재현 검사 47291139277](https://github.com/kimheeseo/LSCNS/actions/runs/47291139277): **success**. 테스트 소스 `c8635463de1e5a84acf9541da178d43ee78a6130`에서만 선행 opt-in을 명시했다. 기본 사용자 화면에서 JS 벡터 실행을 다시 허용한 것이 아니다.
+- [전체 물리 근거 게이트 47290464978](https://github.com/kimheeseo/LSCNS/actions/runs/47290464978): **failure**. 관측 판정은 V1/V4/V5/V8/V9 PASS, V2/V3/V6 NEEDS_EVIDENCE, V7 FAIL이다. 근거 무결성 검사는 성공했고, 엄격한 물리 수용 job은 의도한 대로 비영 종료했다. 이를 CI 오류로 숨기거나 PASS로 변경하지 않았다.
+- Python 169개 통과는 위 로컬 로그의 실제 실행 결과다. 종합 연구 CI에는 더 긴 독립 기준 시험이 포함되므로 단위검사 성공과 구분한다.
+- 새 [벡터 FEM Colab 실행 노트북](../universal_silica_v01/fiber_research_v1/Fiber_Vector_FEM_Colab.ipynb)은 JSON/일반 Python 셀 구문을 검사했다. Google Colab 서비스의 설치·실행 완료까지 주장하지 않는다. 동일 Python 코어는 이번 환경에서 실제 실행했다.

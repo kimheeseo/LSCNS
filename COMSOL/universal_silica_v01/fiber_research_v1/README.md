@@ -1,4 +1,4 @@
-> **2026-12-04 · STEP 1–3 재개 점검:** [도핑 재료 입력·출처·관측된 fit 검증 실패](MATERIALS_FOLLOWUP_20261204.md). F 문헌 시료와 Ge/F 사용자 계수 입력 경로를 추가했습니다. 문헌 표 재현 FAIL과 C6v/일부 특수 CAD TODO를 완료로 바꾸지 않습니다. 기존 25개 프리셋과 scalar/벡터 조립식은 유지합니다.
+> **2026-12-04 · STEP 1–3 재개 점검:** [Vector FEM Colab 실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/COMSOL/universal_silica_v01/fiber_research_v1/Fiber_Vector_FEM_Colab.ipynb) · [도핑 재료 입력·출처·관측된 fit 검증 실패](MATERIALS_FOLLOWUP_20261204.md). F 문헌 시료와 Ge/F 사용자 계수 입력 경로를 추가했습니다. 문헌 표 재현 FAIL과 C6v/일부 특수 CAD TODO를 완료로 바꾸지 않습니다. 기존 25개 프리셋과 scalar/벡터 조립식은 유지합니다.
 
 > **v0.8.10 · STEP8 (2026-11-20):** [안정 API/실행·공식·한계](./STEP8_V0810.md) · `lswave/` 계층을 추가하고 기존 파일/CLI를 유지했습니다. 실제 FEM 결과에 입력/실행 옵션 hash·솔버 버전·UTC 시각·계산 근거·물질 지도를 담습니다. 웹 STEP8에서 가져오기/무효화/변조 검사를 제공합니다. STEP7의 V2·V3·V6 근거 필요와 V7 FAIL은 유지합니다.
 

@@ -4,6 +4,8 @@
  const sidebar=document.querySelector(".layout > .sidebar");
  if(!sidebar||get("ls-config-pane"))return;
  const LENGTHS={m:1,mm:1e-3,um:1e-6,nm:1e-9,pm:1e-12};
+ const FREQUENCIES={Hz:1,kHz:1e3,MHz:1e6,GHz:1e9,THz:1e12};
+ const UNIT_SCALE={...LENGTHS,...FREQUENCIES};
  const K="LS optical settings: screenshot-inspired parameter and circle editors";
  const baseCircle=()=>[
   {label:"Circle 1",type:"Solid",radius:"rb",sector:"360",base:"Center",x:"0[um]",y:"0[um]",rotation:"0",layer:"0[um]"},
@@ -76,15 +78,7 @@
   function atom(){
    const tok=t[state.i++];
    if(!tok)throw Error("Missing operand");
-   if(tok.kind==="number"){
-    let n=tok.value;
-    if(t[state.i]?.kind==="unit"){
-     const unit=t[state.i++].value;
-     if(!(unit in LENGTHS))throw Error(`Unsupported unit [${unit}]`);
-     n*=LENGTHS[unit];
-    }
-    return n;
-   }
+   if(tok.kind==="number")return tok.value;
    if(tok.value==="("){const v=add();if(!accept(")"))throw Error("Missing closing parenthesis");return v;}
    if(tok.kind==="name"){
     if(accept("(")){
@@ -97,7 +91,10 @@
    }
    throw Error(`Unexpected token ${tok.value}`);
   }
-  function power(){let v=atom();if(accept("^"))v=Math.pow(v,unary());return v;}
+  // COMSOL-style postfix unit applies to numbers, constants, parameters,
+  // function results and parenthesized expressions alike (e.g. pi[THz]).
+  function quantity(){let v=atom();if(t[state.i]?.kind==="unit"){const u=t[state.i++].value;if(!Object.hasOwn(UNIT_SCALE,u))throw Error(`Unsupported unit [${u}]`);v*=UNIT_SCALE[u];}return v;}
+  function power(){let v=quantity();if(accept("^"))v=Math.pow(v,unary());return v;}
   function unary(){if(accept("+"))return unary();if(accept("-"))return -unary();return power();}
   function multiply(){let v=unary();while(peek()==="*"||peek()==="/"){const op=t[state.i++].value;const rhs=unary();if(op==="/"&&rhs===0)throw Error("Division by zero");v=op==="*"?v*rhs:v/rhs;}return v;}
   function add(){let v=multiply();while(peek()==="+"||peek()==="-"){const op=t[state.i++].value;v+= (op==="+"?1:-1)*multiply();}return v;}
@@ -126,9 +123,18 @@
   params.forEach((p,i)=>{if(!errors.has(i))try{lookupName(p.name);}catch(e){errors.set(i,e.message);}});
   return {values,errors};
  }
- function showValue(name,value){
+ function showValue(name,value,expr=""){
   if(!Number.isFinite(value))return "—";
-  // COMSOL-style display in SI units, e.g. 5E-6 m, 6.75E-6 m, 1.2564E-5 m.
+  // Display Hz or m only for a simple dimensionless expression multiplied
+  // by a single explicit unit, not for arbitrary compound expressions.
+  const input=String(expr).trim();
+  const explicit=/^(.*)\[([a-zA-Zµμ]+)\]$/.exec(input);
+  if(explicit&&/^[0-9eEpiPI+*().\s-]+$/.test(explicit[1])&&!explicit[1].includes("[")&&!explicit[1].includes("^")){
+   const u=explicit[2].replace(/[µμ]/g,"u");
+   if(Object.hasOwn(FREQUENCIES,u))return Number(value.toPrecision(9)).toExponential().replace("e","E")+" Hz";
+   if(Object.hasOwn(LENGTHS,u))return Number(value.toPrecision(5)).toExponential().replace("e","E")+" m";
+  }
+  // Preserve SI display for existing reference lengths.
   if(["d","Delta","rb","wl","wlr"].includes(name)){
    return Number(value.toPrecision(5)).toExponential().replace("e","E")+" m";
   }
@@ -148,7 +154,7 @@
    <div class="ls-config-section-title">▾ Parameters</div>
    <div class="ls-params-scroll"><table class="ls-params-table" aria-label="Global Definitions Parameters"><thead><tr><th>Name</th><th>Expression</th><th>Value</th><th>Description</th><th></th></tr></thead><tbody id="ls-parameter-rows"></tbody></table></div>
    <div class="ls-config-actions"><button id="ls-params-add" type="button">＋ Add parameter</button><button id="ls-params-reset" type="button">Load example parameters</button><button id="ls-params-export" type="button">Export JSON</button><button id="ls-params-import" type="button">📂 Load from File</button><input type="file" id="ls-params-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json" hidden/></div>
-   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), named parameters and [m], [mm], [um], [nm]. Values use SI units internally. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
+   <p class="ls-config-help">Load from File: COMSOL-style tab/space-delimited TXT, CSV/TSV (Name, Expression, Description), or an exported parameter JSON file. Unsupported expressions are retained with a validation warning. Expressions support +, −, ×, ÷, ^, sqrt(), abs(), pi, named parameters and postfix units [m], [mm], [um], [nm], [pm], [Hz], [kHz], [MHz], [GHz], [THz]. Example: 4227.2*pi[THz]. Values use SI scales internally; full dimensional analysis is not implemented. New models start with no parameters. Add rows manually, import a file, or explicitly load the nine example rows. The screenshot reference settings are not necessarily valid FEM inputs. Radial FEM uses its existing delta_n_core input unless an optional dn_core parameter is added. Delta is a hole pitch, not index contrast.</p>
   </section>
   <section id="ls-geometry-view" class="ls-config-body" hidden>
    <div class="ls-config-actions ls-circle-choices"><button data-ls-circle="0" type="button">◯ Circle 1 (c1)</button><button data-ls-circle="1" type="button">◉ Circle 2 (c2)</button></div>
@@ -195,7 +201,7 @@
   params.forEach((p,i)=>{
    const value=get("ls-parameter-rows")?.querySelector(`[data-param-value="${i}"]`);
    if(!value)return;
-   const err=calc.errors.get(i);value.textContent=err||showValue(p.name,calc.values.get(p.name));
+   const err=calc.errors.get(i);value.textContent=err||showValue(p.name,calc.values.get(p.name),p.expression);
    value.closest("tr")?.classList.toggle("ls-param-invalid",!!err);
    value.title=err||"SI value";
   });

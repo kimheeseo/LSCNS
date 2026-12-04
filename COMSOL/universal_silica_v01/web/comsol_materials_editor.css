@@ -167,3 +167,8 @@ body.ls-comsol-shell .ls-material-values [data-ls-material-basic-row] input[aria
 #ls-material-properties-tree .ls-material-property-group[data-ls-property-group="Basic Properties"] .ls-material-property-entry:not(:disabled){
  color:#245f89;font-weight:500;
 }
+
+.ls-material-overview-link{background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ls-material-overview-link:hover{text-decoration:underline;color:#226897}
+.ls-material-overview tbody tr:hover{background:#f0f5fa}
+.ls-material-overview td{padding:4px 6px}

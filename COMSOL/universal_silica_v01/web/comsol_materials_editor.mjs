@@ -48,8 +48,8 @@
  function entityLevel(material){return LEVELS.includes(material?.level)?material.level:"Domain";}
  function getEntities(level="Domain"){
   if(!LEVELS.includes(level))return [];
-  if(level==="Domain"&&geometry()?.domains)return geometry().domains().map(domain=>({id:domain.id,entityKey:domain.entityKey,owner:domain.owner,source:domain.source,label:domain.label,level:"Domain",domainKey:domain.key}));
   try{
+   if(level==="Domain"&&geometry()?.domains)return geometry().domains().map(domain=>({id:domain.id,entityKey:domain.entityKey,owner:domain.owner,source:domain.source,label:domain.label,level:"Domain",domainKey:domain.key}));
    const entities=geometry()?.entities()||[],output=[];
    for(const shape of entities){
     const positive=(shape.layers||[]).filter(t=>t>0).length;
@@ -91,15 +91,41 @@
   if(material.mode==="cumulative")return cumulativeSelections().find(v=>v.id===material.cumulativeId)?.label||"Missing cumulative selection";
   return explicitIds(material,entityLevel(material)).join(", ")||"None";
  }
+ // Compact COMSOL-like entity ranges, based on current Geometry IDs.
+ function formatEntityRanges(level,ids){
+  const sorted=[...new Set(ids)].filter(Number.isInteger).sort((a,b)=>a-b);
+  if(!sorted.length)return "None";
+  const ranges=[];let first=sorted[0],last=first;
+  for(const id of sorted.slice(1)){if(id===last+1){last=id;continue;}ranges.push(first===last?String(first):first+"–"+last);first=last=id;}
+  ranges.push(first===last?String(first):first+"–"+last);
+  const noun=sorted.length===1?level:level==="Boundary"?"Boundaries":level+"s";
+  return noun+" "+ranges.join(", ");
+ }
  function overviewBody(domains){
-  const all=materials.map(m=>'<tr><td>◈ '+safe(m.label)+'</td><td>'+safe(selectionTitle(m))+'</td></tr>').join("");
-  const covered=new Set(materials.flatMap(m=>assignedDomains(m,domains).map(d=>d.id)));
-  const missing=domains.filter(d=>!covered.has(d.id)).map(d=>d.id);
-  const missingText=missing.length?("Domains "+missing.join(", ")):"None";
+  // Match the existing previewAssignments policy: the last material in
+  // the material tree wins an overlapping Domain assignment. Keep all raw
+  // selections unchanged, and expose overridden IDs in row tooltips.
+  const winner=new Map(),overlaps=new Set(),requests=new Map();
+  for(const material of materials){
+   const level=entityLevel(material),entities=level==="Domain"?domains:getEntities(level);
+   const selected=assignedEntities(material,entities).map(e=>e.id);
+   requests.set(material.id,selected);
+   if(level==="Domain")for(const id of selected){if(winner.has(id))overlaps.add(id);winner.set(id,material.id);}
+  }
+  const rows=materials.map(material=>{
+   const level=entityLevel(material),requested=requests.get(material.id)||[];
+   const actual=level==="Domain"?requested.filter(id=>winner.get(id)===material.id):requested;
+   const overridden=level==="Domain"?requested.filter(id=>winner.get(id)!==material.id):[];
+   const hint="Requested: "+formatEntityRanges(level,requested)+(overridden.length?"; Overridden: "+formatEntityRanges(level,overridden):"");
+   return '<tr data-overview-material="'+safe(material.id)+'"><td><button type="button" class="ls-material-overview-link" data-overview-open="'+safe(material.id)+'">'+safe(material.label)+' ('+safe(material.id)+')</button></td><td title="'+safe(hint)+'">'+safe(formatEntityRanges(level,actual))+'</td></tr>';
+  }).join("");
+  const missing=domains.filter(d=>!winner.has(d.id)).map(d=>d.id);
+  const missingRow=missing.length?'<tr><td><span class="ls-material-warning">⛔</span> Entities needing a material</td><td>'+safe(formatEntityRanges("Domain",missing))+'</td></tr>':"";
+  const emptyRow=!materials.length&&!missing.length?'<tr><td colspan="2">No materials defined.</td></tr>':"";
   return '<details class="ls-material-section" open><summary>Material Overview</summary><div class="ls-material-section-inner">'+
-   '<table class="ls-material-overview"><thead><tr><th>Material</th><th>Selection</th></tr></thead><tbody>'+
-   '<tr><td><span class="ls-material-warning">⛔</span> Entities needing a material</td><td>'+safe(missingText)+'</td></tr>'+all+'</tbody></table>'+
-   '<p class="ls-material-explainer">Geometry preview: '+domains.length+' selectable region(s). Overlapping circles are not Boolean-unioned and the displayed IDs are not validated COMSOL FEM domains.</p>'+
+   '<table class="ls-material-overview"><thead><tr><th>Material</th><th>Selection</th></tr></thead><tbody>'+missingRow+rows+emptyRow+'</tbody></table>'+
+   (overlaps.size?'<p class="ls-material-help">Overlapping selections: '+safe(formatEntityRanges("Domain",[...overlaps]))+'. Later materials take priority in this preview; hover over a selection for requested and overridden IDs.</p>':"")+
+   '<p class="ls-material-explainer">Geometry preview: '+domains.length+' selectable region(s). Displayed IDs are not validated COMSOL FEM domains.</p>'+
    '<button class="ls-material-primary" type="button" data-material-command="blank">＋ Blank Material</button></div></details>';
  }
 
@@ -507,6 +533,7 @@
   else addBasicEMProperty(propertyContextName);
  });
  pane.addEventListener("click",e=>{
+  const overview=e.target.closest("[data-overview-open]");if(overview){open(overview.dataset.overviewOpen);return;}
   const label=e.target.closest("[data-ls-material-label]");
   if(label){activateRefractiveRow(label.dataset.lsMaterialLabel,true);return;}
   const basicLabel=e.target.closest("[data-ls-basic-label]");

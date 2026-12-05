@@ -5,7 +5,8 @@
 - TEST 6 완료: 96F 전체 8개 uplink Suspend, 명목 잔존용량 0%, 대표 Leaf 쌍 연결 유지율 0% (0/6).
 - 장애 중 cross-leaf 0/30 Echo Reply (21 unreachable, 9 timeout), 동일 Leaf 내부 20/20. Resume 후 대표 6쌍 30/30, 평균 RTT 1.5286 ms.
 - 전 Leaf BGP 8→0→8, RIB entries 15→3→15, 각 6개 원격 prefix의 2 next hops 복원. 상세 보고서, 장애 사진, CSV와 로드맵 수정.
-- TEST 1 전 쌍/반복 검증, 수렴시간 계측, 신규 portable project 저장 및 재가져오기 미수행; 기존 TEST 3 프로젝트 보존.
+- TEST 6 portable project 추가 보존: CRC 검사 통과, 14 노드·16 링크·Suspend 0, FRR 6개/VPCS startup 8개 확인. TEST 3 프로젝트 원본 유지.
+- TEST 1 전 쌍/반복 검증, 수렴시간 계측, 프로젝트 재가져오기 및 재실행 미수행.
 
 ## v0.3.0-test5 — 2026-12-05 (KST)
 

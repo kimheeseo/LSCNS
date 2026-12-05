@@ -67,4 +67,4 @@ Spine 2대, Leaf 4대에 연결된 업링크 8개 모두 Suspend. Leaf–VPCS �
 
 [Ping 원시 RTT](ping_results.csv) · [BGP 상태](bgp_validation.csv) · [장애 시나리오](failure_scenarios.csv) · [연결 행렬](connectivity_matrix.csv)
 
-본 시험은 가상 논리 네트워크의 수렴 후 관측이며 400GbE 처리량, 실제 광케이블 단선/광학 특성 및 장애 수렴시간을 측정하지 않았다. 장애 전 6쌍 Ping은 이 TEST에서 별도 기록되지 않았고 BGP/ECMP 정상 상태를 기준으로 사용했다. TEST 6 전용 portable project 미제공; TEST 3 보존본을 유지하며 프로젝트 재가져오기 및 반복 재현은 별도 수행 대상이다.
+본 시험은 가상 논리 네트워크의 수렴 후 관측이며 400GbE 처리량, 실제 광케이블 단선/광학 특성 및 장애 수렴시간을 측정하지 않았다. 장애 전 6쌍 Ping은 이 TEST에서 별도 기록되지 않았고 BGP/ECMP 정상 상태를 기준으로 사용했다. 복구 상태의 [TEST 6 portable project](v0.3.0-test6.gns3project) 원본 보존 및 [정적 검증](test6_project_validation.md) 완료. TEST 3 보존본도 유지하며 실제 프로젝트 재가져오기 및 반복 재현은 별도 수행 대상이다.

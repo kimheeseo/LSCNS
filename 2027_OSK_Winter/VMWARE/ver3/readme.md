@@ -2,7 +2,7 @@
 
 **보고서 버전:** v0.3.0-test6 · **실험일:** 2026-12-02~06 (KST) · **상태:** 6개 계획 시험 수행 완료 (TEST 1은 대표 1쌍 검증, 반복·재현 보강 필요)
 
-[상위 README](../readme.md) · [GNS3 프로젝트 원본 (TEST 3 보존본)](v0.3.0-test3.gns3project) · [실험 환경](environment.json) · [장애 복구 이력](troubleshooting.md)
+[상위 README](../readme.md) · [최신 GNS3 프로젝트 (TEST 6)](v0.3.0-test6.gns3project) · [TEST 3 보존본](v0.3.0-test3.gns3project) · [실험 환경](environment.json) · [장애 복구 이력](troubleshooting.md)
 
 ## 1. 연구 요약 (TEST 1–6)
 
@@ -66,7 +66,7 @@ TEST 4는 $S_1=S_2=\varnothing$, 나머지 둘만 공통 Spine 보유: $R_p=100/
 
 | 단계 | 해야 할 작업 | 검증·산출물 | 상태 |
 |---|---|---|---|
-| Ver3 마감 | TEST 6: 양 Spine의 uplink 8개 Suspend; Leaf–PC 링크 유지 | 8개 BGP 세션 단절, 원격 경로 제거, 6쌍 모두 불통 및 같은 Leaf 내부 통신 확인; Resume 후 BGP/ECMP/Ping 복구 | 완료 (신규 portable project 보존 별도) |
+| Ver3 마감 | TEST 6: 양 Spine의 uplink 8개 Suspend; Leaf–PC 링크 유지 | 8개 BGP 세션 단절, 원격 경로 제거, 6쌍 모두 불통 및 같은 Leaf 내부 통신 확인; Resume 후 BGP/ECMP/Ping 복구 | 완료 (TEST 6 portable project 보존) |
 | Ver3 보강 | 동일 조건 반복 시험 및 전수 이론 검증 | TEST 1의 미검증 5쌍 보완, 초기 timeout·수렴시간 계측, 각 조건 최소 3회 반복 권고; 1/2/4/8개 장애 링크 조합 각각 8/28/70/1개(총 107개) 전수 계산, 대표·최악 조합 GNS3 교차검증 | 예정 |
 | Ver4 · v0.4.0 | 물리 MPO 트렁크 배치·수량 모델 연동 | 12/24/48/96F(고심수 복합 트렁크 포함), 포트/레인/심수, 분기·패널·포설경로·케이블 수량/길이/BOM, 실제 SRLG→GNS3 링크 매핑 | 예정 |
 | Ver5 · v0.5.0 | 광학·기계·공간 제약 반영 | 1310 nm 등 광종별 손실 예산, 커넥터·융착·섬유 손실, 외경/트레이 점유율·굽힘반경 제약, 데이터시트·실물 시험 근거와 가정 분리 | 예정 |
@@ -108,7 +108,8 @@ TEST 4는 $S_1=S_2=\varnothing$, 나머지 둘만 공통 Spine 보유: $R_p=100/
 ### 다음 작업 상세 체크리스트 (미수행 계획)
 
 - [x] **TEST 6 실험:** 정상 BGP/ECMP → 전체 8개 uplink Suspend → 장애 BGP/경로 및 대표 6쌍·동일 Leaf Ping → Resume → 전 Leaf BGP/ECMP 및 대표 6쌍 Ping 복구.
-- [ ] **프로젝트 보존:** TEST 6 portable project 내보내기 및 재가져오기 검증.
+- [x] **프로젝트 보존:** TEST 6 portable project 내보내기 및 원본 업로드, ZIP CRC 및 설정 확인.
+- [ ] **재현 시험:** TEST 6 프로젝트 재가져오기 및 기동·BGP/ECMP/Ping 검증.
 - [ ] **Ver3 보강:** TEST 1의 미검증 대표 5쌍 보완. 장애 시작/복구 시간 기록, 동일 시험 기준으로 반복(초기 최소 3회 권장), 연결 유지율과 패킷 전달률/수렴시간 분리. 107개 단일 트렁크 후보 링크 조합의 전수 예측은 대표·최악 조건을 GNS3로 교차검증한다.
 - [ ] **Ver4 연동:** 기존 MPO_Research 포트·심수·패널·트레이 CSV를 VMware의 8개 uplink에 대응시키고 실제 링크 매핑에 따라 SRLG를 생성. 12/24/48/96F별 수량·총 길이·명목용량·예비 심수·분기 및 극성 검증.
 - [ ] **Ver5 제약:** 광종/트랜시버별 링크 손실 예산(섬유, 커넥터, 융착, 마진), 케이블 외경 및 트레이 단면점유율, 포설 길이 및 굽힘반경, 비용을 모델에 반영. 사양·가정·실측 구분.
@@ -249,11 +250,13 @@ PC1→PC2 5/5 성공, 다른 세 Leaf 대표 PC로 0/5. 나머지 세 Leaf 쌍 5
 
 TEST 3 원본 ZIP CRC 검사 성공, 14 노드·16 링크·Suspend 0개 및 현재 노드 ID에 해당하는 FRR 설정 6개/VPCS 설정 8개 확인. 과거 노드 디렉터리도 포함되어 있으며 삭제/수정하지 않았다. 프로젝트 재가져오기 및 재실행은 이번 정리 작업에서 수행하지 않았다.
 
+TEST 6 복구 상태의 [최신 portable project](v0.3.0-test6.gns3project)를 추가 보존하였다. [정적 검증 기록](test6_project_validation.md) 참조. 기존 TEST 3 보존본은 변경하지 않았다.
+
 ## 5. 데이터 및 후속 과제
 
 - [장애 시나리오](failure_scenarios.csv) · [Ping 원시 RTT 및 요약](ping_results.csv) · [BGP 상태](bgp_validation.csv) · [Leaf 쌍 연결성](connectivity_matrix.csv) · [장애 복구 이력](troubleshooting.md)
 - TEST 4: 48F 집중형 및 복구 검증 완료. [상세 보고서](test4_report.md). TEST 5: 48F 분산형 및 BGP 복구 완료([상세 보고서](test5_report.md)). TEST 6: 96F 전체 단선 및 복구 검증 완료 ([상세 보고서](test6_report.md)).
-- TEST 4/5/6 신규 portable project는 제공되지 않아 기존 TEST 3 보존본을 유지했다.
+- TEST 4/5 전용 portable project는 제공되지 않았으며 TEST 3 및 TEST 6의 원본 프로젝트를 별도로 유지한다.
 - GNS3는 논리 네트워크 시험이므로 실제 400GbE 광전송 처리량, 광학 손실 및 케이블 물리 경로를 측정하지 않는다. 정확한 장애 감지·복구 시간도 미측정. 추가 VPCS 장애 및 Thread Starvation 원인은 미확인. 반복 시험 및 전체 트렁크 장애 조합 검증이 필요하다.
 
 </details>

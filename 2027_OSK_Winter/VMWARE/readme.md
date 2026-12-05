@@ -13,7 +13,7 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 |---|---|---|---|
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
-| **ver3 (v0.3.0-test6)** | 12F 단일 / 24F·48F 집중형·분산형 / 96F 전체 단선 및 복구 검증 | [ver3 README](ver3/readme.md) | [프로젝트 (TEST 3 보존본)](ver3/v0.3.0-test3.gns3project) |
+| **ver3 (v0.3.0-test6)** | 12F 단일 / 24F·48F 집중형·분산형 / 96F 전체 단선 및 복구 검증 | [ver3 README](ver3/readme.md) | [TEST 6 프로젝트](ver3/v0.3.0-test6.gns3project) · [TEST 3 보존본](ver3/v0.3.0-test3.gns3project) |
 
 [전체 변경 이력](CHANGELOG.md)
 
@@ -127,6 +127,7 @@ VMWARE/
 └── ver3/
     ├── readme.md
     ├── v0.3.0-test3.gns3project
+    ├── v0.3.0-test6.gns3project
     ├── environment.json
     ├── failure_scenarios.csv
     ├── ping_results.csv
@@ -139,7 +140,7 @@ VMWARE/
     └── images/
 ```
 
-GNS3에서 File → Import portable project로 원하는 버전을 불러온다. 동일한 GNS3 VM 및 FRR 이미지가 필요하며, 실행 절차와 기동 오류 복구 방법은 각 버전 README에 기록한다. ver1은 초기 보존본, ver2는 이후 장애 시험의 기준 모델로 사용한다. Ver1·Ver2는 기존 상태 그대로 유지하며 Ver3도 첨부 프로젝트 원본 바이너리를 보존한다.
+GNS3에서 File → Import portable project로 원하는 버전을 불러온다. 동일한 GNS3 VM 및 FRR 이미지가 필요하며, 실행 절차와 기동 오류 복구 방법은 각 버전 README에 기록한다. ver1은 초기 보존본, ver2는 이후 장애 시험의 기준 모델로 사용한다. Ver1·Ver2는 기존 상태 그대로 유지하며 Ver3는 TEST 3 및 TEST 6 첨부 프로젝트 원본 바이너리를 각각 보존한다. TEST 6의 ZIP/설정 정적 검증 완료; 실제 재가져오기 및 재실행은 후속 과제이다.
 
 ## 7. 다음 연구 단계
 

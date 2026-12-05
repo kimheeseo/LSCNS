@@ -31,4 +31,4 @@ VPCS 관련 장애와 트렁크 장애를 분리 기록한다. 초기 시험, �
 
 - 전체 8개 uplink Suspend, Leaf–VPCS 8개 유지. 4개 Leaf 각각 BGP 2→0→2, 6개 원격 prefix 제거 및 복원, C/L 경로 유지. 장애 상태 6개 대표 Leaf 쌍 0/30 응답(21 network unreachable, 9 timeout), 동일 Leaf 내부 20/20 응답.
 - Resume 후 전 Leaf ECMP 2 next hops 복원 및 대표 6쌍 30/30 응답. RTT 평균 1.5286 ms. 장애/Resume 정확 시각 미기록; Up/Down 값은 세션 경과 시간이며 수렴시간 아님.
-- 신규 portable project 미제공. 기존 TEST 3 보존본 유지. 상세 [TEST 6 보고서](test6_report.md).
+- TEST 6 portable project 원본 추가 보존 및 ZIP/설정 정적 검증 완료. 실제 재가져오기/재실행 미검증. 기존 TEST 3 보존본 유지. 상세 [TEST 6 보고서](test6_report.md).

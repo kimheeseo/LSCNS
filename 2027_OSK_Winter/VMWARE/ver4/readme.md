@@ -3,6 +3,10 @@
 **2026-12-06 (KST) — 설계 및 Python 초기 검증 완료.**  
 [Ver3 GNS3 실험](../ver3/readme.md) · [Colab 실행](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/MPO_Physical_Mapping_Ver4.ipynb) · [기존 MPO 물리 연구](../../MPO_Research/README_KO.md)
 
+## Ver4.1 후속 연구
+
+[상세 물리 설계 및 포설 경로 모델링](detailed_design/README.md) — 가상 60×21 m 평면, 7개 구성 및 609개 단일 자원 장애 분석 완료. [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/detailed_design/MPO_Physical_Route_Ver4_1.ipynb) · [결과 ZIP](detailed_design/mpo_ver4_1_results.zip). 아래는 Ver4.0 초기 모델의 역사적 기록이며 결과와 가정은 그대로 보존한다.
+
 ## 1. 목적 및 범위
 
 Ver3의 8개 논리 업링크를 실제 광모듈·광섬유·트렁크·공유 경로 설계 데이터에 매핑한다. 기존 MPO_Research A/B/C 설계를 재사용하며 기존 연구 파일을 변경하지 않는다. VMware 실험의 2 Spine, 4 Leaf, 8 VPCS에 맞추고 8개 업링크(400 Gb/s 명목)만 광케이블 BOM에 포함한다. 액세스 링크 8개는 광 BOM에 포함하지 않는다.
@@ -76,7 +80,7 @@ A24/B24의 트렁크 길이 230 m 외 별도 분기선 총 48 leg-m. C12는 직�
 
 ## 6. 다음 작업
 
-- 고심수 복합 트렁크 실제 부품/팬아웃/분기·극성·거리 설계, 경로 및 패널 배정(Ver4 후속).
+- 고심수 복합 트렁크 개념 분기·극성·거리, 경로 및 패널 배정은 [Ver4.1](detailed_design/README.md)에서 모델링 완료. 실제 부품 호환성 및 현장 설치 검증은 남아 있다.
 - 트레이 단면 점유율, 최소 굽힘반경, 커넥터/융착/섬유 삽입손실과 광손실 예산(Ver5).
 - 동일 물리 제약 하에서 케이블 그룹과 경로를 공동 최적화하는 알고리즘 및 기존 방식 비교(Ver6).
 - RIB/ECMP와 대표 Leaf 쌍 연결성 검증은 GNS3 기록에 근거. 실제 광손실 계측·물리 프로토타입, 제약 기반 최적화, 반복 및 수렴시간 측정은 남아 있다.

@@ -1,0 +1,85 @@
+case,item,quantity,unit,basis
+B24_shared,high-fiber trunk assemblies,4,ea,concept design; product compatibility to confirm
+B24_shared,trunk jacket order length,208.0,m,concept design; product compatibility to confirm
+B24_shared,integral furcation assemblies,8,ends,concept design; product compatibility to confirm
+B24_shared,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+B24_shared,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+B24_shared,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+B24_shared,jumper length,208.0,m,concept design; product compatibility to confirm
+B24_shared,jumper connectors,32,connectors,concept design; product compatibility to confirm
+B24_shared,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+B24_shared,8-slot logical patch panels,2,ea,concept design; product compatibility to confirm
+B24_shared,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+B24_shared,tray sections modeled,8,sections,concept design; product compatibility to confirm
+B24_split,high-fiber trunk assemblies,4,ea,concept design; product compatibility to confirm
+B24_split,trunk jacket order length,228.0,m,concept design; product compatibility to confirm
+B24_split,integral furcation assemblies,8,ends,concept design; product compatibility to confirm
+B24_split,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+B24_split,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+B24_split,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+B24_split,jumper length,208.0,m,concept design; product compatibility to confirm
+B24_split,jumper connectors,32,connectors,concept design; product compatibility to confirm
+B24_split,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+B24_split,8-slot logical patch panels,4,ea,concept design; product compatibility to confirm
+B24_split,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+B24_split,tray sections modeled,15,sections,concept design; product compatibility to confirm
+A48_shared,high-fiber trunk assemblies,2,ea,concept design; product compatibility to confirm
+A48_shared,trunk jacket order length,104.0,m,concept design; product compatibility to confirm
+A48_shared,integral furcation assemblies,4,ends,concept design; product compatibility to confirm
+A48_shared,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+A48_shared,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+A48_shared,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+A48_shared,jumper length,208.0,m,concept design; product compatibility to confirm
+A48_shared,jumper connectors,32,connectors,concept design; product compatibility to confirm
+A48_shared,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+A48_shared,8-slot logical patch panels,2,ea,concept design; product compatibility to confirm
+A48_shared,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+A48_shared,tray sections modeled,8,sections,concept design; product compatibility to confirm
+A48_split,high-fiber trunk assemblies,2,ea,concept design; product compatibility to confirm
+A48_split,trunk jacket order length,114.0,m,concept design; product compatibility to confirm
+A48_split,integral furcation assemblies,4,ends,concept design; product compatibility to confirm
+A48_split,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+A48_split,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+A48_split,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+A48_split,jumper length,192.0,m,concept design; product compatibility to confirm
+A48_split,jumper connectors,32,connectors,concept design; product compatibility to confirm
+A48_split,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+A48_split,8-slot logical patch panels,4,ea,concept design; product compatibility to confirm
+A48_split,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+A48_split,tray sections modeled,13,sections,concept design; product compatibility to confirm
+B48_shared,high-fiber trunk assemblies,2,ea,concept design; product compatibility to confirm
+B48_shared,trunk jacket order length,104.0,m,concept design; product compatibility to confirm
+B48_shared,integral furcation assemblies,4,ends,concept design; product compatibility to confirm
+B48_shared,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+B48_shared,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+B48_shared,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+B48_shared,jumper length,208.0,m,concept design; product compatibility to confirm
+B48_shared,jumper connectors,32,connectors,concept design; product compatibility to confirm
+B48_shared,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+B48_shared,8-slot logical patch panels,2,ea,concept design; product compatibility to confirm
+B48_shared,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+B48_shared,tray sections modeled,8,sections,concept design; product compatibility to confirm
+B48_split,high-fiber trunk assemblies,2,ea,concept design; product compatibility to confirm
+B48_split,trunk jacket order length,114.0,m,concept design; product compatibility to confirm
+B48_split,integral furcation assemblies,4,ends,concept design; product compatibility to confirm
+B48_split,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+B48_split,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+B48_split,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+B48_split,jumper length,208.0,m,concept design; product compatibility to confirm
+B48_split,jumper connectors,32,connectors,concept design; product compatibility to confirm
+B48_split,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+B48_split,8-slot logical patch panels,4,ea,concept design; product compatibility to confirm
+B48_split,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+B48_split,tray sections modeled,15,sections,concept design; product compatibility to confirm
+X96_single,high-fiber trunk assemblies,1,ea,concept design; product compatibility to confirm
+X96_single,trunk jacket order length,52.0,m,concept design; product compatibility to confirm
+X96_single,integral furcation assemblies,2,ends,concept design; product compatibility to confirm
+X96_single,integral MPO12/APC branch legs,16,legs,concept design; product compatibility to confirm
+X96_single,integral trunk MPO12/APC connectors,16,connectors,concept design; product compatibility to confirm
+X96_single,MPO12/APC jumpers,16,ea,concept design; product compatibility to confirm
+X96_single,jumper length,208.0,m,concept design; product compatibility to confirm
+X96_single,jumper connectors,32,connectors,concept design; product compatibility to confirm
+X96_single,MPO12 panel adapters,16,ea,concept design; product compatibility to confirm
+X96_single,8-slot logical patch panels,2,ea,concept design; product compatibility to confirm
+X96_single,DR4 uplink optics,16,ea,concept design; product compatibility to confirm
+X96_single,tray sections modeled,8,sections,concept design; product compatibility to confirm

@@ -1,0 +1,8 @@
+case,test,failed_links,predicted_pairs,gns3_observed_pairs
+B24_shared,T3,S1L1|S1L2,6,6
+B24_split,T3,S1L1|S1L2,6,6
+A48_shared,T4,S1L1|S1L2|S2L1|S2L2,1,1
+A48_split,T4,S1L1|S1L2|S2L1|S2L2,1,1
+B48_shared,T5,S1L1|S1L2|S1L3|S1L4,6,6
+B48_split,T5,S1L1|S1L2|S1L3|S1L4,6,6
+X96_single,T6,S1L1|S1L2|S1L3|S1L4|S2L1|S2L2|S2L3|S2L4,0,0

@@ -1,0 +1,22 @@
+case,cable_id,logical_links,fiber_count,active_fibers,spare_fibers,length_m_assumed,segments,trays,panels,branch_leg_m_assumed,connector_design,evidence
+C12,C-S1L1,S1L1,12,8,4,50.0,WEST|W1,TRAY-W|TRAY-W1,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S1L2,S1L2,12,8,4,50.0,WEST|W1,TRAY-W|TRAY-W1,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S2L1,S2L1,12,8,4,50.0,WEST|W2,TRAY-W|TRAY-W2,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S2L2,S2L2,12,8,4,50.0,WEST|W2,TRAY-W|TRAY-W2,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S1L3,S1L3,12,8,4,65.0,E1,TRAY-E1,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S1L4,S1L4,12,8,4,65.0,E1,TRAY-E1,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S2L3,S2L3,12,8,4,65.0,E2,TRAY-E2,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+C12,C-S2L4,S2L4,12,8,4,65.0,E2,TRAY-E2,,0.0,MPO-12 APC,inherited_research_design_unverified_hardware
+A24,T1,S1L1|S2L1,24,16,8,50.0,WEST|W1,TRAY-W|TRAY-W1,PP-SW|PP-LW,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+A24,T2,S1L2|S2L2,24,16,8,50.0,WEST|W2,TRAY-W|TRAY-W2,PP-SW|PP-LW,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+A24,T3,S1L3|S2L3,24,16,8,65.0,E1,TRAY-E1,PP-SE1|PP-LE1,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+A24,T4,S1L4|S2L4,24,16,8,65.0,E2,TRAY-E2,PP-SE2|PP-LE2,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+B24,T1,S1L1|S1L2,24,16,8,50.0,WEST|W1,TRAY-W|TRAY-W1,PP-SW|PP-LW,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+B24,T2,S2L1|S2L2,24,16,8,50.0,WEST|W2,TRAY-W|TRAY-W2,PP-SW|PP-LW,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+B24,T3,S1L3|S1L4,24,16,8,65.0,E1,TRAY-E1,PP-SE1|PP-LE1,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+B24,T4,S2L3|S2L4,24,16,8,65.0,E2,TRAY-E2,PP-SE2|PP-LE2,3.0,"MPO-24 APC, 2 rows",inherited_research_design_unverified_hardware
+A48,H1,S1L1|S2L1|S1L2|S2L2,48,32,16,,,,,,multi-MPO-12 bank concept; termination TBD,concept_only_route_and_connector_TBD
+A48,H2,S1L3|S2L3|S1L4|S2L4,48,32,16,,,,,,multi-MPO-12 bank concept; termination TBD,concept_only_route_and_connector_TBD
+B48,H1,S1L1|S1L2|S1L3|S1L4,48,32,16,,,,,,multi-MPO-12 bank concept; termination TBD,concept_only_route_and_connector_TBD
+B48,H2,S2L1|S2L2|S2L3|S2L4,48,32,16,,,,,,multi-MPO-12 bank concept; termination TBD,concept_only_route_and_connector_TBD
+X96,H1,S1L1|S1L2|S1L3|S1L4|S2L1|S2L2|S2L3|S2L4,96,64,32,,,,,,multi-MPO-12 bank concept; termination TBD,concept_only_route_and_connector_TBD

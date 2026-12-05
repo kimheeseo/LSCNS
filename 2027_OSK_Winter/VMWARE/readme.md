@@ -1,7 +1,7 @@
 # GNS3 / VMware 기반 Leaf-Spine 데이터센터 연구
 
-**최신 연구 버전:** v0.4.0-initial (Ver4 물리 매핑 초기본) · **정리일:** 2026-12-06 (KST)  
-**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 연구원 Colab 결과 확인 및 Ver4 초기 물리 매핑 및 연구원 제공 Colab 결과 ZIP 검증 완료; 반복·실물 검증은 보강 예정.
+**최신 연구 버전:** v0.4.1 (Ver4 상세 포설 모델) · **정리일:** 2026-12-06 (KST)  
+**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 연구원 Colab 결과 확인 및 Ver4 초기 물리 매핑 및 연구원 제공 Colab 결과 ZIP 검증 완료; Ver4.1의 가상 상세 포설 7개 구성, 609개 자원 단선 분석 및 Colab 코드 셀 재현 검증 완료; 반복·실물 검증은 보강 예정.
 
 ## 1. 연구 목적
 
@@ -14,7 +14,7 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
 | **ver3 (v0.3.0-test6)** | 12F 단일 / 24F·48F 집중형·분산형 / 96F 전체 단선 및 복구 검증 | [ver3 README](ver3/readme.md) | [TEST 6 프로젝트](ver3/v0.3.0-test6.gns3project) · [TEST 3 보존본](ver3/v0.3.0-test3.gns3project) |
-| **ver4 (v0.4.0-initial)** | MPO 물리–논리 매핑, BOM 및 단일 SRLG 분석 | [ver4 README](ver4/readme.md) | [Colab 노트북](ver4/MPO_Physical_Mapping_Ver4.ipynb) |
+| **ver4 (v0.4.0 / v0.4.1)** | MPO 물리–논리 매핑, BOM, 상세 포설 및 단일 SRLG 분석 | [ver4 README](ver4/readme.md) | [초기 Colab](ver4/MPO_Physical_Mapping_Ver4.ipynb) · [상세 포설](ver4/detailed_design/README.md) |
 
 [전체 변경 이력](CHANGELOG.md)
 
@@ -24,6 +24,7 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 |---|---|---|
 | Ver3 · 전수 107개 조합 | [실행본](ver3/exhaustive/MPO_exhaustive_107_executed.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver3/exhaustive/MPO_exhaustive_107_executed.ipynb) | [mpo_107_results.zip](ver3/exhaustive/mpo_107_results.zip) |
 | Ver4 · 물리 매핑 | [노트북](ver4/MPO_Physical_Mapping_Ver4.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/MPO_Physical_Mapping_Ver4.ipynb) | [mpo_ver4_results.zip](ver4/mpo_ver4_results.zip) |
+| Ver4.1 · 상세 포설 | [노트북](ver4/detailed_design/MPO_Physical_Route_Ver4_1.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/detailed_design/MPO_Physical_Route_Ver4_1.ipynb) | [결과 ZIP](ver4/detailed_design/mpo_ver4_1_results.zip) |
 | 기존 STEP 7/8 알고리즘 연구 (VMWARE Ver6 참고) | [연구원 실행본](../MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) | 별도 알고리즘 결과 ZIP 미첨부 |
 
 기존 STEP 7/8과 VMWARE 버전은 서로 별도 실험으로 관리한다.
@@ -162,7 +163,8 @@ GNS3에서 File → Import portable project로 원하는 버전을 불러온다.
 | v0.1.0 | 토폴로지 구축 | 완료 |
 | v0.2.0 | IPv4/BGP/ECMP/PC1 통신 | 완료 (범위 제한) |
 | v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–6 대표 전 쌍 및 전수 계산 완료, 반복·재현 검증 예정 |
-| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 초기 모델 및 Colab 결과 CSV 재현 확인; 고심수 실제 설계 TBD |
+| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 초기 모델 및 Colab 결과 CSV 재현 확인 |
+| v0.4.1 | 상세 물리 설계 및 포설 경로 | 가상 모델 7개·609 자원 장애 계산 완료; 제품/현장 검증 예정 ([보고서](ver4/detailed_design/README.md)) |
 | v0.5.0 | 광손실, 트레이 수용량, 굽힘반경 | 예정 |
 | v0.6.0 | SOCA-swap / GA / NSGA-II 비교 | 예정 |
 | v0.7.0 | 대규모 데이터센터 및 반복 실험 | 예정 |

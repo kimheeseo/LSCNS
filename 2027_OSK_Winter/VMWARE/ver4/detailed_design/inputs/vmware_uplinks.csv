@@ -1,0 +1,9 @@
+logical_link_id,spine_vmware,spine_interface,leaf_vmware,leaf_interface,spine_ipv4,leaf_ipv4,vmware_subnet,nominal_Gbps
+S1L1,Spine-1,eth0,Leaf-1,eth0,10.0.1.1/30,10.0.1.2/30,10.0.1.0/30,400
+S1L2,Spine-1,eth1,Leaf-2,eth0,10.0.1.5/30,10.0.1.6/30,10.0.1.4/30,400
+S1L3,Spine-1,eth2,Leaf-3,eth0,10.0.1.9/30,10.0.1.10/30,10.0.1.8/30,400
+S1L4,Spine-1,eth3,Leaf-4,eth0,10.0.1.13/30,10.0.1.14/30,10.0.1.12/30,400
+S2L1,Spin-2,eth0,Leaf-1,eth1,10.0.2.1/30,10.0.2.2/30,10.0.2.0/30,400
+S2L2,Spin-2,eth1,Leaf-2,eth1,10.0.2.5/30,10.0.2.6/30,10.0.2.4/30,400
+S2L3,Spin-2,eth2,Leaf-3,eth1,10.0.2.9/30,10.0.2.10/30,10.0.2.8/30,400
+S2L4,Spin-2,eth3,Leaf-4,eth1,10.0.2.13/30,10.0.2.14/30,10.0.2.12/30,400

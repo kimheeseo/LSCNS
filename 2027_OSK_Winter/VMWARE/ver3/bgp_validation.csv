@@ -13,3 +13,9 @@ T3,long_hold,Leaf-1,Connect,0,Established,6,15,10.0.2.1,Route age 07:08:29; not 
 T3,restore_intermediate,Leaf-1,Established,4,Established,6,15,10.0.1.1;10.0.2.1,
 T3,restored,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,write memory OK
 T3,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,Route observed at intermediate stage; final prefixes 6/6; write memory OK
+T4,before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,
+T4,before,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,
+T4,post_convergence,Leaf-1,Active,0,Active,0,3,,All six remote BGP routes absent
+T4,post_convergence,Leaf-2,Active,0,Active,0,3,,All six remote BGP routes absent
+T4,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,All six remote prefixes with two next hops
+T4,restored,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,All six remote prefixes with two next hops

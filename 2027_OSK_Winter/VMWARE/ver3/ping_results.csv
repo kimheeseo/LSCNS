@@ -37,3 +37,13 @@ T3,recovery,PC3,PC1,5,5,0.0,1.0758,1.362;0.909;1.084;0.956;1.068,
 T3,recovery,PC5,Gateway,5,5,0.0,0.7406,1.231;0.514;0.626;0.631;0.701,
 T3,recovery,PC7,Gateway,5,5,0.0,0.859,1.492;0.515;0.672;0.618;0.998,
 T3,resume_neighbor,Leaf-1,Spine-1,7,7,0.0,0.303,,Reported mean 0.303 ms; rounded console samples not used.
+T4,baseline,PC1,PC3,5,5,0.0,1.5638,2.364;1.355;1.403;1.421;1.276,
+T4,baseline,PC1,PC5,5,5,0.0,1.4974,2.031;1.411;1.298;1.452;1.295,
+T4,baseline,PC1,PC7,5,5,0.0,1.8850,2.778;1.622;1.362;1.255;2.408,
+T4,post_convergence_initial,PC1,PC3,5,0,100.0,,,3 network unreachable; 2 timeout
+T4,post_convergence_initial,PC1,PC5,5,0,100.0,,,3 network unreachable; 2 timeout
+T4,post_convergence_initial,PC1,PC7,5,0,100.0,,,3 network unreachable; 2 timeout
+T4,post_convergence_initial,PC3,PC5,5,0,100.0,,,4 network unreachable; 1 timeout
+T4,post_convergence_initial,PC3,PC7,5,0,100.0,,,3 network unreachable; 2 timeout
+T4,post_convergence_initial,PC5,PC7,5,3,40.0,1.345667,1.259;1.284;1.494,First two timeouts; cause unknown
+T4,surviving_pair_retest,PC5,PC7,5,5,0.0,1.4424,1.824;1.183;1.362;1.423;1.420,Four designated uplinks remain suspended

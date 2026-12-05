@@ -1,7 +1,7 @@
 # GNS3 / VMware 기반 Leaf-Spine 데이터센터 연구
 
-**최신 실습 버전:** v0.3.0-test3 (ver3 중간본) · **정리일:** 2026-12-03 (KST)  
-**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–3 단선 시험 완료. TEST 4–6 미수행.
+**최신 실습 버전:** v0.3.0-test4 (ver3 중간 보고서) · **정리일:** 2026-12-05 (KST)  
+**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–4 단선 시험 및 TEST 4 복구 확인 완료. TEST 5–6 미수행.
 
 ## 1. 연구 목적
 
@@ -13,7 +13,7 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 |---|---|---|---|
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
-| **ver3 (v0.3.0-test3)** | 12F 단일 / 24F 집중형·분산형 단선 검증 (중간본) | [ver3 README](ver3/readme.md) | [프로젝트](ver3/v0.3.0-test3.gns3project) |
+| **ver3 (v0.3.0-test4)** | 12F 단일 / 24F 집중형·분산형 / 48F 집중형 단선 검증 (중간본) | [ver3 README](ver3/readme.md) | [프로젝트 (TEST 3 보존본)](ver3/v0.3.0-test3.gns3project) |
 
 [전체 변경 이력](CHANGELOG.md)
 
@@ -68,19 +68,26 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 
 상세 자료: [IP 주소](ver2/ip_address.csv) · [BGP](ver2/bgp_validation.csv) · [ECMP](ver2/ecmp_validation.csv) · [Ping 원시값](ver2/ping_results.csv) · [시험 화면](ver2/images/v0.2.0/).
 
-## 5. Ver3 주요 결과 (TEST 1–3)
+## 5. Ver3 주요 결과 (TEST 1–4)
 
-| 시험 | 차단 uplink | 잔존 uplink | 대표 Leaf 쌍 도달 가능성 |
-|---|---:|---:|---:|
-| 12F 단일 | 1 | 7/8 | 100% (이론, 대표 구간 검증) |
-| 24F Leaf 집중형 | 2 | 6/8 | 50% (3/6 실측) |
-| 24F Leaf 분산형 | 2 | 6/8 | 100% (6/6 실측) |
+| 시험 | 차단 uplink | 잔존 uplink | 잔존 명목용량 | 대표 Leaf 쌍 도달 가능성 |
+|---|---:|---:|---:|---:|
+| 12F 단일 | 1 | 7/8 | 87.5% | 100% (이론, 대표 구간 검증) |
+| 24F Leaf 집중형 | 2 | 6/8 | 75% | 50% (3/6 실측) |
+| 24F Leaf 분산형 | 2 | 6/8 | 75% | 100% (6/6 실측) |
+| 48F Leaf 집중형 (TEST 4) | 4 | 4/8 | 50% | 16.67% (1/6 실측) |
+| 48F 분산형 (TEST 5) | 4 (계획) | 4/8 (이론) | 50% (이론) | 100% (이론, 미수행) |
+| 96F 전체 (TEST 6) | 8 (계획) | 0/8 (이론) | 0% (이론) | 0% (이론, 미수행) |
 
 ![24F 집중형 실제 장애 화면](ver3/images/test2_concentrated.webp)
 
 ![24F 분산형 실제 장애 화면](ver3/images/test3_distributed.webp)
 
 ![Leaf 쌍 연결성 비교](ver3/images/reachability_comparison.svg)
+
+![48F 집중형 실제 장애 화면](ver3/images/test4_concentrated.webp)
+
+TEST 4: Leaf-1/2의 양쪽 Spine 업링크 4개 Suspend. 5개 Leaf 쌍 불통, L3–L4만 3/5 응답 및 재시험 5/5 (평균 RTT 1.4424 ms). Leaf-1/2 BGP/ECMP 복구 확인. [TEST 4 상세 결과 보고서](ver3/test4_report.md).
 
 TEST 3 최종 재시험 30/30, 평균 RTT 1.3255 ms. 중간에 VPCS 통신 장애 및 watchfrr 경고가 관측되었고 VPCS 복구 후 재시험하였다. 명목 용량은 링크 수 기반 가정이며 실제 400GbE 처리량이나 광학 성능을 측정하지 않았다. 정확한 장애 수렴 시간도 미측정이다.
 
@@ -118,6 +125,7 @@ VMWARE/
     ├── bgp_validation.csv
     ├── connectivity_matrix.csv
     ├── troubleshooting.md
+    ├── test4_report.md
     └── images/
 ```
 
@@ -129,7 +137,7 @@ GNS3에서 File → Import portable project로 원하는 버전을 불러온다.
 |---|---|---|
 | v0.1.0 | 토폴로지 구축 | 완료 |
 | v0.2.0 | IPv4/BGP/ECMP/PC1 통신 | 완료 (범위 제한) |
-| v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–3 완료, TEST 4–6 및 반복 검증 예정 |
+| v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–4 완료, TEST 5–6 및 반복 검증 예정 |
 | v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 예정 |
 | v0.5.0 | 광손실, 트레이 수용량, 굽힘반경 | 예정 |
 | v0.6.0 | SOCA-swap / GA / NSGA-II 비교 | 예정 |

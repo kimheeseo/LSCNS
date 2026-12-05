@@ -76,6 +76,47 @@ TEST 4는 $S_1=S_2=\varnothing$, 나머지 둘만 공통 Spine 보유: $R_p=100/
 
 **연구 논문화:** 소형 지정 장애 시나리오의 이론-실측 일치 → 실제 물리 제약을 가진 SRLG 할당 문제의 정식화 → 동일 조건에서 기존 배치 대비 성능·비용 절충 검증이 핵심이다. 단순 GNS3 단선 실험만으로 신규성이나 학술지 수용 수준을 주장하지 않는다.
 
+### 버전별 논문 투고 목표 (연구자 판단용 가이드)
+
+| 연구 단계 | 논문에 사용할 수 있는 핵심 결과 | 권장 목표 | 추가 충족 조건 |
+|---|---|---|---|
+| Ver1–2 | 토폴로지·BGP/ECMP 정상 동작 | 연구 준비 | 독립적인 논문 기여가 아직 부족 |
+| Ver3 | MPO 심수·그룹화별 장애 후 연결성의 이론-실험 비교 | 국내 학술대회 포스터 (한국광학회, 한국통신학회) | TEST 6, 반복시험, 기존 연구 비교, 한계 명시 |
+| Ver4 | 물리 광섬유 매핑·트렁크 배치·BOM 산출 | 국내 학술대회·국내 학술지 검토 | 실제 제품/분기·극성·경로 사양과 매핑 검증 |
+| Ver5 | 광손실, 트레이, 굽힘 및 비용 제약 모델 | 국내 학술지, Applied Optics (AO) 기반 | 광공학적 신규성과 제약 모델 검증 |
+| Ver6 | SRLG 내성 배치 최적화 및 정확해/기존 알고리즘 비교 | AO / JOCN 검토, PTL은 광기술 기여가 있을 경우 | 동일 예산·제약, 반복 시드, 민감도, 알고리즘 기여 입증 |
+| Ver7 | 대규모 평가 및 물리-논리 통합 설계 시스템 | JOCN 우선 검토, AO / PTL은 기여 성격에 따라 | 재현 가능성, 선행 연구 대비 차별성, 검증 범위 및 물리 타당성 |
+
+이는 공식 채택 기준 또는 게재 보장이 아니다. [Applied Optics의 범위](https://opg.optica.org/content/journal/about/item/ao/about.cfm), [IEEE PTL의 범위](https://ieeephotonics.org/publications/photonics-technology-letters/), [IEEE/Optica JOCN의 범위](https://ieeephotonics.org/publications/journal-of-optical-communications-and-networking/)를 고려하면, 데이터센터 광네트워크 생존성 및 설계 최적화가 주 기여인 본 연구에는 JOCN이 특히 직접적으로 맞는다. PTL/AO는 광케이블 구조·광학 성능 등 명확한 광기술 기여가 필요하다.
+
+### Ver7 최종 산출물 개념도
+
+![Ver7 최종 통합 연구 시스템 설계 개념도](images/ver7_target_concept.svg)
+
+*위 그림은 개발 목표이며 실행 화면이나 실측 결과가 아니다. 최대 확장 예시의 8 Spine × 64 Leaf는 512개 업링크(완전 이중 계층 연결 가정), 204.8 Tb/s 정격 합계(400 Gb/s × 512), 2,016개 비순서 Leaf 쌍이다. GNS3 소형 실험 검증과 대규모 Python 계산을 구분한다.*
+
+| 논문 Figure / Table | 완성 시 필요한 데이터 |
+|---|---|
+| Fig. 1: 논리 토폴로지 및 실제 광케이블 배치 | 집중형/분산형/최적화형의 포트·심수·트레이·SRLG 매핑 |
+| Fig. 2: 장애 후 잔존 명목용량 및 연결성 | 12/24/48/96F, 링크 조합 전수 결과 및 GNS3 대표 교차검증 |
+| Fig. 3: 알고리즘 기준 성능 및 Pareto 곡선 | 동일 조건에서 비용/연결 유지율/광손실/트레이 점유율, 여러 시드 |
+| Fig. 4: 규모 및 장애 조건별 민감도 | Spine/Leaf 규모, 단일·다중 SRLG, 장애확률 가정 변화 |
+| Table 1: 광부품·케이블·경로 BOM | 포트/레인 수, 케이블 수량·길이, 제품 사양, 손실/비용 근거 |
+| Table 2: 실험·수치 검증 및 재현성 | GNS3 로그, 원시 CSV, 실행 코드, 인자/시드·버전, 실물 계측 범위 |
+
+### 다음 작업 상세 체크리스트 (미수행 계획)
+
+- [ ] **TEST 6 마감:** 정상 상태 BGP 8/8 및 ECMP 확인 → 업링크 8개 Suspend → 모든 Leaf의 BGP·원격 경로 확인 → 대표 6쌍 Ping, Leaf 내부 Ping 대조군 → Resume → 8/8 BGP·4 Leaf의 ECMP 및 6쌍 Ping 복구 → portable project와 원본 로그 보존.
+- [ ] **Ver3 보강:** TEST 1의 미검증 대표 5쌍 보완. 장애 시작/복구 시간 기록, 동일 시험 기준으로 반복(초기 최소 3회 권장), 연결 유지율과 패킷 전달률/수렴시간 분리. 107개 단일 트렁크 후보 링크 조합의 전수 예측은 대표·최악 조건을 GNS3로 교차검증한다.
+- [ ] **Ver4 연동:** 기존 MPO_Research 포트·심수·패널·트레이 CSV를 VMware의 8개 uplink에 대응시키고 실제 링크 매핑에 따라 SRLG를 생성. 12/24/48/96F별 수량·총 길이·명목용량·예비 심수·분기 및 극성 검증.
+- [ ] **Ver5 제약:** 광종/트랜시버별 링크 손실 예산(섬유, 커넥터, 융착, 마진), 케이블 외경 및 트레이 단면점유율, 포설 길이 및 굽힘반경, 비용을 모델에 반영. 사양·가정·실측 구분.
+- [ ] **Ver6 비교:** 집중형/분산형/Random, SOCA-swap, DEAP-GA, pymoo NSGA-II를 동일한 입력/물리 제약/비용 및 평가 예산으로 비교. 작은 문제 정확해와 검증, 다중 시드·실행시간·분산성, 최악/평균 연결성 및 비용의 Pareto 분석. 기존 알고리즘 대비 우위가 없으면 그 결과도 기록.
+- [ ] **Ver7 통합:** 2×4, 4×16, 8×32, 8×64 Spine–Leaf 모델 비교. 단일/다중 SRLG, 경로 공유 및 장애 확률 민감도 분석. 대표 소형 규모 GNS3 교차검증과 대규모 계산을 분리 보고. 최종 포트 매핑 및 BOM, 검증 보고서, 논문용 Figure 및 재현 코드 정리.
+- [ ] **Ver7 이후 후속 검증(별도 제안):** 실제 MPO 트렁크/팬아웃 시제품의 핀·극성·삽입손실 측정, 가능하면 광모듈 실물 BER/처리량 및 장애 복구 계측, 실제 포설 경로와 데이터센터 조건 검토. 선행 논문·특허 차별점 검토 및 최종 논문화/특허화 판단.
+
+제목(안): **400GbE Leaf-Spine 데이터센터에서 광학적·물리적 제약을 고려한 장애 내성 MPO 광케이블 배치 최적화**  
+*Failure-Resilient MPO Fiber Cabling Optimization Under Optical and Physical Constraints in 400GbE Leaf-Spine Data Center Networks*
+
 ## 3. 실험 자료 및 상세 기록
 
 [장애 시나리오](failure_scenarios.csv) · [Ping 원시 데이터](ping_results.csv) · [BGP 검증](bgp_validation.csv) · [연결 행렬](connectivity_matrix.csv) · [TEST 4 상세](test4_report.md) · [TEST 5 상세](test5_report.md) · [복구 이력](troubleshooting.md)

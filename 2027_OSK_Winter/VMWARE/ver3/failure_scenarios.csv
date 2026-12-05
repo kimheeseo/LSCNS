@@ -1,5 +1,5 @@
 test,fiber_count_model,grouping,suspended_links,failed_uplinks,remaining_uplinks,nominal_remaining_pct,pair_reachability_theory_pct,pairs_tested,pairs_reachable,measured_reachability_pct,status
-T1,12,single,Spine-1—Leaf-1,1,7,87.5,100,1,1,,representative pair only
+T1,12,single,Spine-1—Leaf-1,1,7,87.5,100,6,6,100,completed; all representative pairs 30/30 in retest; Leaf-1 BGP/ECMP restored
 T2,24,leaf-concentrated,Spine-1—Leaf-1;Spin-2—Leaf-1,2,6,75,50,6,3,50,completed
 T3,24,same-spine distributed across leaves,Spine-1—Leaf-1;Spine-1—Leaf-2,2,6,75,100,6,6,100,completed; final retest after VPCS recovery
 T4,48,leaf-concentrated,both spines—Leaf-1 and Leaf-2,4,4,50,16.666666666666668,6,1,16.666666666666668,completed; surviving pair retest 5/5; BGP restored

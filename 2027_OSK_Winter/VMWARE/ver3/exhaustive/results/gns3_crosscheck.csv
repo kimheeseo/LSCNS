@@ -1,0 +1,7 @@
+test,failed_link_ids,modeled_reachable_pairs,gns3_observed_reachable_pairs,error_percentage_points
+T1,S1-L1,6,6,0.0
+T2,S1-L1;S2-L1,3,3,0.0
+T3,S1-L1;S1-L2,6,6,0.0
+T4,S1-L1;S2-L1;S1-L2;S2-L2,1,1,0.0
+T5,S1-L1;S1-L2;S1-L3;S1-L4,6,6,0.0
+T6,S1-L1;S1-L2;S1-L3;S1-L4;S2-L1;S2-L2;S2-L3;S2-L4,0,0,0.0

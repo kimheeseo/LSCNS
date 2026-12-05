@@ -47,3 +47,6 @@ T6,restored,Leaf-3,Established,6,Established,6,15,10.0.1.9;10.0.2.9,BGP version 
 T6,before,Leaf-4,Established,6,Established,6,15,,BGP version 30; uptime 01:35:44 / 02:17:51; all six remote prefixes dual next hops
 T6,post_convergence,Leaf-4,Active,0,Active,0,3,,BGP version 42; Active age 00:01:28 / 00:01:35; no remote BGP routes; C/L remain
 T6,restored,Leaf-4,Established,6,Established,6,15,,BGP version 54; uptime 00:06:59 / 00:07:05; all six remote prefixes dual next hops
+T1,retest_before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,BGP version 8; both uptime 00:01:09; all six remote prefixes dual next hops
+T1,retest_post_convergence,Leaf-1,Active,0,Established,6,15,10.0.2.1,BGP version 14; all six remote prefixes eth1 only; Active age 00:00:13
+T1,retest_restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,BGP version 20; all six remote prefixes dual next hops; uptimes 00:00:22 / 00:07:06

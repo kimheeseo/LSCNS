@@ -26,6 +26,6 @@
 ## 다음 작업
 
 1. 최신 프로젝트를 별도 사본으로 Import portable project 후 GNS3에서 기동하여 BGP 8/8, ECMP 및 대표 6쌍 Ping 재현.
-2. TEST 1의 단일 Spine-1–Leaf-1 uplink Suspend 조건에서 대표 6쌍 Ping(30개) 전수 확인. Resume 및 BGP/ECMP 복구.
-3. 1/2/4/8개 링크 장애 조합 107개를 Python으로 전수 계산하고 동일 잔존 명목용량에서 연결 유지율의 범위, 최악/최선 조합을 비교. 대표/최악 조건의 GNS3 추가 교차 검증 및 반복 시험은 별도 수행.
+2. 완료: [TEST 1 보강](test1_retest_report.md) 6쌍 30/30 및 Leaf-1 BGP/ECMP 복구.
+3. 완료: [107개 전수 계산](exhaustive/README.md) 및 지정 GNS3 6가지 시나리오 비교. 반복 및 정확한 수렴시간 계측은 별도 수행.
 4. Ver4에서 기존 물리 MPO 모델과 SRLG–논리 링크 매핑 연동.

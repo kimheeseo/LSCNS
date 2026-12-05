@@ -35,3 +35,15 @@ T5,before,Leaf-4,Established,6,Established,6,15,,All six remote prefixes dual ne
 T5,post_convergence,Leaf-4,Active,0,Established,6,15,,All six remote prefixes eth1 only; Active age 00:11:10
 T5,resume_intermediate,Leaf-4,Active,0,Established,6,15,,All links green per user; Active age 00:21:13 not recovery duration
 T5,restored,Leaf-4,Established,6,Established,6,15,,Spine-1 uptime 00:13:40; Spine-2 uptime 00:55:47; post-restore route table not provided
+T6,before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,BGP version 38; uptime 01:35:02 / 02:02:10; all six remote prefixes dual next hops
+T6,post_convergence,Leaf-1,Active,0,Active,0,3,,BGP version 50; Active age 00:01:02 / 00:01:10; no remote BGP routes; C/L remain
+T6,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,BGP version 62; uptime 00:06:27 / 00:06:34; all six remote prefixes dual next hops
+T6,before,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,BGP version 32; uptime 01:35:17 / 02:02:23; all six remote prefixes dual next hops
+T6,post_convergence,Leaf-2,Active,0,Active,0,3,,BGP version 44; Active age 00:01:17 / 00:01:23; no remote BGP routes; C/L remain
+T6,restored,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,BGP version 56; uptime 00:06:46 / 00:06:53; all six remote prefixes dual next hops
+T6,before,Leaf-3,Established,6,Established,6,15,10.0.1.9;10.0.2.9,BGP version 30; uptime 01:35:23 / 02:17:31; all six remote prefixes dual next hops
+T6,post_convergence,Leaf-3,Active,0,Active,0,3,,BGP version 42; Active age 00:01:15 / 00:01:22; no remote BGP routes; C/L remain
+T6,restored,Leaf-3,Established,6,Established,6,15,10.0.1.9;10.0.2.9,BGP version 54; uptime 00:06:42 / 00:06:51; all six remote prefixes dual next hops
+T6,before,Leaf-4,Established,6,Established,6,15,,BGP version 30; uptime 01:35:44 / 02:17:51; all six remote prefixes dual next hops
+T6,post_convergence,Leaf-4,Active,0,Active,0,3,,BGP version 42; Active age 00:01:28 / 00:01:35; no remote BGP routes; C/L remain
+T6,restored,Leaf-4,Established,6,Established,6,15,,BGP version 54; uptime 00:06:59 / 00:07:05; all six remote prefixes dual next hops

@@ -1,4 +1,4 @@
-# TEST 1–5 실험 환경 장애 및 복구 이력
+# TEST 1–6 실험 환경 장애 및 복구 이력
 
 ## 관측된 문제
 - TEST 1 복구 시 일반 콘솔 응답 지연 및 빈 화면. Auxiliary console에서 `vtysh`로 FRR 접근 성공. 이전 `watchfrr Thread Starvation` 경고 및 관리 요청 timeout 관측.
@@ -26,3 +26,9 @@ VPCS 관련 장애와 트렁크 장애를 분리 기록한다. 초기 시험, �
 - 장애 상태 PC1→PC5 및 PC1→PC7 초기 2 timeout, 이후 3/5; 각각 재시험 5/5. 원인 미확인.
 - 링크 Resume 화면(모두 녹색)에도 BGP Spine-1 Active 상태가 일시적으로 관찰됨. 후속 전체 Leaf BGP 8/8 Established 및 Leaf-1 ECMP 복원 확인. Up/Down은 세션 경과 시간이며 정확한 Resume/수렴 시간 미측정.
 - 복구 후 전체 쌍 Ping과 Leaf-2~4 경로별 ECMP는 별도 미확인.
+
+## TEST 6 추가 기록 (2026-12-05~06 KST)
+
+- 전체 8개 uplink Suspend, Leaf–VPCS 8개 유지. 4개 Leaf 각각 BGP 2→0→2, 6개 원격 prefix 제거 및 복원, C/L 경로 유지. 장애 상태 6개 대표 Leaf 쌍 0/30 응답(21 network unreachable, 9 timeout), 동일 Leaf 내부 20/20 응답.
+- Resume 후 전 Leaf ECMP 2 next hops 복원 및 대표 6쌍 30/30 응답. RTT 평균 1.5286 ms. 장애/Resume 정확 시각 미기록; Up/Down 값은 세션 경과 시간이며 수렴시간 아님.
+- 신규 portable project 미제공. 기존 TEST 3 보존본 유지. 상세 [TEST 6 보고서](test6_report.md).

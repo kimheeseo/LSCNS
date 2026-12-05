@@ -4,4 +4,4 @@ T2,24,leaf-concentrated,Spine-1—Leaf-1;Spin-2—Leaf-1,2,6,75,50,6,3,50,comple
 T3,24,same-spine distributed across leaves,Spine-1—Leaf-1;Spine-1—Leaf-2,2,6,75,100,6,6,100,completed; final retest after VPCS recovery
 T4,48,leaf-concentrated,both spines—Leaf-1 and Leaf-2,4,4,50,16.666666666666668,6,1,16.666666666666668,completed; surviving pair retest 5/5; BGP restored
 T5,48,distributed,Spine-1—all four leaves,4,4,50,100,6,6,100,completed; selected two pairs retest 10/10; BGP restored
-T6,96,all uplinks,all eight,8,0,0,0,,,,planned
+T6,96,all uplinks,all eight,8,0,0,0,6,0,0,completed; all four intra-leaf pairs 20/20; restored cross-leaf 30/30

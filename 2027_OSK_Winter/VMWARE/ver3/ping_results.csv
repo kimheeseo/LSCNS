@@ -55,3 +55,19 @@ T5,post_convergence_initial,PC3,PC7,5,5,0.0,1.435000,1.329;1.370;1.310;1.085;2.0
 T5,post_convergence_initial,PC5,PC7,5,5,0.0,1.240800,1.263;1.131;1.211;1.176;1.423,
 T5,selected_pair_retest,PC1,PC5,5,5,0.0,1.848200,2.131;2.044;1.504;1.793;1.769,Four designated uplinks still suspended
 T5,selected_pair_retest,PC1,PC7,5,5,0.0,1.318400,1.369;1.185;1.383;1.212;1.443,Four designated uplinks still suspended
+T6,post_convergence,PC1,PC3,5,0,100.0,,,3 network unreachable; 2 timeout
+T6,post_convergence,PC1,PC5,5,0,100.0,,,3 network unreachable; 2 timeout
+T6,post_convergence,PC1,PC7,5,0,100.0,,,3 network unreachable; 2 timeout
+T6,post_convergence,PC3,PC5,5,0,100.0,,,4 network unreachable; 1 timeout
+T6,post_convergence,PC3,PC7,5,0,100.0,,,4 network unreachable; 1 timeout
+T6,post_convergence,PC5,PC7,5,0,100.0,,,4 network unreachable; 1 timeout
+T6,post_convergence_local_control,PC1,PC2,5,5,0.0,2.1772,5.719;1.366;1.299;1.217;1.285,Same Leaf; all eight uplinks suspended; TTL 63
+T6,post_convergence_local_control,PC3,PC4,5,5,0.0,2.6666,7.847;1.425;1.664;1.026;1.371,Same Leaf; all eight uplinks suspended; TTL 63
+T6,post_convergence_local_control,PC5,PC6,5,5,0.0,1.6212,3.074;1.352;1.218;1.280;1.182,Same Leaf; all eight uplinks suspended; TTL 63
+T6,post_convergence_local_control,PC7,PC8,5,5,0.0,2.9868,2.887;6.620;1.009;0.972;3.446,Same Leaf; all eight uplinks suspended; TTL 63
+T6,restored,PC1,PC3,5,5,0.0,1.2454,1.242;1.373;1.133;1.147;1.332,TTL 61
+T6,restored,PC1,PC5,5,5,0.0,1.5552,1.485;2.163;1.232;1.307;1.589,TTL 61
+T6,restored,PC1,PC7,5,5,0.0,1.5838,1.174;1.536;1.365;2.254;1.590,TTL 61
+T6,restored,PC3,PC5,5,5,0.0,1.7300,2.109;2.076;1.205;1.611;1.649,TTL 61
+T6,restored,PC3,PC7,5,5,0.0,1.5642,1.417;1.402;1.759;1.747;1.496,TTL 61
+T6,restored,PC5,PC7,5,5,0.0,1.4930,1.545;1.254;1.490;1.330;1.846,TTL 61

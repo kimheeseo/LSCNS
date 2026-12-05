@@ -37,7 +37,7 @@ T1–T6 대표 6쌍의 도달성(도달 여부 기준) 예측과 관측이 각�
 
 ## 연구원 Colab 실행 기록 (2026-12-06 KST)
 
-- [실행 출력 포함 노트북](MPO_exhaustive_107_executed.ipynb) — 기존 루트에 저장된 실행본 그대로 보존. [실행본 Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver3/exhaustive/MPO_exhaustive_107_executed.ipynb).
+- [실행 출력 포함 노트북](MPO_exhaustive_107_executed.ipynb) — 기존 루트의 실행본을 이 폴더로 이동했다. Colab 배지의 경로만 수정하고 코드와 출력을 유지했다. [실행본 Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver3/exhaustive/MPO_exhaustive_107_executed.ipynb).
 - [결과 ZIP 원본](mpo_107_results.zip) — CRC 통과, SHA-256 `e12ac85433c3862a6a1e93dc08fdc110336b499d1036b45862e6ca7352958f61`.
 - [Ver4 물리 모델](../../ver4/readme.md)로 연동.
 

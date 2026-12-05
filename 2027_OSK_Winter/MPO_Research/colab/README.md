@@ -7,7 +7,7 @@
 ## 연구원 제공 실행본 보존 (2026-12-06 KST)
 
 - [출력이 포함된 원본 노트북](MPO_GNS3_Algorithm_Comparison_executed.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb).
-- 루트에 저장된 원본과 동일한 Git blob을 보존했다. 기존 최신 재현용 노트북은 유지한다(코드 셀 구성 7개 vs 9개로 상이).
+- 루트의 실행본을 이 폴더로 이동했다. Colab 배지의 경로만 수정하고 코드와 출력을 유지했다. 기존 최신 재현용 노트북은 유지한다(코드 셀 구성 7개 vs 9개로 상이).
 - 출력 기록상 2026-11-29 14:24 UTC 세션에서 기본 조회 셀이 실행되었고, RECOMPUTE=False, RUN_GNS3=False, RUN_PHYSICAL=False로 신규 알고리즘 재계산·GNS3 실구동·물리 최적화는 확인되지 않았다. 물리 비교 셀은 미실행 상태다.
 - 알고리즘 비교 전용 ZIP은 이번 첨부에 포함되지 않았다. 함께 받은 ZIP은 독립 VMWARE 연구의 [Ver3 전수 분석](../../VMWARE/ver3/exhaustive/mpo_107_results.zip)과 [Ver4 물리 매핑](../../VMWARE/ver4/mpo_ver4_results.zip)으로 각각 보존한다.
 

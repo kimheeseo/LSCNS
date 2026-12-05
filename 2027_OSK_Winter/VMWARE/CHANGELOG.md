@@ -1,5 +1,9 @@
 # Changelog
 
+## Colab 루트 파일 이동 — 2026-12-06 (KST)
+
+- 루트에 있던 두 실행본을 각각 Ver3 exhaustive 및 MPO_Research colab에 이동 정리. 실행 코드와 출력 보존, Colab 배지 링크 수정, 기존 재현용 노트북 및 ZIP 유지.
+
 ## Colab 결과 추가 보존 — 2026-12-06 (KST)
 
 - Ver3 재첨부 ZIP은 기존 보존본과 완전히 동일하여 중복 저장하지 않음.

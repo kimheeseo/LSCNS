@@ -1,7 +1,7 @@
 # GNS3 / VMware 기반 Leaf-Spine 데이터센터 연구
 
 **최신 연구 버전:** v0.4.0-initial (Ver4 물리 매핑 초기본) · **정리일:** 2026-12-06 (KST)  
-**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 연구원 Colab 결과 확인 및 Ver4 초기 물리 매핑 완료; 반복·실물 검증은 보강 예정.
+**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 연구원 Colab 결과 확인 및 Ver4 초기 물리 매핑 및 연구원 제공 Colab 결과 ZIP 검증 완료; 반복·실물 검증은 보강 예정.
 
 ## 1. 연구 목적
 
@@ -17,6 +17,16 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 | **ver4 (v0.4.0-initial)** | MPO 물리–논리 매핑, BOM 및 단일 SRLG 분석 | [ver4 README](ver4/readme.md) | [Colab 노트북](ver4/MPO_Physical_Mapping_Ver4.ipynb) |
 
 [전체 변경 이력](CHANGELOG.md)
+
+### 연구원 Colab 노트북 및 결과 ZIP
+
+| 구분 | 노트북 | 결과 ZIP |
+|---|---|---|
+| Ver3 · 전수 107개 조합 | [실행본](ver3/exhaustive/MPO_exhaustive_107_executed.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver3/exhaustive/MPO_exhaustive_107_executed.ipynb) | [mpo_107_results.zip](ver3/exhaustive/mpo_107_results.zip) |
+| Ver4 · 물리 매핑 | [노트북](ver4/MPO_Physical_Mapping_Ver4.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/MPO_Physical_Mapping_Ver4.ipynb) | [mpo_ver4_results.zip](ver4/mpo_ver4_results.zip) |
+| 기존 STEP 7/8 알고리즘 연구 (VMWARE Ver6 참고) | [연구원 실행본](../MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) | 별도 알고리즘 결과 ZIP 미첨부 |
+
+기존 STEP 7/8과 VMWARE 버전은 서로 별도 실험으로 관리한다.
 
 ## 3. 공통 실험 환경 및 토폴로지
 
@@ -152,7 +162,7 @@ GNS3에서 File → Import portable project로 원하는 버전을 불러온다.
 | v0.1.0 | 토폴로지 구축 | 완료 |
 | v0.2.0 | IPv4/BGP/ECMP/PC1 통신 | 완료 (범위 제한) |
 | v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–6 대표 전 쌍 및 전수 계산 완료, 반복·재현 검증 예정 |
-| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 초기 모델·Colab 실행 코드 완료; 고심수 실제 설계 TBD |
+| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 초기 모델 및 Colab 결과 CSV 재현 확인; 고심수 실제 설계 TBD |
 | v0.5.0 | 광손실, 트레이 수용량, 굽힘반경 | 예정 |
 | v0.6.0 | SOCA-swap / GA / NSGA-II 비교 | 예정 |
 | v0.7.0 | 대규모 데이터센터 및 반복 실험 | 예정 |

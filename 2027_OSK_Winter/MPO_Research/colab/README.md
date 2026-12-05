@@ -4,6 +4,13 @@
 
 [네트워크 직접 편집 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Network_Editor.ipynb)에서 장비 추가·이동·포트 연결과 도식 저장을 사용할 수 있습니다. [편집기 안내](editor/README.md)
 
+## 연구원 제공 실행본 보존 (2026-12-06 KST)
+
+- [출력이 포함된 원본 노트북](MPO_GNS3_Algorithm_Comparison_executed.ipynb) · [Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb).
+- 루트에 저장된 원본과 동일한 Git blob을 보존했다. 기존 최신 재현용 노트북은 유지한다(코드 셀 구성 7개 vs 9개로 상이).
+- 출력 기록상 2026-11-29 14:24 UTC 세션에서 기본 조회 셀이 실행되었고, RECOMPUTE=False, RUN_GNS3=False, RUN_PHYSICAL=False로 신규 알고리즘 재계산·GNS3 실구동·물리 최적화는 확인되지 않았다. 물리 비교 셀은 미실행 상태다.
+- 알고리즘 비교 전용 ZIP은 이번 첨부에 포함되지 않았다. 함께 받은 ZIP은 독립 VMWARE 연구의 [Ver3 전수 분석](../../VMWARE/ver3/exhaustive/mpo_107_results.zip)과 [Ver4 물리 매핑](../../VMWARE/ver4/mpo_ver4_results.zip)으로 각각 보존한다.
+
 ## 실행 순서
 
 1. Colab에서 노트북을 열고 기본 셀을 실행합니다. S07 대칭/비대칭 예제의 기존 SRLG·SOCA-swap·DEAP GA·pymoo NSGA-II 표와 그림, 저장된 GNS3 장애 비교를 표시합니다.

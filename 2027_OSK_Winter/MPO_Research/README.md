@@ -6,7 +6,8 @@ STEP 8 analytical extension · v0.8.3 · research index updated 2026-12-02
 
 - **[연구 종합 정리 / STEP 1–8 / 논문 결과](research_summary/README.md)** — 기존 연구의 독립 인덱스. 연구 자료 전체를 MPO_Research 폴더로 이동했습니다.
 - [STEP 8 물리 제약 Colab 노트북](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_Physical_Optimization.ipynb) · [실행 결과](results/step8/latest/) · [실행 출처](results/step8/latest/provenance.json)
-- [VMWARE 실습 자료 (별도)](../VMWARE/)
+- [VMWARE 실습 자료 (별도)](../VMWARE/) · [Ver3 결과 ZIP](../VMWARE/ver3/exhaustive/mpo_107_results.zip) · [Ver4 결과 ZIP](../VMWARE/ver4/mpo_ver4_results.zip)
+- [연구원 제공 알고리즘 비교 실행본](colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) · [실행본 Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/MPO_Research/colab/MPO_GNS3_Algorithm_Comparison_executed.ipynb) (기본 저장 결과 조회, 신규 재계산 아님)
 
 STEP 8은 GitHub Actions nbclient 분석 결과가 저장되어 있습니다. Google 호스팅 Colab 자체 실행, 신규 GNS3 실구동 및 실물 광계측과는 구분합니다.
 

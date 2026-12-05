@@ -49,9 +49,15 @@ A24/B24의 트렁크 길이 230 m 외 별도 분기선 총 48 leg-m. C12는 직�
 - 트렁크 21본(서로 다른 6개 설계 합계), 포트 매핑 48행, 광섬유 매핑 576행.
 - 각 구성당 96F/64활성/32예비; 케이블 양단 위치 유일성, Tx/Rx 레인, 12F 뱅크별 할당 및 기존 SRLG 독립 목록 비교 통과.
 - 63개 단일 물리 자원 장애 평가 (C12 18, A24/B24 각 20, A48/B48 각 2, X96 1); Ver3 T1–T6 관측 연결성이 각 케이블 장애 예측과 6/6 일치. 이 외 사건은 모델 계산값이지 신규 GNS3 시험값이 아니다.
-- Python 및 Colab 노트북 코드 셀을 로컬 실행 검증했다. Google Colab 호스팅 실행은 아직 미수행.
+- Python 및 Colab 노트북 코드 셀을 로컬 실행 검증했다. 연구원이 제공한 Colab 결과 ZIP의 무결성 검사 및 CSV 8개 바이트 단위 대조를 완료했다. SVG는 원본 ZIP에 함께 보존하며, 별도 실물/GNS3 신규 검증은 아니다.
 
 ## 5. 파일 및 실행
+
+### 연구원 Colab 실행 결과 (2026-12-06 KST)
+
+- [원본 결과 ZIP](mpo_ver4_results.zip) — 9개 파일(CSV 8개, SVG 1개), CRC 통과, 기존 저장 CSV 8개 모두 바이트 단위 일치.
+- SHA-256: `3f9806a9bd8d209e87dca7a6e9c889ec31eef44738299c6f638d9590c6c886bd`.
+- [Colab 실행 링크](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/MPO_Physical_Mapping_Ver4.ipynb).
 
 [Colab 노트북](MPO_Physical_Mapping_Ver4.ipynb) — 런타임 → 모두 실행. 입력 CSV 스냅샷을 내장하고 결과가 results/에 저장되며 마지막 셀에서 ZIP 다운로드. 로컬에서는 matplotlib 설치 후 이 폴더에서 `python physical_mapping.py` 실행.
 

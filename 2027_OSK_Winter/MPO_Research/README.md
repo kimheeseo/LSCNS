@@ -15,7 +15,9 @@ STEP 8은 GitHub Actions nbclient 분석 결과가 저장되어 있습니다. Go
 
 **[연구 목표 · 첨부 그림 해석 · 선행 개념 · 논문화 방향](research_report/RESEARCH_OBJECTIVE_KO.md)**
 
-![Leaf–Spine 집중형 및 분산형 비교](figures/leaf_spine_cabling_concept.svg)
+![Leaf–Spine 집중형 및 분산형 비교](figures/leaf_spine_cabling_original.webp)
+
+[재작성 SVG](figures/leaf_spine_cabling_concept.svg)
 
 동일 4×24F 구성에서 트렁크 절단 후 잔여 업링크는 두 방식 모두 6개이나, Leaf 고립 수는 집중형 1개, 분산형 0개다(단일 24F-1 단선 이론값). 기존 SRLG 기반 연결 분산은 비교 기준으로 활용하며, 논문의 목표는 MPO 심수·설치 경로·복원력·광학 제약의 공동 평가 및 최적화다. 그림의 Case B 케이블 번호와 기존 CSV의 T2/T3 차이 및 다중 장애 결과는 상세 문서에 명시했다.
 

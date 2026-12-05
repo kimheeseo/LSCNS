@@ -17,9 +17,11 @@
 
 ## 2. 첨부 그림의 의미
 
-![Leaf–Spine 집중형 및 분산형, 정상/단선 비교](../figures/leaf_spine_cabling_concept.svg)
+![Leaf–Spine 집중형 및 분산형, 정상/단선 비교](../figures/leaf_spine_cabling_original.webp)
 
-*그림 1. 사용자 첨부 도식을 기반으로 연결과 색상을 보존하여 재작성한 SVG. 상단은 정상 연결, 하단은 파란색 24F-1 단선의 이론적 결과. 실제 광계측 그림이 아니다.*
+*그림 1. 사용자 제공 원본 도식. 상단은 정상 연결, 하단은 파란색 24F-1 단선의 이론적 결과이다. 실제 광계측 그림이 아니다.*
+
+[재작성 SVG](../figures/leaf_spine_cabling_concept.svg)
 
 Spine 2대, Leaf 4대, Leaf당 업링크 2개로 총 8개 정격 400GbE 링크가 존재한다. 양쪽 모두 24F 트렁크 4개를 사용하고 각 트렁크에 12F 슬롯 두 개를 배정한다. 400GBASE-DR4 기준 링크당 실제 활성 심은 8개이므로 총 96F 중 64F가 활성, 32F가 비활성이다. 12F 슬롯과 활성 심수는 구분한다.
 

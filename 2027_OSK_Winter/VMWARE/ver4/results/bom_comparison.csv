@@ -1,0 +1,67 @@
+case,item,quantity,unit,basis
+C12,Spine switches,2,units,logical topology
+C12,Leaf switches,4,units,logical topology
+C12,VPCS endpoints,8,units,VMware topology; access optics excluded
+C12,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+C12,trunk assemblies,8,assemblies,bank allocation
+C12,trunk jacket length,460.0,m,inherited assumed length
+C12,branch leg length,0.0,m,inherited assumed length
+C12,fan-out assemblies,0,assemblies,inherited design
+C12,MPO-24 panel adapters,0,adapters,inherited design
+C12,patch panels,0,panels,inherited design
+C12,tray sections,5,sections,inherited design
+A24,Spine switches,2,units,logical topology
+A24,Leaf switches,4,units,logical topology
+A24,VPCS endpoints,8,units,VMware topology; access optics excluded
+A24,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+A24,trunk assemblies,4,assemblies,bank allocation
+A24,trunk jacket length,230.0,m,inherited assumed length
+A24,branch leg length,48.0,m,inherited assumed length
+A24,fan-out assemblies,8,assemblies,inherited design
+A24,MPO-24 panel adapters,8,adapters,inherited design
+A24,patch panels,6,panels,inherited design
+A24,tray sections,5,sections,inherited design
+B24,Spine switches,2,units,logical topology
+B24,Leaf switches,4,units,logical topology
+B24,VPCS endpoints,8,units,VMware topology; access optics excluded
+B24,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+B24,trunk assemblies,4,assemblies,bank allocation
+B24,trunk jacket length,230.0,m,inherited assumed length
+B24,branch leg length,48.0,m,inherited assumed length
+B24,fan-out assemblies,8,assemblies,inherited design
+B24,MPO-24 panel adapters,8,adapters,inherited design
+B24,patch panels,6,panels,inherited design
+B24,tray sections,5,sections,inherited design
+A48,Spine switches,2,units,logical topology
+A48,Leaf switches,4,units,logical topology
+A48,VPCS endpoints,8,units,VMware topology; access optics excluded
+A48,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+A48,trunk assemblies,2,assemblies,bank allocation
+A48,trunk jacket length,,m,TBD
+A48,branch leg length,,m,TBD
+A48,fan-out assemblies,,assemblies,TBD
+A48,MPO-24 panel adapters,,adapters,TBD
+A48,patch panels,,panels,TBD
+A48,tray sections,,sections,TBD
+B48,Spine switches,2,units,logical topology
+B48,Leaf switches,4,units,logical topology
+B48,VPCS endpoints,8,units,VMware topology; access optics excluded
+B48,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+B48,trunk assemblies,2,assemblies,bank allocation
+B48,trunk jacket length,,m,TBD
+B48,branch leg length,,m,TBD
+B48,fan-out assemblies,,assemblies,TBD
+B48,MPO-24 panel adapters,,adapters,TBD
+B48,patch panels,,panels,TBD
+B48,tray sections,,sections,TBD
+X96,Spine switches,2,units,logical topology
+X96,Leaf switches,4,units,logical topology
+X96,VPCS endpoints,8,units,VMware topology; access optics excluded
+X96,400G DR4 uplink optics,16,modules,two per link; proposed hardware
+X96,trunk assemblies,1,assemblies,bank allocation
+X96,trunk jacket length,,m,TBD
+X96,branch leg length,,m,TBD
+X96,fan-out assemblies,,assemblies,TBD
+X96,MPO-24 panel adapters,,adapters,TBD
+X96,patch panels,,panels,TBD
+X96,tray sections,,sections,TBD

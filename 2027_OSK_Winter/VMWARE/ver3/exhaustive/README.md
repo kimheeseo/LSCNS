@@ -1,6 +1,6 @@
 # Ver3 · 107개 장애 링크 조합 전수 분석
 
-**실행일:** 2026-12-06 (KST). Python 스크립트 및 노트북의 코드 셀을 각각 로컬 Python에서 실행하여 107개 결과와 단언 검증 통과. Colab 런타임 자체에서는 직접 실행하지 않았다.
+**실행일:** 2026-12-06 (KST). Python 스크립트 및 노트북의 코드 셀을 각각 로컬 Python에서 실행하여 107개 결과와 단언 검증 통과. 연구원 제공 Google Colab 실행본과 결과 ZIP을 추가 검증하였다. 원본 노트북과 코드 동일, 4개 CSV 파일은 기존 계산값과 바이트 단위 일치, ZIP CRC 통과.
 
 [Google Colab에서 열기](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver3/exhaustive/MPO_exhaustive_107.ipynb) → 런타임 → 모두 실행. 다운로드 셀에서 results 폴더 ZIP을 저장할 수 있다. 외부 데이터 다운로드 불필요. 일반 Python은 matplotlib 설치 후 `python exhaustive_analysis.py`.
 
@@ -34,6 +34,12 @@ k>n인 C(n,k)는 0. 4개 조건 모두 Python 전수 평균과 정확히 일치 
 ## GNS3 교차검증
 
 T1–T6 대표 6쌍의 도달성(도달 여부 기준) 예측과 관측이 각각 6,3,6,1,6,0으로 일치한다. 107개 조합 전체가 GNS3 실측된 것은 아니며 단선의 일시적 패킷 손실은 별도 평가해야 한다.
+
+## 연구원 Colab 실행 기록 (2026-12-06 KST)
+
+- [실행 출력 포함 노트북](MPO_exhaustive_107_executed.ipynb) — 기존 루트에 저장된 실행본 그대로 보존.
+- [결과 ZIP 원본](mpo_107_results.zip) — CRC 통과, SHA-256 `e12ac85433c3862a6a1e93dc08fdc110336b499d1036b45862e6ca7352958f61`.
+- [Ver4 물리 모델](../../ver4/readme.md)로 연동.
 
 ## 파일
 

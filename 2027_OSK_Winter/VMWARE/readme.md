@@ -1,7 +1,7 @@
 # GNS3 / VMware 기반 Leaf-Spine 데이터센터 연구
 
-**최신 실습 버전:** v0.3.0-test6 (ver3 실험 보고서) · **정리일:** 2026-12-06 (KST)  
-**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 반복 검증은 보강 예정.
+**최신 연구 버전:** v0.4.0-initial (Ver4 물리 매핑 초기본) · **정리일:** 2026-12-06 (KST)  
+**현재 상태:** Ver1/2 정상 상태 검증 및 Ver3 TEST 1–6 장애 시나리오 수행 및 TEST 6 전체 BGP/ECMP/Ping 복구 완료. TEST 1 전 쌍 및 107개 장애 조합 전수 계산 완료; 연구원 Colab 결과 확인 및 Ver4 초기 물리 매핑 완료; 반복·실물 검증은 보강 예정.
 
 ## 1. 연구 목적
 
@@ -14,6 +14,7 @@ MPO 광케이블의 심수·종류·집적도·물리 경로가 데이터센터�
 | **ver1 (v0.1.0)** | GNS3 환경 및 기본 토폴로지 구축 | [ver1 README](ver1/readme.md) | [프로젝트](ver1/DCI_Leaf_Spine_MPO_v0.1.0.gns3project) |
 | **ver2 (v0.2.0)** | IPv4, eBGP, ECMP 및 정상 통신 검증 | [ver2 README](ver2/readme.md) | [프로젝트](ver2/DCI_Leaf_Spine_MPO_v0.2.0.gns3project) |
 | **ver3 (v0.3.0-test6)** | 12F 단일 / 24F·48F 집중형·분산형 / 96F 전체 단선 및 복구 검증 | [ver3 README](ver3/readme.md) | [TEST 6 프로젝트](ver3/v0.3.0-test6.gns3project) · [TEST 3 보존본](ver3/v0.3.0-test3.gns3project) |
+| **ver4 (v0.4.0-initial)** | MPO 물리–논리 매핑, BOM 및 단일 SRLG 분석 | [ver4 README](ver4/readme.md) | [Colab 노트북](ver4/MPO_Physical_Mapping_Ver4.ipynb) |
 
 [전체 변경 이력](CHANGELOG.md)
 
@@ -151,7 +152,7 @@ GNS3에서 File → Import portable project로 원하는 버전을 불러온다.
 | v0.1.0 | 토폴로지 구축 | 완료 |
 | v0.2.0 | IPv4/BGP/ECMP/PC1 통신 | 완료 (범위 제한) |
 | v0.3.0 | 재시작 재현, 단일 링크 및 공통 장애 | TEST 1–6 대표 전 쌍 및 전수 계산 완료, 반복·재현 검증 예정 |
-| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 예정 |
+| v0.4.0 | MPO 심수 및 종류, 케이블 수량/길이 | 초기 모델·Colab 실행 코드 완료; 고심수 실제 설계 TBD |
 | v0.5.0 | 광손실, 트레이 수용량, 굽힘반경 | 예정 |
 | v0.6.0 | SOCA-swap / GA / NSGA-II 비교 | 예정 |
 | v0.7.0 | 대규모 데이터센터 및 반복 실험 | 예정 |

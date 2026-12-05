@@ -1,0 +1,7 @@
+case,trunk_count,fibers_installed,active_fibers,spares,dr4_optics,vmware_hosts,access_optical_bom_included,trunk_length_m_assumed,branch_leg_length_m_assumed,single_cable_min_pct,single_cable_mean_pct,all_modeled_resource_min_pct,resource_events,unique_failed_sets,resource_scope
+C12,8,96,64,32,16,8,False,460.0,0.0,100.0,100.0,16.666666666666668,18,13,cable/panel/tray/segment
+A24,4,96,64,32,16,8,False,230.0,48.0,50.0,50.0,16.666666666666668,20,5,cable/panel/tray/segment
+B24,4,96,64,32,16,8,False,230.0,48.0,100.0,100.0,16.666666666666668,20,5,cable/panel/tray/segment
+A48,2,96,64,32,16,8,False,,,16.666666666666668,16.666666666666668,16.666666666666668,2,2,cable only; other resources TBD
+B48,2,96,64,32,16,8,False,,,100.0,100.0,100.0,2,2,cable only; other resources TBD
+X96,1,96,64,32,16,8,False,,,0.0,0.0,0.0,1,1,cable only; other resources TBD

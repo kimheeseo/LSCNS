@@ -1,0 +1,17 @@
+case,id,links,segments,trays,panels,fiber_type,fiber_count,active_fibers,inactive_fibers,length_m,outer_diameter_mm_assumed,connector,polarity,fan_out_a,fan_out_b,fan_out_leg_m
+A,T1,S1L1|S2L1,WEST|W1,TRAY-W|TRAY-W1,PP-SW|PP-LW,OS2 SMF,24,16,8,50,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T1-FO-A,T1-FO-B,3
+A,T2,S1L2|S2L2,WEST|W2,TRAY-W|TRAY-W2,PP-SW|PP-LW,OS2 SMF,24,16,8,50,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T2-FO-A,T2-FO-B,3
+A,T3,S1L3|S2L3,E1,TRAY-E1,PP-SE1|PP-LE1,OS2 SMF,24,16,8,65,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T3-FO-A,T3-FO-B,3
+A,T4,S1L4|S2L4,E2,TRAY-E2,PP-SE2|PP-LE2,OS2 SMF,24,16,8,65,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T4-FO-A,T4-FO-B,3
+B,T1,S1L1|S1L2,WEST|W1,TRAY-W|TRAY-W1,PP-SW|PP-LW,OS2 SMF,24,16,8,50,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T1-FO-A,T1-FO-B,3
+B,T2,S2L1|S2L2,WEST|W2,TRAY-W|TRAY-W2,PP-SW|PP-LW,OS2 SMF,24,16,8,50,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T2-FO-A,T2-FO-B,3
+B,T3,S1L3|S1L4,E1,TRAY-E1,PP-SE1|PP-LE1,OS2 SMF,24,16,8,65,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T3-FO-A,T3-FO-B,3
+B,T4,S2L3|S2L4,E2,TRAY-E2,PP-SE2|PP-LE2,OS2 SMF,24,16,8,65,5.0,"MPO-24 APC, 2 rows",straight by row; B fan-out reverses per row,T4-FO-A,T4-FO-B,3
+C,C-S1L1,S1L1,WEST|W1,TRAY-W|TRAY-W1,,OS2 SMF,12,8,4,50,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S1L2,S1L2,WEST|W1,TRAY-W|TRAY-W1,,OS2 SMF,12,8,4,50,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S2L1,S2L1,WEST|W2,TRAY-W|TRAY-W2,,OS2 SMF,12,8,4,50,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S2L2,S2L2,WEST|W2,TRAY-W|TRAY-W2,,OS2 SMF,12,8,4,50,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S1L3,S1L3,E1,TRAY-E1,,OS2 SMF,12,8,4,65,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S1L4,S1L4,E1,TRAY-E1,,OS2 SMF,12,8,4,65,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S2L3,S2L3,E2,TRAY-E2,,OS2 SMF,12,8,4,65,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0
+C,C-S2L4,S2L4,E2,TRAY-E2,,OS2 SMF,12,8,4,65,3.0,MPO-12 APC,end-to-end p -> 13-p,,,0

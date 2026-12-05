@@ -1,0 +1,16 @@
+parameter,value,unit,source
+trunk_slack_per_end,2,m,assumed scenario
+tray_max_fill,40,percent,assumed scenario not a standards claim
+trunk_cost_base_12f,2,relative_cost_units_per_m_for_12f,assumed scenario no vendor price
+trunk_cost_per_extra_bank,1,relative_cost_units_per_m_per_12f_bank_above_first,assumed scenario no vendor price
+jumper_cost,1,relative_cost_units_per_m,assumed scenario no vendor price
+panel_cost,35,relative_cost_units_per_used_panel,assumed scenario no vendor price
+cassette_cost,10,relative_cost_units_per_used_cassette,assumed scenario no vendor price
+adapter_cost,2,relative_cost_units_per_adapter,assumed scenario no vendor price
+branch_cost,6,relative_cost_units_per_trunk_end_branch,assumed scenario no vendor price
+resource_tray,1.5,multiplier_p,assumed sensitivity input
+resource_sleeve,2,multiplier_p,assumed sensitivity input
+resource_panel,0.5,multiplier_p,assumed sensitivity input
+resource_trunk_per_km,4,multiplier_p_per_km,assumed sensitivity input
+resource_drop,0.75,multiplier_p,assumed sensitivity input
+resource_segment_factor,0.5,multiplier_p_per_25m,assumed sensitivity input

@@ -1,0 +1,28 @@
+parameter,value,unit,basis
+west_backbone,56,m,synthetic stress case
+east_backbone,70,m,synthetic stress case
+west_spine_0,7,m,synthetic stress case
+west_spine_1,25,m,synthetic stress case
+east_spine_0,22,m,synthetic stress case
+east_spine_1,7,m,synthetic stress case
+west_leaf_0,5,m,synthetic stress case
+west_leaf_1,22,m,synthetic stress case
+west_leaf_2,7,m,synthetic stress case
+west_leaf_3,25,m,synthetic stress case
+east_leaf_0,26,m,synthetic stress case
+east_leaf_1,6,m,synthetic stress case
+east_leaf_2,25,m,synthetic stress case
+east_leaf_3,8,m,synthetic stress case
+west_area_cap,72,mm2,synthetic stress case
+east_area_cap,46,mm2,synthetic stress case
+area_24,20,mm2,synthetic rounded planning proxy
+area_48,52,mm2,synthetic rounded planning proxy
+length_cap,395,m,synthetic stress case
+cost_cap,258,normalized cost unit,synthetic stress threshold within explicitly reported exact frontier
+west_cost_per_m,1.1,normalized cost unit/m,synthetic stress case
+east_cost_per_m,1.0,normalized cost unit/m,synthetic stress case
+branch_cost_per_m,0.35,normalized cost unit/m,synthetic stress case
+shared_panel_row_group,2,leaves,synthetic stress case
+population,24,count,stochastic experiment control
+evaluations,240,count,stochastic experiment control
+seeds,10,count,stochastic experiment control

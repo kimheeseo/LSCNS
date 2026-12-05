@@ -1,0 +1,17 @@
+source_node,source_port,destination_node,destination_port,link_type
+Spine-1,eth0,Leaf-1,eth0,spine_leaf
+Spine-1,eth1,Leaf-2,eth0,spine_leaf
+Spine-1,eth2,Leaf-3,eth0,spine_leaf
+Spine-1,eth3,Leaf-4,eth0,spine_leaf
+Spin-2,eth0,Leaf-1,eth1,spine_leaf
+Spin-2,eth1,Leaf-2,eth1,spine_leaf
+Spin-2,eth2,Leaf-3,eth1,spine_leaf
+Spin-2,eth3,Leaf-4,eth1,spine_leaf
+Leaf-1,eth2,PC1,Ethernet0,leaf_vpcs
+Leaf-1,eth3,PC2,Ethernet0,leaf_vpcs
+Leaf-2,eth2,PC3,Ethernet0,leaf_vpcs
+Leaf-2,eth3,PC4,Ethernet0,leaf_vpcs
+Leaf-3,eth2,PC5,Ethernet0,leaf_vpcs
+Leaf-3,eth3,PC6,Ethernet0,leaf_vpcs
+Leaf-4,eth2,PC7,Ethernet0,leaf_vpcs
+Leaf-4,eth3,PC8,Ethernet0,leaf_vpcs

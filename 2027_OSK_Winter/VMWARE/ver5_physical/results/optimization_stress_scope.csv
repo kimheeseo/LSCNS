@@ -1,0 +1,2 @@
+n_total,n_feasible,beats_all_fixed_rules_calc,exact_alternatives,n_feasible_no_cost_cap,cost_cap_assumed,targeted_double_scope,unrestricted_double_scope,evidence
+1680,15,1,1,123,258.0,one backbone tray plus one panel row; supplementary,all distinct resource ID pairs; supplementary,"synthetic sensitivity case, not field probabilities"

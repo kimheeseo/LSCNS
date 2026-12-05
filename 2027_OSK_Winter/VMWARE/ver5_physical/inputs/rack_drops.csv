@@ -1,0 +1,13 @@
+rack,panel,horizontal_m,vertical_m,slack_m,srlgs,basis
+R_S1,PW_S,2,1,1,DROP:R_S1:W,assumed rack drop path
+R_S2,PW_S,4,1,1,DROP:R_S2:W,assumed rack drop path
+R_S1,PE_S,5,1,1,DROP:R_S1:E,assumed rack drop path
+R_S2,PE_S,2,1,1,DROP:R_S2:E,assumed rack drop path
+R_L1,PW_L,2,1,1,DROP:R_L1:W,assumed rack drop path
+R_L2,PW_L,3,1,1,DROP:R_L2:W,assumed rack drop path
+R_L3,PW_L,4,1,1,DROP:R_L3:W,assumed rack drop path
+R_L4,PW_L,5,1,1,DROP:R_L4:W,assumed rack drop path
+R_L1,PE_L,5,1,1,DROP:R_L1:E,assumed rack drop path
+R_L2,PE_L,4,1,1,DROP:R_L2:E,assumed rack drop path
+R_L3,PE_L,3,1,1,DROP:R_L3:E,assumed rack drop path
+R_L4,PE_L,2,1,1,DROP:R_L4:E,assumed rack drop path

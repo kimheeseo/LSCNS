@@ -1,0 +1,5 @@
+panel_id,bank_ports,ports_per_cassette,basis
+PW_S,12,4,assumed MPO-12 pass-through cassettes
+PW_L,12,4,assumed MPO-12 pass-through cassettes
+PE_S,12,4,assumed MPO-12 pass-through cassettes
+PE_L,12,4,assumed MPO-12 pass-through cassettes

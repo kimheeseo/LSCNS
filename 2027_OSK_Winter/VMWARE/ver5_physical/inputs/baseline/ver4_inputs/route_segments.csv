@@ -1,0 +1,6 @@
+segment_id,tray_id,length_m_assumed,allocation
+WEST,TRAY-W,30,shared for T1/T2 slots
+W1,TRAY-W1,20,slot-specific
+W2,TRAY-W2,20,slot-specific
+E1,TRAY-E1,65,slot-specific
+E2,TRAY-E2,65,slot-specific

@@ -1,0 +1,23 @@
+case,policy,feasible,trunk_m,jumper_m,relative_cost,panels,cassette_units,single_cable_worst_pct,single_all_worst_pct,double_all_worst_pct,redundant_disjoint_leaves,all_trunks_pairwise_disjoint,single_worst_pair_Gbps,single_worst_mean_pair_Gbps,basis
+C12,shortest,True,400.0,84.0,1026.0,2,4,100.0,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+C12,risk_separated,True,464.0,76.0,1216.0,4,4,100.0,100.0,0.0,4,False,400,400.0,computed on the same assumed layout across cases; not physical validation
+C12,disjoint,True,464.0,76.0,1216.0,4,4,100.0,100.0,0.0,4,False,400,400.0,computed on the same assumed layout across cases; not physical validation
+A24,shortest,True,200.0,84.0,874.0,2,4,50.0,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+A24,risk_separated,True,232.0,78.0,1034.0,4,4,50.0,16.666666666666668,0.0,0,False,0,133.33333333333334,computed on the same assumed layout across cases; not physical validation
+A24,disjoint,False,,,,,,,,,,,,,no solution for all opposing paths under the assumed graph and constraints
+B24,shortest,True,200.0,84.0,874.0,2,4,100.0,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+B24,risk_separated,True,232.0,76.0,1032.0,4,4,100.0,100.0,0.0,4,False,400,400.0,computed on the same assumed layout across cases; not physical validation
+B24,disjoint,True,232.0,76.0,1032.0,4,4,100.0,100.0,0.0,4,False,400,400.0,computed on the same assumed layout across cases; not physical validation
+A48,shortest,True,100.0,84.0,750.0,2,4,16.666666666666668,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+A48,risk_separated,True,116.0,78.0,894.0,4,4,16.666666666666668,16.666666666666668,0.0,0,True,0,133.33333333333334,computed on the same assumed layout across cases; not physical validation
+A48,disjoint,False,,,,,,,,,,,,,no solution for all opposing paths under the assumed graph and constraints
+A48,control_shared,True,100.0,84.0,750.0,2,4,16.666666666666668,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+A48,control_two_corridors,True,116.0,78.0,894.0,4,4,16.666666666666668,16.666666666666668,0.0,0,True,0,133.33333333333334,computed on the same assumed layout across cases; not physical validation
+B48,shortest,True,100.0,84.0,750.0,2,4,100.0,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+B48,risk_separated,True,116.0,76.0,892.0,4,4,100.0,100.0,0.0,4,True,400,400.0,computed on the same assumed layout across cases; not physical validation
+B48,disjoint,True,116.0,76.0,892.0,4,4,100.0,100.0,0.0,4,True,400,400.0,computed on the same assumed layout across cases; not physical validation
+B48,control_shared,True,100.0,84.0,750.0,2,4,100.0,0.0,0.0,0,False,0,0.0,computed on the same assumed layout across cases; not physical validation
+B48,control_two_corridors,True,116.0,76.0,892.0,4,4,100.0,100.0,0.0,4,True,400,400.0,computed on the same assumed layout across cases; not physical validation
+X96,shortest,True,50.0,84.0,688.0,2,4,0.0,0.0,0.0,0,True,0,0.0,computed on the same assumed layout across cases; not physical validation
+X96,risk_separated,True,50.0,84.0,688.0,2,4,0.0,0.0,0.0,0,True,0,0.0,computed on the same assumed layout across cases; not physical validation
+X96,disjoint,False,,,,,,,,,,,,,no solution for all opposing paths under the assumed graph and constraints

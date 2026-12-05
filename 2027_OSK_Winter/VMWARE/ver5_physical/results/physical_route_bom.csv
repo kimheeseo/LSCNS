@@ -1,0 +1,134 @@
+case,policy,item,quantity,length_m,basis,source
+C12,shortest,12F trunk assembly,8,400.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+C12,shortest,Integrated multi-bank fanout end,0,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+C12,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+C12,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+C12,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+C12,risk_separated,12F trunk assembly,8,464.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+C12,risk_separated,Integrated multi-bank fanout end,0,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+C12,risk_separated,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+C12,risk_separated,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+C12,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+C12,disjoint,12F trunk assembly,8,464.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+C12,disjoint,Integrated multi-bank fanout end,0,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+C12,disjoint,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,disjoint,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+C12,disjoint,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+C12,disjoint,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+C12,disjoint,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A24,shortest,24F trunk assembly,4,200.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A24,shortest,Integrated multi-bank fanout end,8,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A24,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+A24,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A24,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A24,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A24,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A24,risk_separated,24F trunk assembly,4,232.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A24,risk_separated,Integrated multi-bank fanout end,8,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A24,risk_separated,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A24,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A24,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A24,risk_separated,MPO-12 rack jumper,16,78.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A24,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B24,shortest,24F trunk assembly,4,200.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B24,shortest,Integrated multi-bank fanout end,8,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B24,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B24,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B24,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B24,risk_separated,24F trunk assembly,4,232.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B24,risk_separated,Integrated multi-bank fanout end,8,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B24,risk_separated,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B24,risk_separated,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B24,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B24,disjoint,24F trunk assembly,4,232.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B24,disjoint,Integrated multi-bank fanout end,8,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B24,disjoint,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,disjoint,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B24,disjoint,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B24,disjoint,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B24,disjoint,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A48,shortest,48F trunk assembly,2,100.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A48,shortest,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A48,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A48,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A48,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A48,risk_separated,48F trunk assembly,2,116.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A48,risk_separated,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A48,risk_separated,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A48,risk_separated,MPO-12 rack jumper,16,78.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A48,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A48,control_shared,48F trunk assembly,2,100.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A48,control_shared,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A48,control_shared,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,control_shared,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,control_shared,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A48,control_shared,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A48,control_shared,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+A48,control_two_corridors,48F trunk assembly,2,116.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+A48,control_two_corridors,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+A48,control_two_corridors,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,control_two_corridors,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+A48,control_two_corridors,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+A48,control_two_corridors,MPO-12 rack jumper,16,78.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+A48,control_two_corridors,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B48,shortest,48F trunk assembly,2,100.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B48,shortest,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B48,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B48,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B48,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B48,risk_separated,48F trunk assembly,2,116.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B48,risk_separated,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B48,risk_separated,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B48,risk_separated,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B48,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B48,disjoint,48F trunk assembly,2,116.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B48,disjoint,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B48,disjoint,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,disjoint,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,disjoint,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B48,disjoint,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B48,disjoint,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B48,control_shared,48F trunk assembly,2,100.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B48,control_shared,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B48,control_shared,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,control_shared,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,control_shared,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B48,control_shared,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B48,control_shared,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+B48,control_two_corridors,48F trunk assembly,2,116.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+B48,control_two_corridors,Integrated multi-bank fanout end,4,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+B48,control_two_corridors,Patch panel,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,control_two_corridors,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+B48,control_two_corridors,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+B48,control_two_corridors,MPO-12 rack jumper,16,76.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+B48,control_two_corridors,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+X96,shortest,96F trunk assembly,1,50.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+X96,shortest,Integrated multi-bank fanout end,2,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+X96,shortest,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+X96,shortest,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+X96,shortest,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+X96,shortest,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+X96,shortest,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD
+X96,risk_separated,96F trunk assembly,1,50.0,assumed architecture / computed quantities,assumed multi-MPO-12 packaging; actual SKU TBD
+X96,risk_separated,Integrated multi-bank fanout end,2,TBD integrated in trunk allowance,assumed architecture / computed quantities,branch geometry and SKU TBD; not added to jacket length
+X96,risk_separated,Patch panel,2,,assumed architecture / computed quantities,assumed ports from panels.csv
+X96,risk_separated,MPO-12 pass-through cassette,4,,assumed architecture / computed quantities,assumed ports from panels.csv
+X96,risk_separated,MPO-12 adapter,16,,assumed architecture / computed quantities,"one per used bank port, includes panel pair"
+X96,risk_separated,MPO-12 rack jumper,16,84.0,assumed architecture / computed quantities,rack_drops.csv; one jumper per end per link
+X96,risk_separated,400G DR4 transceiver,16,,assumed architecture / computed quantities,architecture assumption; product and specification TBD

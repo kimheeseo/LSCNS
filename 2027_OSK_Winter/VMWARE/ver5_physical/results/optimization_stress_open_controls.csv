@@ -1,0 +1,5 @@
+method,seed,candidate_attempts,frontier_objectives,feasible,worst_pairs_calc,min_surviving_links_calc,cost_proxy_calc,length_m_calc,west_area_mm2_calc,east_area_mm2_calc,targeted_double_worst_pairs_calc,unrestricted_double_worst_pairs_calc,violations_calc
+spine-rule,,8,0,1,6,4,264.6,376.0,52.0,40.0,1,0,0
+route-rule,,8,0,1,1,4,262.5,370.0,52.0,40.0,0,0,0
+leaf-rule,,8,0,1,0,2,266.35,391.0,72.0,20.0,0,0,0
+open-exact,,1680,4,1,6,4,264.6,376.0,52.0,40.0,1,0,0

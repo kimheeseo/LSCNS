@@ -1,0 +1,5 @@
+fiber_count,wavelength_nm,attenuation_db_per_km,connector_loss_db_per_pair,splice_loss_db_each,engineering_margin_db,budget_db,outside_diameter_mm,min_bend_multiplier,evidence,source
+12,1310,0.35,0.35,0.10,0.40,3.00,3.0,12,assumption,Illustrative Ver5 planning inputs; OD inherits assumed Ver4 12F value; no product selected
+24,1310,0.35,0.35,0.10,0.40,3.00,5.0,12,assumption,Illustrative Ver5 planning inputs; OD inherits assumed Ver4 24F value; no product selected
+48,1310,0.35,0.35,0.10,0.40,3.00,7.0,12,assumption,Illustrative Ver5 planning inputs; not a product specification; no vendor or optical module qualified
+96,1310,0.35,0.35,0.10,0.40,3.00,9.0,12,assumption,Illustrative Ver5 planning inputs; not a product specification; no vendor or optical module qualified

@@ -1,0 +1,3 @@
+test,fiber_count,end_to_end_m_assumed,connector_pairs_assumed,splice_count_assumed,fiber_loss_db,connector_loss_db,splice_loss_db,engineering_margin_db,total_with_margin_db,budget_db,headroom_db,feasible,wavelength_nm,evidence,source
+within_budget,48,100,4,1,0.034999999999999996,1.4,0.1,0.4,1.935,3.0,1.065,True,1310.0,assumption,Illustrative Ver5 planning inputs; not a product specification; no vendor or optical module qualified
+over_budget,48,100,12,1,0.034999999999999996,4.199999999999999,0.1,0.4,4.734999999999999,3.0,-1.7349999999999994,False,1310.0,assumption,Illustrative Ver5 planning inputs; not a product specification; no vendor or optical module qualified

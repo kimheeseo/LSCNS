@@ -1,0 +1,17 @@
+node_id,kind,basis
+SPINE_Z,spine_zone,assumed illustration
+LEAF_Z,leaf_zone,assumed illustration
+PW_S,patch_panel_west_spine,assumed illustration
+PW_L,patch_panel_west_leaf,assumed illustration
+PE_S,patch_panel_east_spine,assumed illustration
+PE_L,patch_panel_east_leaf,assumed illustration
+W_J,tray_junction,assumed illustration
+E_J,tray_junction,assumed illustration
+W_SL,sleeve,assumed illustration
+E_SL,sleeve,assumed illustration
+R_S1,rack spine 1,assumed illustration
+R_S2,rack spine 2,assumed illustration
+R_L1,rack leaf 1,assumed illustration
+R_L2,rack leaf 2,assumed illustration
+R_L3,rack leaf 3,assumed illustration
+R_L4,rack leaf 4,assumed illustration

@@ -1,0 +1,22 @@
+parameter,value,unit,basis
+spines_per_zone,2,racks,synthetic assumption
+leaves_per_zone,4,racks,synthetic assumption
+backbone_w_horizontal,55,m,synthetic assumption
+backbone_e_horizontal,68,m,synthetic assumption
+backbone_vertical,3,m,synthetic assumption
+zone_horizontal,6,m,synthetic assumption
+zone_step,1.5,m,synthetic assumption
+rack_drop_horizontal,3,m,synthetic assumption
+rack_drop_vertical,2,m,synthetic assumption
+rack_drop_e_increment,1,m,synthetic assumption
+bend,180,mm,synthetic allowance not product specification
+width,900,mm,synthetic allowance not product specification
+usable_area,30000,mm2,synthetic usable cross section
+fixed_slack,3,m,synthetic allowance
+slack_fraction,0.08,fraction,synthetic allowance
+diameter_12,3,mm,synthetic assumption not product specification
+diameter_24,5,mm,synthetic assumption not product specification
+diameter_48,8,mm,synthetic assumption not product specification
+diameter_96,11,mm,synthetic assumption not product specification
+link_rate,400,Gbps,nominal assumed rate not measured
+random_seed_base,711,count,experiment control

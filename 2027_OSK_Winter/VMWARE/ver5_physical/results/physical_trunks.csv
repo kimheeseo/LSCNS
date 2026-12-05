@@ -1,0 +1,22 @@
+case,cable_id,banks,fibers,active_fibers,spare_fibers,end_a,end_b,trunk_detail_evidence,supplier_model,trunk_length_source,source
+C12,C-S1L1,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S1L2,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S2L1,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S2L2,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S1L3,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S1L4,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S2L3,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+C12,C-S2L4,1,12,8,4,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A24,T1,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A24,T2,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A24,T3,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A24,T4,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B24,T1,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B24,T2,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B24,T3,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B24,T4,2,24,16,8,A: Spine distribution,B: Leaf distribution,historical_logical_mapping,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A48,H1,4,48,32,16,A: Spine distribution,B: Leaf distribution,assumed_bank_concept_not_a_connector_datasheet,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+A48,H2,4,48,32,16,A: Spine distribution,B: Leaf distribution,assumed_bank_concept_not_a_connector_datasheet,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B48,H1,4,48,32,16,A: Spine distribution,B: Leaf distribution,assumed_bank_concept_not_a_connector_datasheet,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+B48,H2,4,48,32,16,A: Spine distribution,B: Leaf distribution,assumed_bank_concept_not_a_connector_datasheet,TBD,new route model,Ver4 topology and design bank allocation; not physically verified
+X96,H1,8,96,64,32,A: Spine distribution,B: Leaf distribution,assumed_bank_concept_not_a_connector_datasheet,TBD,new route model,Ver4 topology and design bank allocation; not physically verified

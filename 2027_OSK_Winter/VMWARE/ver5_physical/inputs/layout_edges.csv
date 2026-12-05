@@ -1,0 +1,11 @@
+edge_id,node_a,node_b,kind,horizontal_m,vertical_m,usable_area_mm2,inside_width_mm,min_bend_mm,srlgs,basis
+W_ACCESS_S,SPINE_Z,PW_S,virtual_access,0,0,0,0,0,,assumed logical route anchor only
+W_TRAY_1,PW_S,W_J,tray,19,2,1200,200,200,TRAY:WEST;PANEL:PW_S,assumed illustration
+W_THROUGH,W_J,W_SL,sleeve,3,2,900,150,220,SLEEVE:WEST,assumed illustration
+W_TRAY_2,W_SL,PW_L,tray,19,1,1200,200,200,TRAY:WEST;PANEL:PW_L,assumed illustration
+W_ACCESS_L,PW_L,LEAF_Z,virtual_access,0,0,0,0,0,,assumed logical route anchor only
+E_ACCESS_S,SPINE_Z,PE_S,virtual_access,0,0,0,0,0,,assumed logical route anchor only
+E_TRAY_1,PE_S,E_J,tray,27,2,1000,160,210,TRAY:EAST;PANEL:PE_S,assumed illustration
+E_THROUGH,E_J,E_SL,sleeve,4,3,900,150,220,SLEEVE:EAST,assumed illustration
+E_TRAY_2,E_SL,PE_L,tray,24,2,1000,160,210,TRAY:EAST;PANEL:PE_L,assumed illustration
+E_ACCESS_L,PE_L,LEAF_Z,virtual_access,0,0,0,0,0,,assumed logical route anchor only

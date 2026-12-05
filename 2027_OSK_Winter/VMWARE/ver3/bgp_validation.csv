@@ -19,3 +19,19 @@ T4,post_convergence,Leaf-1,Active,0,Active,0,3,,All six remote BGP routes absent
 T4,post_convergence,Leaf-2,Active,0,Active,0,3,,All six remote BGP routes absent
 T4,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,All six remote prefixes with two next hops
 T4,restored,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,All six remote prefixes with two next hops
+T5,before,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,All six remote prefixes dual next hops
+T5,post_convergence,Leaf-1,Active,0,Established,6,15,10.0.2.1,All six remote prefixes eth1 only; Active age 00:10:42
+T5,resume_intermediate,Leaf-1,Active,0,Established,6,15,10.0.2.1,All links green per user; Active age 00:20:44 not recovery duration
+T5,restored,Leaf-1,Established,6,Established,6,15,10.0.1.1;10.0.2.1,Spine-1 uptime 00:13:15; Spine-2 uptime 00:40:23; all six remote prefixes dual next hops verified
+T5,before,Leaf-2,Established,6,Established,6,15,10.0.1.5;10.0.2.5,All six remote prefixes dual next hops
+T5,post_convergence,Leaf-2,Active,0,Established,6,15,10.0.2.5,All six remote prefixes eth1 only; Active age 00:10:57
+T5,resume_intermediate,Leaf-2,Active,0,Established,6,15,10.0.2.5,All links green per user; Active age 00:20:58 not recovery duration
+T5,restored,Leaf-2,Established,6,Established,6,15,,Spine-1 uptime 00:13:30; Spine-2 uptime 00:40:36; post-restore route table not provided
+T5,before,Leaf-3,Established,6,Established,6,15,10.0.1.9;10.0.2.9,All six remote prefixes dual next hops
+T5,post_convergence,Leaf-3,Active,0,Established,6,15,10.0.2.9,All six remote prefixes eth1 only; Active age 00:10:54
+T5,resume_intermediate,Leaf-3,Active,0,Established,6,15,10.0.2.9,All links green per user; Active age 00:20:54 not recovery duration
+T5,restored,Leaf-3,Established,6,Established,6,15,,Spine-1 uptime 00:13:21; Spine-2 uptime 00:55:29; post-restore route table not provided
+T5,before,Leaf-4,Established,6,Established,6,15,,All six remote prefixes dual next hops; target 10.1.4.0/30 local
+T5,post_convergence,Leaf-4,Active,0,Established,6,15,,All six remote prefixes eth1 only; Active age 00:11:10
+T5,resume_intermediate,Leaf-4,Active,0,Established,6,15,,All links green per user; Active age 00:21:13 not recovery duration
+T5,restored,Leaf-4,Established,6,Established,6,15,,Spine-1 uptime 00:13:40; Spine-2 uptime 00:55:47; post-restore route table not provided

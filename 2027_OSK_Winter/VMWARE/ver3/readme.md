@@ -1,6 +1,6 @@
-# Ver3 · MPO 트렁크 장애 복원력 검증 (TEST 1–4)
+# Ver3 · MPO 트렁크 장애 복원력 검증 (TEST 1–5)
 
-**보고서 버전:** v0.3.0-test4 · **실험일:** 2026-12-02~05 (KST) · **상태:** 6개 계획 시험 중 4개 수행 (TEST 5–6 미수행)
+**보고서 버전:** v0.3.0-test5 · **실험일:** 2026-12-02~05 (KST) · **상태:** 6개 계획 시험 중 5개 수행 (TEST 6 미수행)
 
 [상위 README](../readme.md) · [GNS3 프로젝트 원본 (TEST 3 보존본)](v0.3.0-test3.gns3project) · [실험 환경](environment.json) · [장애 복구 이력](troubleshooting.md)
 
@@ -22,7 +22,7 @@ Ver2의 2-Spine / 4-Leaf / 8-VPCS IPv4 eBGP/ECMP 토폴로지를 유지하고, M
 | TEST 2 (24F Leaf 집중형) | Spine-1–Leaf-1, Spin-2–Leaf-1 | 6/8 | 75% | 50% (3/6 실측) | Leaf-1 고립, 내부 PC1→PC2 5/5 |
 | TEST 3 (24F Leaf 분산형) | Spine-1–Leaf-1, Spine-1–Leaf-2 | 6/8 | 75% | 100% (6/6 실측) | 최종 재시험 30/30 |
 | TEST 4 (48F Leaf 집중형) | 양 Spine–Leaf-1/2 | 4/8 | 50% | 16.67% (1/6 실측) | 잔존 쌍 재시험 5/5 |
-| TEST 5 (48F 분산형) | Spine-1–전체 Leaf (계획) | 4/8 | 50% (이론) | 100% (이론) | 미수행 |
+| TEST 5 (48F 분산형) | Spine-1–전체 Leaf | 4/8 | 50% | 100% (6/6 실측) | 최초 26/30, 선택 재시험 10/10 |
 | TEST 6 (96F 전체) | 전체 uplink (계획) | 0/8 | 0% (이론) | 0% (이론) | 미수행 |
 
 ### TEST 1 — 12F 단일 링크 장애
@@ -73,6 +73,27 @@ PC1→PC2 5/5 성공, 다른 세 Leaf 대표 PC로 0/5. 나머지 세 Leaf 쌍 5
 
 최초 패킷 전달률 3/30=10%, 연결 유지율 1/6=16.67% (이론 일치). 잔존 쌍 재시험 평균 RTT 1.4424 ms, 초기 timeout 원인은 미확인. Resume 후 Leaf-1/2 BGP 2/2 Established 및 각 6 prefixes, 6개 원격 prefix에서 ECMP 2개를 복구했다. 정확한 장애·복구 시간은 미측정. [상세 결과 및 수식](test4_report.md).
 
+### TEST 5 — 48F 분산형 (Spine-1 방향에 집중, Leaf 간 분산)
+
+![TEST 5 장애 주입 실제 화면](images/test5_distributed.webp)
+
+그림 5. Spine-1에서 4개 Leaf로 향하는 uplink만 Suspend. 모든 Leaf에 공통 Spin-2 경로가 남는다. 모든 Leaf에서 Spine-1 BGP Active/0, Spin-2 Established/6, RIB entries 15 및 6개 원격 prefix의 단일 eth1 next hop을 관측했다.
+
+| 대표 PC 쌍 | 최초 응답 | 선택 재시험 | 도달 가능 |
+|---|---:|---:|---|
+| PC1→PC3 | 5/5 | — | 예 |
+| PC1→PC5 | 3/5 | 5/5 | 예 |
+| PC1→PC7 | 3/5 | 5/5 | 예 |
+| PC3→PC5 | 5/5 | — | 예 |
+| PC3→PC7 | 5/5 | — | 예 |
+| PC5→PC7 | 5/5 | — | 예 |
+
+최초 26/30 응답(86.67%), 성공 RTT 평균 1.398846 ms. 두 쌍에서 초기 2회 timeout 후 3회 응답, 해당 두 쌍 재시험 10/10. 전체 6쌍 도달 가능(100%)이며 재시험은 전 쌍을 새로 평가한 것이 아니다.
+
+![TEST 5 Resume 이후 실제 화면](images/test5_restored.webp)
+
+그림 6. 모든 링크 Resume 직후에도 Spine-1 BGP Active인 중간 로그가 존재한다. 이후 전체 Leaf BGP 8/8 Established(각 6 prefixes) 및 Leaf-1의 6개 원격 prefix ECMP 복원 확인. 다른 Leaf의 복구 후 경로별 ECMP/전체 Ping은 별도 미확인. 정확한 장애 감지·복구 시간은 미측정. [TEST 5 상세 보고서](test5_report.md).
+
 ## 3. 핵심 비교
 
 ![집중형과 분산형 연결성 비교 (측정값)](images/reachability_comparison.svg)
@@ -88,12 +109,14 @@ PC1→PC2 5/5 성공, 다른 세 Leaf 대표 PC로 0/5. 나머지 세 Leaf 쌍 5
 
 같은 24F 트렁크 장애 가정 및 잔존 uplink 75% 조건에서, 이번 그룹화 시나리오에 한해 Leaf 간 도달 가능성이 50%→100% (+50%p), 고립 Leaf 수 1→0으로 달라졌다. 이것은 그룹화에 따른 효과의 기초 검증이며 모든 트렁크 조합이나 최적화 알고리즘의 우위 또는 신규성을 입증하지는 않는다.
 
+48F 비교: TEST 4와 TEST 5의 잔존 명목용량은 동일(50%)이나 연결 유지율은 16.67%→100%(6배, +83.33%p), 고립 Leaf 수 2→0이었다. 지정된 두 그룹화 시나리오의 비교이며 모든 SRLG 조합의 우위를 뜻하지 않는다.
+
 ## 4. 재현 및 저장 상태
 
 1. GNS3 `File → Import portable project`에서 원본 프로젝트 선택. 환경/FRR 이미지 준비 후 실행.
 2. 모든 링크 정상 및 게이트웨이 통신, BGP 수신 경로/ECMP 검증.
 3. 위 장애 시나리오에 명시된 링크를 Suspend. 수동 차단 시각 차이를 기록. Hold Timer(관측 180초) 만료 후 라우팅 및 Ping 확인.
-4. Resume 후 Leaf-1/2의 BGP 2/2 Established, 각 6 prefixes, 대표 경로 ECMP 2개 확인. `write memory`, VPCS `save`.
+4. Resume 후 영향을 받은 모든 Leaf의 BGP 2/2 Established, 각 6 prefixes, 대표 경로 ECMP 2개 확인. `write memory`, VPCS `save`.
 5. 모든 노드 Stop 후 portable project 내보내기.
 
 TEST 3 원본 ZIP CRC 검사 성공, 14 노드·16 링크·Suspend 0개 및 현재 노드 ID에 해당하는 FRR 설정 6개/VPCS 설정 8개 확인. 과거 노드 디렉터리도 포함되어 있으며 삭제/수정하지 않았다. 프로젝트 재가져오기 및 재실행은 이번 정리 작업에서 수행하지 않았다.
@@ -101,6 +124,6 @@ TEST 3 원본 ZIP CRC 검사 성공, 14 노드·16 링크·Suspend 0개 및 현�
 ## 5. 데이터 및 후속 과제
 
 - [장애 시나리오](failure_scenarios.csv) · [Ping 원시 RTT 및 요약](ping_results.csv) · [BGP 상태](bgp_validation.csv) · [Leaf 쌍 연결성](connectivity_matrix.csv) · [장애 복구 이력](troubleshooting.md)
-- TEST 4: 48F 집중형 및 복구 검증 완료. [상세 보고서](test4_report.md). TEST 5: 48F 분산형, TEST 6: 96F 전체 단선 — **미수행**.
-- TEST 4 신규 portable project는 제공되지 않아 기존 TEST 3 보존본을 유지했다.
+- TEST 4: 48F 집중형 및 복구 검증 완료. [상세 보고서](test4_report.md). TEST 5: 48F 분산형 및 BGP 복구 완료([상세 보고서](test5_report.md)). TEST 6: 96F 전체 단선 — **미수행**.
+- TEST 4/5 신규 portable project는 제공되지 않아 기존 TEST 3 보존본을 유지했다.
 - GNS3는 논리 네트워크 시험이므로 실제 400GbE 광전송 처리량, 광학 손실 및 케이블 물리 경로를 측정하지 않는다. 정확한 장애 감지·복구 시간도 미측정. 추가 VPCS 장애 및 Thread Starvation 원인은 미확인. 반복 시험 및 전체 트렁크 장애 조합 검증이 필요하다.

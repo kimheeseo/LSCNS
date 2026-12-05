@@ -47,3 +47,11 @@ T4,post_convergence_initial,PC3,PC5,5,0,100.0,,,4 network unreachable; 1 timeout
 T4,post_convergence_initial,PC3,PC7,5,0,100.0,,,3 network unreachable; 2 timeout
 T4,post_convergence_initial,PC5,PC7,5,3,40.0,1.345667,1.259;1.284;1.494,First two timeouts; cause unknown
 T4,surviving_pair_retest,PC5,PC7,5,5,0.0,1.4424,1.824;1.183;1.362;1.423;1.420,Four designated uplinks remain suspended
+T5,post_convergence_initial,PC1,PC3,5,5,0.0,1.222400,1.371;1.212;1.049;1.130;1.350,
+T5,post_convergence_initial,PC1,PC5,5,3,40.0,1.519667,1.186;1.709;1.664,First two timeouts; cause unknown
+T5,post_convergence_initial,PC1,PC7,5,3,40.0,1.164000,1.371;1.061;1.060,First two timeouts; cause unknown
+T5,post_convergence_initial,PC3,PC5,5,5,0.0,1.765600,1.496;2.452;1.614;1.942;1.324,
+T5,post_convergence_initial,PC3,PC7,5,5,0.0,1.435000,1.329;1.370;1.310;1.085;2.081,
+T5,post_convergence_initial,PC5,PC7,5,5,0.0,1.240800,1.263;1.131;1.211;1.176;1.423,
+T5,selected_pair_retest,PC1,PC5,5,5,0.0,1.848200,2.131;2.044;1.504;1.793;1.769,Four designated uplinks still suspended
+T5,selected_pair_retest,PC1,PC7,5,5,0.0,1.318400,1.369;1.185;1.383;1.212;1.443,Four designated uplinks still suspended

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0-test5 — 2026-12-05 (KST)
+
+- TEST 5 완료: Spine-1 방향 4개 uplink Suspend, 4/8 잔존(명목 50%), 대표 Leaf 쌍 6/6 도달(100%). TEST 4와 동일 명목용량에서 연결 유지율 6배.
+- 최초 26/30 Ping 응답, 두 쌍 재시험 10/10; 초기 timeout 원인 미확인.
+- 전체 Leaf BGP 8→4→8 Established, Leaf-1 ECMP 복구 관측. 장애/Resume 사진, 보고서와 CSV 갱신.
+- TEST 6 미수행; 신규 portable project 미제공으로 기존 TEST 3 보존본 유지.
+
 ## v0.3.0-test4 — 2026-12-05 (KST)
 
 - TEST 4 (48F Leaf 집중형) 완료: 4/8 uplink 잔존(명목 50%), 1/6 대표 Leaf 쌍 연결 유지(16.67% 이론 일치).

@@ -1,0 +1,5 @@
+control,value,measure,expected_feasible,calculated_feasible,basis
+bend_below_bound,83.0,available_bend_radius_mm,0,0,synthetic negative/positive control; not an installed path
+bend_above_bound,85.0,available_bend_radius_mm,1,1,synthetic negative/positive control; not an installed path
+loss_within_budget,1.935,modeled_loss_including_margin_db,1,1,synthetic negative/positive control; not an installed path
+loss_over_budget,4.734999999999999,modeled_loss_including_margin_db,0,0,synthetic negative/positive control; not an installed path

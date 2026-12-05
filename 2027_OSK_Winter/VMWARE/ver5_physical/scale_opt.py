@@ -57,8 +57,14 @@ def bit(link,s_count):
     return 1<<(l*s_count+s)
 
 
-def generate_layout(s_count,l_count,layout,p):
-    """A repeated two-corridor graph. Each zone is an independent local fan-out."""
+def corridors(n):
+    if not 1 <= n <= 4:
+        raise ValueError("This geometry defines one to four physical corridor candidates")
+    return ("W","E","N","S")[:n]
+
+
+def generate_layout(s_count,l_count,layout,p,n_corridors=2):
+    """Parallel backbone candidates and repeated zone-specific fan-out paths."""
     rows, lookup = [], {}
     def add(a,b,kind,h,v,risks):
         eid=f"E{len(rows)+1:04}"
@@ -66,12 +72,12 @@ def generate_layout(s_count,l_count,layout,p):
                      ";".join((f"SEGMENT:{eid}",*risks)),"synthetic geometry / capacity assumptions")))
         rows.append(row)
         lookup[(a,b)]=lookup[(b,a)]=row
-    for c in ("W","E"):
+    for c in corridors(n_corridors):
         add(f"S-HUB:{c}",f"SLEEVE-IN:{c}","tray_backbone",
-            p["backbone_"+("w" if c=="W" else "e")+"_horizontal"]/2,0,(f"TRAY:BACKBONE-{c}",))
+            p["backbone_"+c.lower()+"_horizontal"]/2,0,(f"TRAY:BACKBONE-{c}",))
         add(f"SLEEVE-IN:{c}",f"SLEEVE-OUT:{c}","sleeve",0,p["backbone_vertical"],(f"SLEEVE:BACKBONE-{c}",))
         add(f"SLEEVE-OUT:{c}",f"L-HUB:{c}","tray_backbone",
-            p["backbone_"+("w" if c=="W" else "e")+"_horizontal"]/2,0,(f"TRAY:BACKBONE-{c}",))
+            p["backbone_"+c.lower()+"_horizontal"]/2,0,(f"TRAY:BACKBONE-{c}",))
         for side,count,zsize in (("S",s_count,int(p["spines_per_zone"])),("L",l_count,int(p["leaves_per_zone"]))):
             for z in range(math.ceil(count/zsize)):
                 hub=f"{side}-HUB:{c}"
@@ -81,7 +87,7 @@ def generate_layout(s_count,l_count,layout,p):
                 group=f"{side}{z}-COMMON" if layout=="shared_zone" else f"{side}{z}-{c}"
                 add(zpanel,zjunction,"zone_sleeve",0,p["rack_drop_vertical"],(f"PANEL:{side}{z}-{c}",f"SLEEVE:{group}"))
                 for k in range(z*zsize,min((z+1)*zsize,count)):
-                    add(zjunction,f"{side}-RACK:{k}","rack_drop",p["rack_drop_horizontal"]+(c=="E")*p["rack_drop_e_increment"],
+                    add(zjunction,f"{side}-RACK:{k}","rack_drop",p["rack_drop_horizontal"]+corridors(n_corridors).index(c)*p["rack_drop_e_increment"],
                         0,(f"DROP:{side}{k}-{c}",))
     return rows, lookup
 
@@ -90,9 +96,9 @@ def path(lookup,nodes):
     return tuple(lookup[(a,b)] for a,b in zip(nodes,nodes[1:]))
 
 
-def prepare_paths(s_count,l_count,lookup,p):
+def prepare_paths(s_count,l_count,lookup,p,n_corridors=2):
     paths={}
-    for c in ("W","E"):
+    for c in corridors(n_corridors):
         paths[(c,"backbone")] = path(lookup,[f"S-HUB:{c}",f"SLEEVE-IN:{c}",f"SLEEVE-OUT:{c}",f"L-HUB:{c}"])
         for side,count,zsize in (("S",s_count,int(p["spines_per_zone"])),("L",l_count,int(p["leaves_per_zone"]))):
             for k in range(count):
@@ -107,7 +113,42 @@ def route_and_evaluate(groups,s_count,l_count,paths,p,policy):
     loads=defaultdict(float)
     counts=defaultdict(int)
     jacket, branches =0.,0.
-    W,E = 0,0
+    options=tuple(k[0] for k in paths if k[1]=="backbone")
+    current_banks=Counter()
+    whole_spine_bits=(1<<s_count)-1
+    path_shapes={}
+    if policy=="joint_risk_aware":
+        def shape(c,s,l):
+            edges=paths[(c,"backbone")]+paths[(c,"S",s)]+paths[(c,"L",l)]
+            # Exclude mechanically redundant segment aliases from the placement heuristic; all are still tested.
+            return frozenset(r for e in edges for r in e["srlgs"].split(";") if not r.startswith("SEGMENT:"))
+        path_shapes={(c,s,l):shape(c,s,l) for c in options for s in range(s_count) for l in range(l_count)}
+    def route_score(c,g):
+        # Immediate capacity-then-shared-risk rule; future trunks are not known.
+        pending=Counter()
+        branch_area=math.pi*p["diameter_12"]**2/4
+        trunk_area=math.pi*p[f"diameter_{12*len(g)}"]**2/4
+        for e in paths[(c,"backbone")]:
+            pending[e["edge_id"]]+=trunk_area
+        radd=defaultdict(int)
+        for s,l in g:
+            for e in paths[(c,"S",s)]+paths[(c,"L",l)]:
+                pending[e["edge_id"]]+=branch_area
+            for r in path_shapes[c,s,l]:
+                radd[r]|=bit((s,l),s_count)
+        overflow=sum(max(0,loads[e]+a-p["usable_area"]) for e,a in pending.items())
+        projected={ (risks.get(r,0),m) for r,m in radd.items() }
+        overlap=0
+        same_leaf_spines={l for _,l in g}
+        for old,added in projected:
+            for l in same_leaf_spines:
+                shift=l*s_count
+                prior=((old>>shift)&whole_spine_bits).bit_count()
+                now=(((old|added)>>shift)&whole_spine_bits).bit_count()
+                overlap+=(now*(now-1)-prior*(prior-1))//2
+        scalar_length=sum(e["horizontal_m"]+e["vertical_m"] for e in paths[(c,"backbone")])
+        scalar_length+=sum(e["horizontal_m"]+e["vertical_m"] for s,l in g for e in paths[(c,"S",s)]+paths[(c,"L",l)])
+        return overflow,overlap,current_banks[c],scalar_length,options.index(c)
     def traverse(edges, mask, dia):
         nonlocal loads,counts
         length=0.
@@ -122,14 +163,16 @@ def route_and_evaluate(groups,s_count,l_count,paths,p,policy):
         mask=sum(bit(link,s_count) for link in g)
         cable_masks.append(mask)
         risks[f"CABLE:T{idx+1}"]=mask
-        if policy=="spine_parity":
-            # Ties are assigned to the less loaded corridor, no group rule gets privileged inputs.
-            vote=sum(1 if s%2==0 else -1 for s,_ in g)
-            corridor="W" if vote>0 or (vote==0 and W<=E) else "E"
+        if policy in ("spine_parity","spine_modulo"):
+            votes=Counter(s%len(options) for s,_ in g)
+            corridor=min(options,key=lambda c:(-votes[options.index(c)],current_banks[c],options.index(c)))
+        elif policy=="joint_risk_aware":
+            corridor=min(options,key=lambda c:route_score(c,g))
+        elif policy=="balanced":
+            corridor=min(options,key=lambda c:(current_banks[c],options.index(c)))
         else:
-            corridor="W" if W<=E else "E"
-        if corridor=="W": W+=len(g)
-        else: E+=len(g)
+            raise ValueError(policy)
+        current_banks[corridor]+=len(g)
         L=traverse(paths[(corridor,"backbone")],mask,p[f"diameter_{12*len(g)}"])
         jacket += L*(1+p["slack_fraction"])+p["fixed_slack"]
         for s,l in g:
@@ -138,7 +181,7 @@ def route_and_evaluate(groups,s_count,l_count,paths,p,policy):
             branches += drop*(1+p["slack_fraction"])+2*p["fixed_slack"]
     geometry=dict(jacket_m_calc=round(jacket,4),branch_m_calc=round(branches,4),
         max_fill_pct_calc=round(100*max(loads.values())/p["usable_area"],6),
-        max_cables_on_edge_calc=max(counts.values()), feasible_area=int(max(loads.values())<=p["usable_area"]))
+        max_cables_on_edge_calc=max(counts.values()), used_corridors_calc=len(current_banks), feasible_area=int(max(loads.values())<=p["usable_area"]))
     return (cable_masks,risks,geometry,loads,counts)
 
 
@@ -183,22 +226,99 @@ def scale_run(out):
     return rows
 
 
+def sensitivity_run(out):
+    """Sweep the number of physical candidates and actual zone SRLG memberships."""
+    base=parameters("scale_layout_assumptions.csv")
+    rows=[]; geometries=[]
+    with (INPUT/"scale_sensitivity_scenarios.csv").open(encoding="utf-8") as f:
+        scenarios=list(csv.DictReader(f))
+    for setting in scenarios:
+        s,l=map(int,(setting["spines"],setting["leaves"]))
+        p=base.copy()
+        for k in ("spines_per_zone","leaves_per_zone"):
+            p[k]=int(setting[k])
+        for n in map(int,setting["path_candidate_counts"].split(";")):
+            for layout in setting["layout_modes"].split(";"):
+                graph,lookup=generate_layout(s,l,layout,p,n)
+                paths=prepare_paths(s,l,lookup,p,n)
+                assert sum(k[1]=="backbone" for k in paths)==n
+                path_edges=[{e["edge_id"] for e in paths[(c,"backbone")]} for c in corridors(n)]
+                assert all(not x&y for x,y in it.combinations(path_edges,2))
+                meta=dict(spines=s,leaves=l,zone_scenario=setting["zone_scenario"],spines_per_zone=p["spines_per_zone"],
+                    leaves_per_zone=p["leaves_per_zone"],spine_zones=math.ceil(s/p["spines_per_zone"]),
+                    leaf_zones=math.ceil(l/p["leaves_per_zone"]),path_candidates=n,layout=layout)
+                geometries.extend(dict(**meta,**e) for e in graph)
+                den=l*(l-1)//2
+                for fibers in map(int,setting["fibers"].split(";")):
+                    b=fibers//12
+                    caps=(b,)*(s*l//b)
+                    for rule in ("leaf","spine"):
+                        gs=group_links(s,l,caps,rule,711)
+                        for policy in ("balanced","spine_modulo","joint_risk_aware"):
+                            _,rs,geometry,_,_=route_and_evaluate(gs,s,l,paths,p,policy)
+                            masks=set(rs.values()); metrics=[metric(s,l,m) for m in masks]
+                            rows.append(dict(**meta,fibers=fibers,group_rule=rule,route_policy=policy,
+                                scope="all_single_resources",worst_pairs_calc=min(m[0] for m in metrics),
+                                worst_pair_pct_calc=100*min(m[0] for m in metrics)/den,
+                                min_surviving_uplinks_calc=min(m[2] for m in metrics),
+                                max_isolated_leaves_calc=max(m[1] for m in metrics),unique_failed_link_sets=len(masks),
+                                **geometry,evidence="computed on synthetic graph; active corridor use shown separately"))
+    write_csv(out/"scale_zone_path_sensitivity.csv",rows)
+    write_csv(out/"scale_zone_path_edges.csv",geometries)
+    # Select across the six tested grouping × route combinations, not all possible assignments.
+    families=defaultdict(list)
+    keys=("spines","leaves","zone_scenario","path_candidates","layout","fibers")
+    for row in rows:
+        families[tuple(row[k] for k in keys)].append(row)
+    selected=[]
+    for rs in families.values():
+        feasible=[r for r in rs if r["feasible_area"]]
+        if feasible:
+            chosen=min(feasible,key=lambda r:(-r["worst_pairs_calc"],-r["min_surviving_uplinks_calc"],
+                r["jacket_m_calc"]+r["branch_m_calc"],r["group_rule"],r["route_policy"]))
+            selected.append(dict(**chosen,comparisons=len(rs),selection_scope="best tested of six transparent candidates"))
+        else:
+            selected.append(dict(**{key:rs[0][key] for key in rs[0]},comparisons=len(rs),selection_scope="no feasible tested candidate; metrics are diagnostic"))
+    write_csv(out/"scale_joint_rule_selection.csv",selected)
+    return rows
+
+
 def figure_scale(out, rows):
     import matplotlib.pyplot as plt
     plt.rcParams["svg.hashsalt"]="mpo-ver5/stage5"
-    fig, axes=plt.subplots(2,2,figsize=(11,7),sharex=True,sharey=True,layout="constrained")
-    for (s,l),ax in zip(SIZES,axes.flat):
-        for ix,(scope,layout) in enumerate((("cable_only","separate_zone"),("all_single_resources","separate_zone"),("all_single_resources","shared_zone"))):
-            for r,marker,colour in (("leaf","o","#a94d3e"),("spine","x","#245785"),("random","^","#4e7850")):
-                vals=[[z["worst_pair_pct_calc"] for z in rows if (z["spines"],z["leaves"],z["rule"],z["scope"],z["layout"],z["route_policy"],z["fibers"])==(s,l,r,scope,layout,"spine_parity",12*b)] for b in BANKS]
-                y=[st.median(v) for v in vals]
-                xx=[i+0.17*(ix-1) for i in range(4)]
-                ax.plot(xx,y,marker=marker,color=colour,linestyle=("-","--",":")[ix],label=f"{r} / {('cable','separate','shared')[ix]}",markersize=5,alpha=.85)
-        ax.set(title=f"{s} Spine × {l} Leaf",xticks=range(4),xticklabels=("12F","24F","48F","96F"),ylim=(-3,104))
-        ax.grid(alpha=.2)
-    for ax in axes[:,0]: ax.set_ylabel("Worst connected Leaf pairs (%)")
-    axes[0,0].legend(fontsize=7,ncol=3,loc="lower left")
-    fig.suptitle("Grouping vs. path commonality across scale (synthetic layouts)")
+    fig, axes=plt.subplots(2,3,figsize=(14,7.5),layout="constrained")
+    panel_specs=(
+        ("cable_only","separate_zone","balanced","Cable-only / all scales"),
+        ("all_single_resources","separate_zone","balanced","Separate zone sleeves / balanced"),
+        ("all_single_resources","separate_zone","spine_parity","Separate zone sleeves / spine-parity"),
+        ("cable_only","separate_zone","balanced","2×4 cable-only / absolute rates"),
+        ("all_single_resources","shared_zone","balanced","Shared zone sleeves / balanced"),
+        ("all_single_resources","shared_zone","spine_parity","Shared zone sleeves / spine-parity"),
+    )
+    Cs=("#555555","#6c559c","#158174","#b95135")
+    def select(s,l,b,r,scope,layout,policy):
+        vals=[z["worst_pair_pct_calc"] for z in rows if
+            (z["spines"],z["leaves"],z["rule"],z["scope"],z["layout"],z["route_policy"],z["fibers"])==(s,l,r,scope,layout,policy,12*b)]
+        return st.median(vals)
+    for i,((scope,layout,policy,title),ax) in enumerate(zip(panel_specs,axes.flat)):
+        if i==3:
+            for rule,offset,color in (("leaf",-.25,"#a94d3e"),("spine",0,"#245785"),("random",.25,"#4e7850")):
+                ax.bar([j+offset for j in range(4)],[select(2,4,b,rule,scope,layout,policy) for b in BANKS],
+                       width=.24,label=f"{rule}"+(" (median)" if rule=="random" else ""),color=color)
+            ax.set(ylim=(0,109),ylabel="Worst connected Leaf pairs (%)",
+                   xticks=range(4),xticklabels=("12F","24F","48F","96F"))
+            ax.legend(fontsize=8,loc="lower left")
+        else:
+            for b,colour,style in zip(BANKS,Cs,("-",":","--","-.")):
+                ds=[select(s,l,b,"spine",scope,layout,policy)-select(s,l,b,"leaf",scope,layout,policy) for s,l in SIZES]
+                ax.plot(range(4),ds,label=f"{12*b}F",color=colour,linestyle=style,marker="o",markersize=4)
+            ax.axhline(0,color="#8c8c8c",linewidth=.7,alpha=.6)
+            ax.set(ylim=(-102,102),ylabel="Spine - Leaf (percentage points)",
+                   xticks=range(4),xticklabels=[f"{s}×{l}" for s,l in SIZES])
+            if i==0: ax.legend(fontsize=8,ncol=2,loc="lower left")
+        ax.set_title(title)
+        ax.grid(alpha=.19,axis="y")
+    fig.suptitle("Route policy can reverse the grouping comparison (synthetic layout)")
     fig.savefig(out/"figure2_scale.svg",metadata={"Date":None})
     plt.close(fig)
 
@@ -449,11 +569,11 @@ def figure_optimization(out, sheet, frontier):
                     [r["worst_pairs_calc"] for r in feasible],alpha=.65,label=m)
         ax1.scatter([r["cost_proxy_calc"] for r in feasible],[r["worst_pairs_calc"] for r in feasible],alpha=.7,label=m)
     ax0.set(xticks=range(len(methods)),xticklabels=methods,ylim=(-.65,6.35),ylabel="Worst connected Leaf pairs (of 6)",
-            title="Feasible results per method / seed")
+            title="Appendix: feasible results per method / seed")
     ax0.tick_params(axis="x",labelrotation=35)
     ax1.scatter([r[2]["cost_proxy_calc"] for r in frontier],[r[2]["worst_pairs_calc"] for r in frontier],
                 color="black",facecolors="none",s=90,label="Exact non-dominated points")
-    ax1.set(xlabel="Normalized cost proxy (assumed rates)",ylabel="Worst connected Leaf pairs (of 6)",title="Synthetic constrained case")
+    ax1.set(xlabel="Normalized cost proxy (assumed rates)",ylabel="Worst connected Leaf pairs (of 6)",title="Synthetic constrained case; no superiority claim")
     ax1.legend(loc="best",fontsize=7)
     for ax in (ax0,ax1): ax.grid(alpha=.2)
     fig.savefig(out/"figure5_optimization.svg",metadata={"Date":None})
@@ -464,10 +584,11 @@ def run(out):
     out=Path(out); out.mkdir(parents=True,exist_ok=True)
     scale=scale_run(out)
     figure_scale(out,scale)
-    print(f"5. scale: {len(scale)} evaluated scope rows; worst-case pair rates and geometry in scale_results.csv; synthetic layout, not significance testing.")
+    sensitivity=sensitivity_run(out)
+    print(f"5. scale: {len(scale)} baseline rows + {len(sensitivity)} sensitivity rows; corridor-policy-specific results on synthetic graph.")
     sheet,frontier,info=optimization_run(out)
     figure_optimization(out,sheet,frontier)
-    print(f"6. optimization: 35 routine partitions, 1 full-survival optimum; constrained {info['n_feasible']}/{info['n_total']} feasible; {len(sheet)} comparisons. Offline local GA/NSGA-II; synthetic costs.")
+    print(f"6. exact/capacity-and-risk-aware rules; stochastic appendix: 35 routine partitions, 1 full-survival optimum; constrained {info['n_feasible']}/{info['n_total']} feasible; {len(sheet)} comparisons. Offline local GA/NSGA-II; synthetic costs.")
     return scale,sheet,info
 
 

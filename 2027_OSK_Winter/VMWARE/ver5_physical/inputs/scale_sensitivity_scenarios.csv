@@ -1,0 +1,6 @@
+spines,leaves,zone_scenario,spines_per_zone,leaves_per_zone,path_candidate_counts,fibers,layout_modes,basis
+2,4,fine,1,2,1;2;3;4,12;24;48;96,separate_zone;shared_zone,synthetic assumption
+2,4,base,2,4,1;2;3;4,12;24;48;96,separate_zone;shared_zone,synthetic assumption
+8,64,fine,1,2,1;2;3;4,12;24;48;96,separate_zone;shared_zone,synthetic assumption
+8,64,base,2,4,1;2;3;4,12;24;48;96,separate_zone;shared_zone,synthetic assumption
+8,64,coarse,4,8,1;2;3;4,12;24;48;96,separate_zone;shared_zone,synthetic assumption

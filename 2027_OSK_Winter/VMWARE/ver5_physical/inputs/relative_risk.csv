@@ -1,0 +1,7 @@
+scenario,resource_type,resource_id,relative_weight,unit,basis
+uniform,TRAY_LENGTH,*,1,per_km,hypothetical uniform tray segments
+uniform,PANEL,*,1,per_unit,hypothetical uniform panels
+east_panels_safer,TRAY_LENGTH,*,1,per_km,hypothetical uniform tray segments
+east_panels_safer,PANEL,*,1,per_unit,hypothetical base hazard no observed rates
+east_panels_safer,PANEL,PE_S,0.25,per_unit,hypothetical stress only not a site claim
+east_panels_safer,PANEL,PE_L,0.25,per_unit,hypothetical stress only not a site claim

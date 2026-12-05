@@ -1,0 +1,10 @@
+case,layout_policy,repeat,stage,resource_1,resource_2,execution_status,run_utc,observed_log
+TR,control_shared,1,single,TRAY:WEST,,not_run,,
+TR,control_shared,2,single,TRAY:WEST,,not_run,,
+TR,control_shared,3,single,TRAY:WEST,,not_run,,
+PAIR,control_two_corridors,1,dual,DROP:R_L1:W,DROP:R_L2:E,not_run,,
+PAIR,control_two_corridors,2,dual,DROP:R_L1:W,DROP:R_L2:E,not_run,,
+PAIR,control_two_corridors,3,dual,DROP:R_L1:W,DROP:R_L2:E,not_run,,
+SEP,control_two_corridors,1,single,TRAY:EAST,,not_run,,
+SEP,control_two_corridors,2,single,TRAY:EAST,,not_run,,
+SEP,control_two_corridors,3,single,TRAY:EAST,,not_run,,

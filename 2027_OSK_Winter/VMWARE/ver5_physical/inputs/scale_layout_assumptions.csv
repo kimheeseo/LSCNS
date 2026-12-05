@@ -20,3 +20,5 @@ diameter_48,8,mm,synthetic assumption not product specification
 diameter_96,11,mm,synthetic assumption not product specification
 link_rate,400,Gbps,nominal assumed rate not measured
 random_seed_base,711,count,experiment control
+backbone_n_horizontal,81,m,synthetic additional corridor
+backbone_s_horizontal,94,m,synthetic additional corridor

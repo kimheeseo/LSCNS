@@ -1,0 +1,3 @@
+scenario,exact_expected_loss_crossover_ratio_per_km,reference_panel_log_hazards,risk_scope,derivation,state_enumeration_crosscheck,basis
+uniform,none,0.0001|0.001|0.01,tray edges and patch panels only,no positive crossover; weighted East−West Δ=0.014 km and 0 panel units,pass_factorized_vs_full_resource_state_enumeration|pass_factorized_vs_full_resource_state_enumeration,conditional exact independent resource events; assumed coefficients and geometry
+east_panels_safer,107.14285714285715,0.0001|0.001|0.01,tray edges and patch panels only,weighted East−West Δ=0.014 km and -1.5 panel units,pass_factorized_vs_full_resource_state_enumeration|pass_factorized_vs_full_resource_state_enumeration,conditional exact independent resource events; assumed coefficients and geometry

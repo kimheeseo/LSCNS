@@ -1,0 +1,5 @@
+case,trunk,route,fibers,active_fibers,spare_fibers,links,path_m,order_m,spine_panel,leaf_panel
+shared,H1,A,48,32,16,S1L1|S1L2|S1L3|S1L4,50,52,PP-SA,PP-LA
+shared,H2,A,48,32,16,S2L1|S2L2|S2L3|S2L4,50,52,PP-SA,PP-LA
+independent,H1,A,48,32,16,S1L1|S1L2|S1L3|S1L4,50,52,PP-SA,PP-LA
+independent,H2,B,48,32,16,S2L1|S2L2|S2L3|S2L4,60,62,PP-SB,PP-LB

@@ -1,0 +1,18 @@
+case,cable_id,fibers,active_fibers,spare_fibers,corridor,spine_panel,leaf_panel,logical_links,path_m,jacket_order_m,furcation_leg_each_m,legs_each_end,total_integral_leg_m,segments,construction
+B24_shared,T1,24,16,8,A,PP-SA,PP-LA,S1L1|S1L2,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_shared,T2,24,16,8,A,PP-SA,PP-LA,S2L1|S2L2,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_shared,T3,24,16,8,A,PP-SA,PP-LA,S1L3|S1L4,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_shared,T4,24,16,8,A,PP-SA,PP-LA,S2L3|S2L4,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_split,T1,24,16,8,A,PP-SA,PP-LA,S1L1|S1L2,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_split,T2,24,16,8,B,PP-SB,PP-LB,S2L1|S2L2,60,62.0,0.84,2,3.36,B-T1|B-T2|B-T3,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_split,T3,24,16,8,A,PP-SA,PP-LA,S1L3|S1L4,50,52.0,0.84,2,3.36,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B24_split,T4,24,16,8,B,PP-SB,PP-LB,S2L3|S2L4,60,62.0,0.84,2,3.36,B-T1|B-T2|B-T3,OS2 12F banks; composite jacket; MPO12/APC terminations
+A48_shared,H1,48,32,16,A,PP-SA,PP-LA,S1L1|S1L2|S2L1|S2L2,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+A48_shared,H2,48,32,16,A,PP-SA,PP-LA,S1L3|S1L4|S2L3|S2L4,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+A48_split,H1,48,32,16,A,PP-SA,PP-LA,S1L1|S1L2|S2L1|S2L2,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+A48_split,H2,48,32,16,B,PP-SB,PP-LB,S1L3|S1L4|S2L3|S2L4,60,62.0,0.84,4,6.72,B-T1|B-T2|B-T3,OS2 12F banks; composite jacket; MPO12/APC terminations
+B48_shared,H1,48,32,16,A,PP-SA,PP-LA,S1L1|S1L2|S1L3|S1L4,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B48_shared,H2,48,32,16,A,PP-SA,PP-LA,S2L1|S2L2|S2L3|S2L4,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B48_split,H1,48,32,16,A,PP-SA,PP-LA,S1L1|S1L2|S1L3|S1L4,50,52.0,0.84,4,6.72,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations
+B48_split,H2,48,32,16,B,PP-SB,PP-LB,S2L1|S2L2|S2L3|S2L4,60,62.0,0.84,4,6.72,B-T1|B-T2|B-T3,OS2 12F banks; composite jacket; MPO12/APC terminations
+X96_single,H1,96,64,32,A,PP-SA,PP-LA,S1L1|S1L2|S1L3|S1L4|S2L1|S2L2|S2L3|S2L4,50,52.0,0.84,8,13.44,A-T1|A-T2,OS2 12F banks; composite jacket; MPO12/APC terminations

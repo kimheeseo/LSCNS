@@ -1,0 +1,8 @@
+case,trunks,trunk_order_m,max_channel_m,max_loss_050_dB,max_loss_075_dB,min_pair_limit_dB,optical_pass_050,optical_pass_075,max_tray_fill_pct,max_required_install_radius_mm,radius_150_all_pass,worst_base_reach_pct,worst_rack_entry_reach_pct,site_validated
+B24_shared,4,208.0,87.68,2.035072,3.035072,0.616232,8,0,3.257203,108.0,True,0.0,0.0,False
+B24_split,4,228.0,97.68,2.039072,3.039072,0.615232,8,0,1.628602,108.0,True,100.0,50.0,False
+A48_shared,2,104.0,87.68,2.035072,3.035072,0.616232,8,0,2.269801,127.5,True,0.0,0.0,False
+A48_split,2,114.0,93.68,2.037472,3.037472,0.615632,8,0,1.1349,127.5,True,16.666667,16.666667,False
+B48_shared,2,104.0,87.68,2.035072,3.035072,0.616232,8,0,2.269801,127.5,True,0.0,0.0,False
+B48_split,2,114.0,97.68,2.039072,3.039072,0.615232,8,0,1.1349,127.5,True,100.0,50.0,False
+X96_single,1,52.0,87.68,2.035072,3.035072,0.616232,8,0,1.570796,150.0,True,0.0,0.0,False

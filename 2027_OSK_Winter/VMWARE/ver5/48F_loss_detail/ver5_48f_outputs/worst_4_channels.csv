@@ -1,0 +1,5 @@
+case,link,trunk,route,calc_spine_m,calc_jacket_m,calc_legs_m,calc_leaf_m,total_m,fiber_dB,connector_dB,IL_dB,IL_plus_reserve_dB,margin_dB,pass_screen
+A48_shared,S2L4,H2,A,14.0,52.0,1.68,20.0,87.68,0.035072000000000006,2.0,2.035072,2.535072,0.464928,True
+A48_split,S1L3,H2,B,18.0,62.0,1.68,12.0,93.68,0.037472,2.0,2.037472,2.537472,0.46252799999999983,True
+B48_shared,S2L4,H2,A,14.0,52.0,1.68,20.0,87.68,0.035072000000000006,2.0,2.035072,2.535072,0.464928,True
+B48_split,S2L1,H2,B,14.0,62.0,1.68,20.0,97.68,0.039072,2.0,2.039072,2.539072,0.460928,True

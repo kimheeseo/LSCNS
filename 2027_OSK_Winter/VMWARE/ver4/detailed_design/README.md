@@ -81,3 +81,7 @@ Colab에서 런타임 → 모두 실행. 입력 스냅샷 내장, CSV/SVG 출력
 **다음 Ver5:** 실제 트렁크/점퍼 제품군과 DR4 호환성 확정, 외경·최소 굽힘반경(인장 중/설치 후)·트레이 유효 단면·제조사 삽입손실을 입력하여 점유율/광손실 예산/설치 가능성 산출. 랙 진입부/트레이 지지체 공통 장애와 3D 간섭 확인. 현 모델에서는 모두 미측정이며 B48 분리는 조건부 후보이다.
 
 로컬 노트북 코드 셀 재실행: CSV 9개 바이트 일치, ZIP 11개 항목 CRC 통과. 결과 ZIP SHA-256: `9b9662c090f6956d174307fd1fc7bf50e6cbc9928a99aae8b43838041c71a358`. 연구원 Colab 직접 실행은 후속 재현 대상으로 남긴다.
+
+## 7. 포설 경로 분리 집중 분석 (B48)
+
+[Python 상세 예제 및 결과](route_separation/README.md) · [Colab](https://colab.research.google.com/github/kimheeseo/LSCNS/blob/main/2027_OSK_Winter/VMWARE/ver4/detailed_design/route_separation/MPO_Route_Separation.ipynb) · [결과 ZIP](route_separation/mpo_route_separation_results.zip). 동일 48F 2본의 공유/분리 경로를 시각화하고 3.2 Tb/s 명목 합산 용량, 단선 후 0/1.6 Tb/s 및 0/100% 연결률을 재현한다. 기존 Ver4.1 케이블/경로 장애 7건과 교차검증 일치, 노트북 코드 셀 로컬 재실행 CSV 2개 바이트 일치 및 ZIP CRC 통과. 실측 및 3D 간섭 검증은 아님.
